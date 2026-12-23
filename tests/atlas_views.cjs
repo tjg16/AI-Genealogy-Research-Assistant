@@ -12,6 +12,7 @@ function get(selector) {
   return elements.get(selector);
 }
 get('#records').textContent=input;
+get('#worldHistory').textContent=JSON.stringify([['Europe',18500101,18851231,'Fixture',[[[4,45],[5,46]]]]]);
 get('#jurisdictions').textContent=html.split('id="jurisdictions" type="application/json">')[1].split('</script>')[0];
 let render;
 const context = {clearInterval(){},
@@ -141,3 +142,7 @@ open('#map');
 get('#yearTrack').onchange({target:{value:'1'}});
 assert.ok(mapMarkup().includes('Lyon'));
 assert.ok(!mapMarkup().includes('Boston'));
+
+assert.ok(mapMarkup().includes('class="international"'));
+get('#era').onchange({target:{value:'modern'}});
+assert.ok(!mapMarkup().includes('class="international"'));

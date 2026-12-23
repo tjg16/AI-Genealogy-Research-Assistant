@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as d:
             e['country']={'Boston, USA':'United States','Montréal, Canada':'Canada','York, England':'United Kingdom','Lyon, France':'France','Crestview area, Florida':'United States'}.get(e['place'],'')
     sample=root/'tour.json'
     sample.write_text(json.dumps(example))
-    build_atlas.refresh(sample,root)
+    build_atlas.refresh(sample,root,'off')
     page=(root/'FamilyTree.html').read_text(encoding='utf8')
     before,tail=page.split('id="records" type="application/json">')
     payload,after=tail.split('</script>',1)

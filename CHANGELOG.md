@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.8.1 · 2026-12-23
+
+- Match international events against automatically downloaded, checksum-verified CShapes country and territory data. Preserve local overlays and the U.S. atlas. Report coverage gaps, support offline reuse and keep project information out of download requests.
+
 ## 4.8.0 · 2026-12-23
 
 - Prefer public, free and no-cost government records before subscription fallback.

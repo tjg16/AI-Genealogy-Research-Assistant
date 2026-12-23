@@ -177,7 +177,193 @@ def boundaries(data):
     return json.dumps([f for f in features if nearby(f)],separators=(',',':')).replace('<',r'\u003c')
 
 
-def refresh(snapshot, directory):
+# CShapes data are retrieved from the publisher only for private noncommercial
+# projects. The MIT distribution includes no CShapes geometry.
+import calendar
+import hashlib
+from datetime import date
+from urllib.request import urlopen
+from http.client import HTTPException
+
+PROVIDER = 'https://icr.ethz.ch/data/cshapes/'
+DATASETS = {
+    '2.0': '384b1ea90b9419f30a858d7ec237c85a22c60d1b35b5f85f215a1204f9989d42',
+    'Europe': '9831764d2ad17e37bc009031829265621534de097f7b3e8d6928d1a828436279',
+}
+LIMIT = 32 * 1024 * 1024
+
+
+def event_day(raw):
+    m = re.fullmatch(r'(?:(?:(\d{1,2}) )?([A-Z]{3}) )?(\d{4})', str(raw).strip().upper())
+    if not m:
+        return 0
+    d, month, year = m.groups()
+    try:
+        y = int(year)
+        mo = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split().index(month)+1 if month else 12
+        return int(date(y, mo, int(d) if d else calendar.monthrange(y,mo)[1]).strftime('%Y%m%d'))
+    except ValueError:
+        return 0
+
+
+def contains(ring,x,y):
+    inside = False
+    a,b = ring[-1]
+    for c,d in ring:
+        if (b>y)!=(d>y) and x < a+(y-b)*(c-a)/(d-b):
+            inside = not inside
+        a,b = c,d
+    return inside
+
+
+def in_us(lon,lat,modern):
+    x,y = 180+lon,90-lat
+    for kind,_,_,_,l,t,r,b,_,_,path in modern:
+        if kind!='modern' or not (l<=x<=r and t<=y<=b):
+            continue
+        hit = False
+        for part in path.split('M')[1:]:
+            vals = list(map(int,re.findall(r'-?\d+',part)))
+            a,c = vals[:2]
+            ring = [(a,c)]
+            for dx,dy in zip(vals[2::2],vals[3::2]):
+                a+=dx
+                c+=dy
+                ring.append((a,c))
+            if contains(ring,x*1000,y*1000):
+                hit = not hit
+        if hit:
+            return True
+    return False
+
+
+def acquire(root,edition,mode):
+    folder = root/'BoundaryCache'
+    require(not folder.is_symlink() and folder.resolve().parent==root and (not folder.exists() or folder.is_dir()),'Unsafe cache')
+    name = 'CShapes-'+edition+'.geojson'
+    file = folder/name
+    require(not file.is_symlink(),'Unsafe cache file')
+    checksum = DATASETS[edition]
+    if file.exists():
+        require(file.is_file() and file.stat().st_size<=LIMIT,'Invalid cache')
+        raw = file.read_bytes()
+        if hashlib.sha256(raw).hexdigest()==checksum:
+            return json.loads(raw)['features'],'cached'
+        raise ValueError('Cache checksum mismatch. Inspect or move the damaged copy before retrying.')
+    require(mode=='auto','No cached edition')
+    with urlopen(PROVIDER+name,timeout=25) as response:
+        require(response.geturl()==PROVIDER+name,'Unexpected map source')
+        raw = response.read(LIMIT+1)
+    require(len(raw)<=LIMIT and hashlib.sha256(raw).hexdigest()==checksum,
+            'Source changed or download incomplete. Verify edition before use.')
+    features = json.loads(raw)['features']
+    folder.mkdir(exist_ok=True)
+    with NamedTemporaryFile('wb',dir=folder,delete=False) as tmp:
+        tmp.write(raw)
+    staged=Path(tmp.name)
+    try:
+        require(hashlib.sha256(staged.read_bytes()).hexdigest()==checksum,'Map write failed')
+        if not file.exists():
+            os.replace(staged,file)
+    finally:
+        staged.unlink(missing_ok=True)
+    return features,'downloaded'
+
+
+def time_span(props,edition):
+    if edition=='Europe':
+        return props['From']*10000+101,props['To']*10000+1231,props['Name']
+    def day(prefix):
+        return props[prefix+'year']*10000+props[prefix+'month']*100+props[prefix+'day']
+    return day('gws'),day('gwe'),props['cntry_name']
+
+
+def international(data,root,modern,mode):
+    require(mode in ('auto','off','cache'),'Unknown map mode')
+    stats={'mode':mode,'sources':{},'matched':0,'unmatched':0,'undated':0,'unlocated':0,'outside_coverage':0}
+    jobs={}
+    for row in data['people']+data['families']:
+        for e in row.get('events',[])+row.get('residences',[]):
+            e.pop('_border',None)
+            if mode=='off' or not e.get('place'):
+                continue
+            if 'lat' not in e:
+                stats['unlocated']+=1
+                continue
+            x,y=e['lon'],e['lat']
+            country=re.sub('[^a-z]','',str(e.get('country','')).lower())
+            if country in ('us','usa','unitedstates','unitedstatesofamerica') or (not country and in_us(x,y,modern)):
+                continue
+            day=event_day(e.get('date'))
+            if not day:
+                stats['undated']+=1
+                e['_border']='Date uncertain'
+                continue
+            if 18860101<=day<=20191231:
+                key='2.0'
+            elif 18160101<=day<=20231231 and -26<=x<=65 and 33<=y<=73:
+                key='Europe'
+            else:
+                stats['outside_coverage']+=1
+                e['_border']='Outside date or region coverage'
+                continue
+            jobs.setdefault(key,{}).setdefault((x,y,day),[]).append(e)
+    layers=[]
+    for edition,points in jobs.items():
+        try:
+            features,status=acquire(root,edition,mode)
+        except (OSError,ValueError,HTTPException) as error:
+            stats['sources'][edition]=str(error) if isinstance(error,ValueError) else type(error).__name__
+            for entries in points.values():
+                for e in entries:
+                    e['_border']='Historical download unavailable'
+                stats['unmatched']+=len(entries)
+            continue
+        stats['sources'][edition]=status
+        names={key:set() for key in points}
+        for f in features:
+            start,end,title=time_span(f['properties'],edition)
+            dates=[p for p in points if start<=p[2]<=end]
+            if not dates:
+                continue
+            geom=f['geometry']
+            polygons=geom['coordinates'] if geom['type']=='MultiPolygon' else [geom['coordinates']]
+            lines=[]
+            for polygon in polygons:
+                ring=polygon[0]
+                xs,ys=zip(*ring)
+                l,b,r,t=min(xs),min(ys),max(xs),max(ys)
+                nearby=[p for p in dates if l-6<=p[0]<=r+6 and b-5<=p[1]<=t+5]
+                if not nearby:
+                    continue
+                for x,y,d in nearby:
+                    if l<=x<=r and b<=y<=t and contains(ring,x,y) and not any(contains(h,x,y) for h in polygon[1:]):
+                        names[x,y,d].add(title)
+                for outline in polygon:
+                    part=[]
+                    for lon,lat in outline:
+                        if part and abs(lon-part[-1][0])>180:
+                            if len(part)>1:
+                                lines.append(part)
+                            part=[]
+                        pt=[round(lon,4),round(lat,4)]
+                        if not part or part[-1]!=pt:
+                            part.append(pt)
+                    if len(part)>1:
+                        lines.append(part)
+            if lines:
+                layers.append([edition,start,end,title,lines])
+        for pt,entries in points.items():
+            label=' / '.join(sorted(names[pt]))
+            stats['matched' if label else 'unmatched']+=len(entries)
+            for e in entries:
+                e['_border']=('CShapes '+edition+' · '+label if label else 'No containing outline. Check coastal or disputed location.')
+        del features
+    stats['layers']=len(layers)
+    return layers,stats
+
+
+def refresh(snapshot, directory, maps='auto'):
     root = Path(directory).resolve(strict=True)
     output = root / 'FamilyTree.html'
     require(not output.is_symlink(), 'Refusing a linked output')
@@ -190,12 +376,17 @@ def refresh(snapshot, directory):
     data['updated'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
     packed = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(',',':'))
     require(not SSN.search(packed), 'Possible SSN. Review snapshot before generating.')
+    local = boundaries(data)
+    layers,report = international(data,root,json.loads(local),maps)
+    world = json.dumps(layers,separators=(',',':')).replace('<',r'\u003c')
+    packed = json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))
     packed = packed.replace('<',r'\u003c').replace('>',r'\u003e').replace('&',r'\u0026')
     template = (ASSETS/'atlas.html').read_text(encoding='utf-8')
     coast = (ASSETS/'land.path').read_text(encoding='utf-8').strip()
     require(re.fullmatch('[MZ0-9, -]+',coast) and template.count('%%DATA%%') == 1
             and template.count('%%LAND%%') == 1, 'Incomplete template')
-    content = MARK+'\n'+template.replace('%%JURIS%%',boundaries(data)).replace('%%LAND%%',coast).replace('%%DATA%%',packed)
+    require(template.count('%%WORLD%%')==1,'Missing international map slot')
+    content = MARK+'\n'+template.replace('%%JURIS%%',local).replace('%%WORLD%%',world).replace('%%LAND%%',coast).replace('%%DATA%%',packed)
     with NamedTemporaryFile('w',dir=root,encoding='utf-8',delete=False) as tmp:
         staged = Path(tmp.name)
         try:
@@ -210,7 +401,7 @@ def refresh(snapshot, directory):
         os.replace(staged, output)
     finally:
         staged.unlink(missing_ok=True)
-    return {'file':output.name, 'people':len(data['people']), 'families':len(data['families']),
+    return {'boundaries':report,'file':output.name, 'people':len(data['people']), 'families':len(data['families']),
             'media':len(data['media']), 'unavailable_media_ids':missing, 'updated':data['updated']}
 
 
@@ -218,8 +409,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot',type=Path)
     parser.add_argument('project_root',type=Path)
+    parser.add_argument('--maps',choices=['auto','cache','off'],default='auto',
+                        help='CShapes for noncommercial projects only. Use off for commercial work.')
     args = parser.parse_args()
     try:
-        print(json.dumps(refresh(args.snapshot,args.project_root),ensure_ascii=False))
+        print(json.dumps(refresh(args.snapshot,args.project_root,args.maps),ensure_ascii=False))
     except (ValueError, OSError, KeyError, TypeError, AttributeError, IndexError) as exc:
         parser.error(str(exc))

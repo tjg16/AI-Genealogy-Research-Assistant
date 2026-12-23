@@ -22,7 +22,7 @@ class Atlas(unittest.TestCase):
 
     def refresh(self):
         self.source.write_text(json.dumps(self.data),encoding='utf-8')
-        return build_atlas.refresh(self.source,self.root)
+        return build_atlas.refresh(self.source,self.root,'off')
 
     def test_refresh_and_invalid_update(self):
         self.assertEqual(self.refresh()['people'],9)

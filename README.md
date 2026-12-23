@@ -32,7 +32,7 @@ Try “Verify the parents of my great-grandmother. Start with free records, save
 |---|---|
 | Research | Review the next searches, competing claims, change history, repeated ancestors, document coverage and family statistics. |
 | Kinship | Choose two relatives, follow a connecting path and expand or print an ancestor, descendant or hourglass chart. |
-| Map | Play recorded years, filter an ancestral branch, show density and compare historical and modern lines in synchronized views. Add licensed European or other local GeoJSON boundaries and aligned historical map scans for dated overlays. |
+| Map | Play recorded years, filter an ancestral branch, show density and compare historical and modern lines in synchronized views. Automatically import eligible international borders. Add local GeoJSON boundaries and aligned historical map scans for dated overlays. |
 | People | Search alternate names, service, occupations and transcriptions. Review a record checklist, rotate scans, compare images and inspect cited stories. |
 | Family book | Print a family timeline, household stories, biographies and sources. Use the color selector for system, light or dark display. |
 
@@ -46,9 +46,21 @@ Use an authorized pseudonymous match list to explore shared cM ranges, Leeds-sty
 
 [Research workflows and input formats](modules/FIELD_GUIDE.md) cover queue ranking, original-source grouping, historical U.S. jurisdiction lookup, verified content backups, per-file rollback, snapshot migration, integrity checks and map import. The bundled research.py runs with Python 3.9+ without network access. Optional Tesseract enables local OCR and Pillow enables visual duplicate suggestions. Handwriting, translation, narrative writing and record retrieval use the host AI’s available tools. Check its work against originals. Match inputs stay separate from the ordinary archive.
 
-**Version 4.8.0 · See where your family’s story unfolded.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
+**Version 4.8.1 · See where your family’s story unfolded.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
 
 Open **Map** to see where each branch lived. Numbered pins show place names, recorded years and how many relatives share a location. Choose a pin to read the dates and citations, then select **Zoom to place**. Try **All events with places** to compare births, marriages and other events with documented homes. The index retains records without coordinates. The map runs offline and sends no family details to a map service.
+
+### One town, two countries
+
+Try two records at the same location in Strasbourg, one in 1910 and one in 1925. Select each event on the map. The assistant can show the border and country label from that period while keeping both original place names intact.
+
+**Automatic international maps** run when the assistant rebuilds your atlas. For personal noncommercial research it uses [ETH Zurich CShapes](https://icr.ethz.ch/data/cshapes/) for dated national and dependent territory borders worldwide from 1886 through 2019. CShapes-Europe fills earlier and later European years where available from 1816 through 2023, with annual precision. Country boundaries do not establish local record custody.
+
+1. The assistant checks the place, date and coordinates of each person and family event. Ambiguous places and dates stay unresolved.
+2. The generator fetches only needed public editions, about 25 MiB worldwide and 4.4 MiB for Europe, and verifies their checksums. No names, locations or event dates are sent to the map provider.
+3. It saves the files in BoundaryCache under the selected project and embeds relevant outlines in FamilyTree.html. The result works offline. A new run reuses verified files, adds newly relevant features and reports gaps. Manually supplied geographic layers stay intact.
+
+The default is `--maps auto`. Use `--maps cache` to prohibit downloads or `--maps off` to omit CShapes, including for commercial use. Add the option after the project path. CShapes data and adapted map extracts are subject to [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), separate from the MIT software. [Source credits and coverage](skills/ai-genealogy-research-assistant/assets/MAP-NOTICE.md). The public demo uses the offline base layers. Build the bundled fictional example to try automatic downloads.
 
 ### Which courthouse held the record?
 
@@ -56,7 +68,7 @@ A family could stay in one house and appear in two counties. Try **Map → Locat
 
 **Follow event** automatically updates U.S. outlines as you select pins or play residences. Zoom to a place for county names and lines. Each shared pin offers a separate event selector. The date above the map tells you which boundaries you are seeing. Only that event controls the outlines, even when other pins remain visible.
 
-The [Newberry Library atlas](https://publications.newberry.org/ahcb/) supplies U.S. county and equivalent boundaries from 1629 and states and territories from 1783 through 2000, where documented. Full dates use the event day. A month or year alone uses its last day. Undated, qualified, ranged and out-of-period dates use a labeled modern reference, including [2024 Census counties](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip). Outside the U.S. use Modern for present-day borders. Only U.S. historical data is bundled. Add credited local overlays for other locations. County detail is embedded around recorded coordinates to keep the offline file smaller. Regenerate after adding locations. These generalized lines guide research. Check the source atlas and local records before assigning jurisdiction.
+The [Newberry Library atlas](https://publications.newberry.org/ahcb/) supplies U.S. county and equivalent boundaries from 1629 and states and territories from 1783 through 2000, where documented. Full dates use the event day. A month or year alone uses its last day. Undated, qualified, ranged and out-of-period dates use a labeled modern reference, including [2024 Census counties](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip). Outside the U.S. use Modern for present-day borders. U.S. historical data ships in the ZIP. International layers are acquired during eligible project builds. County detail is embedded around recorded coordinates to keep the offline file smaller. Regenerate after adding locations. These generalized lines guide research. Check the source atlas and local records before assigning jurisdiction.
 
 Modern country borders, state and province lines in nine countries, regional labels, major cities, lakes and ocean names provide orientation. Use **Fit places**, **World**, zoom controls, dragging or arrow keys. Toggle labels and borders independently. The map groups records at identical coordinates and positions nearby labels to reduce overlap. Zoom or use the place index when a location is crowded. [Map credits and coverage](skills/ai-genealogy-research-assistant/assets/MAP-NOTICE.md).
 
