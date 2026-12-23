@@ -2,6 +2,8 @@
 
 ## Save at discovery
 
+Routine saves are automatic. Do not ask for individual download, copy, indexing or linking approvals. Resolve missing access at startup. If a provider or host requires a later prompt, pause only that operation. Never mark a pending file saved.
+
 1. For every person in scope, preserve **all** permitted linked evidence, including conflicting sources, collateral relatives, group photographs, obituaries, yearbook pages, letters, certificates, maps, attachments, recordings and complementary pages. Save first, then analyze. A plausible but uncertain match belongs with a candidate ID and an explicit confidence note. Never present it as an established identification.
 2. Check the provider’s copying terms and [SSN rules](PRIVACY.md) before storage. Download the highest-quality permitted file available. Prefer a complete original over a thumbnail. Include all relevant pages, continuation sheets, reverse sides and attachments. If only a permitted capture or excerpt can be saved, label it as a derivative and identify the missing original. Do not bypass restrictions.
 3. Write the file into its [mapped project folder](WORKSPACE.md) promptly. If downloads land elsewhere, copy them to the final folder and verify that copy. Never rely on a cache, temporary link, Downloads folder or chat attachment as the project archive. Preserve existing user files. Avoid overwrites by using a unique asset ID and page or side suffix.

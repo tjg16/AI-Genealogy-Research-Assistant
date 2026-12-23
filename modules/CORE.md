@@ -10,7 +10,7 @@ Accuracy takes precedence over tree size, speed, generational depth and famous c
 
 ## Save every person-linked file
 
-During every research run, save the actual file for every permitted image, document or other item linked to a person in scope as soon as it is found. This applies even when the main task is answering a question. Use the selected project’s [working directories](WORKSPACE.md) and [acquisition procedure](DIGITAL_ARCHIVE.md). A citation, viewer URL, browser download or chat preview alone does not complete preservation. Link each saved item to all relevant people and verify the final copy. Account for any exception in the run report. Respect explicit no-write instructions and SSN safeguards.
+Use the startup permission check on every new or resumed run. Once the project destination is authorized, save in-scope records automatically without per-file approval. During every research run, save the actual file for every permitted image, document or other item linked to a person in scope as soon as it is found. This applies even when the main task is answering a question. Use the selected project’s [working directories](WORKSPACE.md) and [acquisition procedure](DIGITAL_ARCHIVE.md). A citation, viewer URL, browser download or chat preview alone does not complete preservation. Link each saved item to all relevant people and verify the final copy. Account for any exception in the run report. Respect explicit no-write instructions and SSN safeguards.
 
 ## Start each session
 

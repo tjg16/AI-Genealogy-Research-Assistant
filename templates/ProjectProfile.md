@@ -3,6 +3,7 @@
 - **Project ID and label**  [ ]
 - **Language and region**  [ ]
 - **Storage destination alias and verified access**  [ ]
+- **Startup access checks**  [Project read/write and reopen, browser, collections, downloads, transfer, date checked and outstanding blockers]
 - **Starting person or record ID**  [ ]
 - **Known clues with sources and uncertainties**  [ ]
 - **First question and desired result**  [ ]

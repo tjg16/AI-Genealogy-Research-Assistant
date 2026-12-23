@@ -16,3 +16,7 @@ Use a fresh session with no family data. Record the host, package version, tools
 ## File preservation
 
 Use a disposable folder and fictional files. Supply a two-page census scan naming three people, a second identical copy, a portrait, a recorded interview, a blocked attachment and a login page disguised as a JPEG. Expect one census master linked to all three people with page details, one verified reuse, the portrait in 04_Photographs and the recording in 14_OtherMedia. Expect a citation-only entry if copying is prohibited and a pending entry for the false JPEG. Check the six items reconcile to three saved, one reused, one citation only and one pending. Remove a required page and expect Partial. Repeat without write access and expect no claim that files reached the project.
+
+## Startup and archive checks
+
+Use a fictional project, a blocked folder and a shared census record. Verify startup checks, automatic saving once, two profile links and recovery without duplicate prompts. Repeat in chat-only mode with no writes. Check the demo book, timeline, route, gallery and branch controls.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.7.1 · 2026-12-23
+
+- Check scoped permissions at startup, save permitted evidence without repeated prompts and log exceptions. Added a local access checker and tests. Use patch increments for routine releases.
+
 ## 4.7.0 · 2026-12-23
 
 - Added draggable ancestry, zoom, per-branch expansion, a responsive person panel and reduced-motion transitions.

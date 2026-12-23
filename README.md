@@ -198,6 +198,11 @@ Expect three people, one family, one source and no media. Try importing the resu
 
 ## Where the assistant saves evidence
 
+**4.7.1 · Choose your research folder once.** The assistant checks access when each run starts and requests missing permissions together where possible. It saves permitted documents, scans, photos and other linked files without asking about each one. It verifies the final copy and records any gaps. Research never requires publishing the family archive.
+
+For a local project the bundled `python3 check_access.py "ABSOLUTE_PROJECT_ROOT"` checks storage by creating the ordinary research folders and testing temporary file write, readback and cleanup. For custom layouts, append the desired relative folder names. Run this only for a project you authorize for writes. Browser permissions, authentication and copying rights are checked separately. Some prompts appear only at first use. The assistant cannot grant itself access, bypass site limits or approve purchases. Chat-only and read-only sessions stay that way.
+
+
 By default the assistant saves every permitted file it finds that can be linked to a person in your project. This includes records that disagree with the current tree. Choose a working folder once. The assistant uses the following destinations or their existing equivalents.
 
 | Evidence | Folder within your research project |

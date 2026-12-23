@@ -82,7 +82,7 @@ metadata:
     outputs = {"GENEALOGY.md": guide, folder + "SKILL.md": skill, folder + "agents/openai.yaml": ui}
     outputs = {p: s.encode("utf-8") for p, s in outputs.items()}
     install = {p.removeprefix("skills/"): data for p, data in outputs.items() if p.startswith(folder)}
-    for asset in ("scripts/export_gedcom.py", "assets/example.json",
+    for asset in ("check_access.py", "scripts/export_gedcom.py", "assets/example.json",
                   "scripts/build_atlas.py", "assets/atlas.html", "assets/land.path",
                   "assets/atlas-example.json", "assets/MAP-NOTICE.md"):
         install[ID + "/" + asset] = read(folder + asset).encode("utf-8")

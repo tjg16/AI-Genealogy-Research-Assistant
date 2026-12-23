@@ -3,10 +3,10 @@ name: ai-genealogy-research-assistant
 description: Research family history, verify genealogical evidence, refresh local HTML family trees and maps, audit and export GEDCOM trees, resolve competing identities and preserve cited records. Use for new or returning genealogy research projects.
 license: MIT
 metadata:
-  version: "4.7.0"
+  version: "4.7.1"
 ---
 
-# AI Genealogy Research Assistant · v4.7.0
+# AI Genealogy Research Assistant · v4.7.1
 
 Start with the interview in section 1 and the research rules in section 2. Use only the relevant sections. All instructions are included. Keep project data outside the distribution. Never claim unavailable capabilities.
 
@@ -61,6 +61,16 @@ If two people fit, ask one distinguishing question, such as “Which town did th
 
 Examples include Ancestry, FamilySearch, Newspapers.com, Fold3, MyHeritage, Findmypast, GenealogyBank, local archives, historical societies, public and university libraries. Ask about DNA services only for an authorized genetics question. Preload likely sites in the external browser (section 6) once relevant. Record confirmed capabilities separately from reported subscriptions.
 
+## Startup permissions and automatic saving
+
+At the start of each file-based run, before collecting records, set up the access the planned work needs. Treat the chosen research destination and requested research scope as standing authorization for routine, permitted saves. Do not ask whether to download, save, transcribe, index or link each discovery. Respect explicit exclusions, read-only and chat-only requests.
+
+1. Reuse the project mapping. Check the current host for project read, folder creation, file write, reopen, browser control, download, transfer into the project and optional OCR or export capabilities. Use existing grants first. Request only missing, necessary grants together at startup where the host allows. Use the selected project only. Never grant yourself access, change system security, or request unrelated account or device access.
+2. For an authorized writable project with Python, run `python3 check_access.py "ABSOLUTE_PROJECT_ROOT"` from the skill folder for the default layout. For a custom layout append the mapped, root-relative directory names as separate arguments, including any other planned output folders. The helper creates missing ordinary folders and writes, reads and removes only unique test files. Review each status. It cannot grant permissions or test browser access. Without Python, perform equivalent checks with supported file tools. Do not probe read-only or chat-only projects. Never create or test restricted SSN storage this way.
+3. Open relevant sign-in sites in the external browser at startup, use existing sessions, and group required sign-ins or access prompts. Verify the intended collection and original image access separately. Check download capability with the first permitted relevant record when no safe advance test exists. Some hosts present permission prompts only when a feature is first used. Never bypass required security prompts, site terms, fees or consent.
+4. Record verified, blocked, declined or untested status for each capability in the access log with the time and scope. Never record credentials. Start unblocked work immediately. Queue blocked items once, retry when access returns, and reuse any verified local copy. Do not ask again about routine saves. If access changes, request only the newly required action.
+5. Save permitted person-linked records automatically as discovered, including contradictory evidence. Verify each final copy, record its relative path and checksum when possible, and link every relevant person. Reconcile the discovery log, inventory and actual files at close. Report exceptions in NeedsAttention.md and the run report. If only downloadable delivery is possible, create the authorized archive automatically and distinguish delivery from verified placement.
+
 ## 5. Set preferences without delaying research
 
 > I can start with a no-cost search, save every permitted file linked to a person in your research folder, transcribe relevant pages and report what the evidence supports. Are there any people, topics, locations or types of records I should leave out?
@@ -85,7 +95,7 @@ Accuracy takes precedence over tree size, speed, generational depth and famous c
 
 ## Save every person-linked file
 
-During every research run, save the actual file for every permitted image, document or other item linked to a person in scope as soon as it is found. This applies even when the main task is answering a question. Use the selected project’s working directories (section 4) and acquisition procedure (section 10). A citation, viewer URL, browser download or chat preview alone does not complete preservation. Link each saved item to all relevant people and verify the final copy. Account for any exception in the run report. Respect explicit no-write instructions and SSN safeguards.
+Use the startup permission check on every new or resumed run. Once the project destination is authorized, save in-scope records automatically without per-file approval. During every research run, save the actual file for every permitted image, document or other item linked to a person in scope as soon as it is found. This applies even when the main task is answering a question. Use the selected project’s working directories (section 4) and acquisition procedure (section 10). A citation, viewer URL, browser download or chat preview alone does not complete preservation. Link each saved item to all relevant people and verify the final copy. Account for any exception in the run report. Respect explicit no-write instructions and SSN safeguards.
 
 ## Start each session
 
@@ -362,6 +372,8 @@ The named services below are examples, many from the United States. Substitute r
 # 10. Preserve documents and photographs
 
 ## Save at discovery
+
+Routine saves are automatic. Do not ask for individual download, copy, indexing or linking approvals. Resolve missing access at startup. If a provider or host requires a later prompt, pause only that operation. Never mark a pending file saved.
 
 1. For every person in scope, preserve **all** permitted linked evidence, including conflicting sources, collateral relatives, group photographs, obituaries, yearbook pages, letters, certificates, maps, attachments, recordings and complementary pages. Save first, then analyze. A plausible but uncertain match belongs with a candidate ID and an explicit confidence note. Never present it as an established identification.
 2. Check the provider’s copying terms and SSN rules (section 3) before storage. Download the highest-quality permitted file available. Prefer a complete original over a thumbnail. Include all relevant pages, continuation sheets, reverse sides and attachments. If only a permitted capture or excerpt can be saved, label it as a derivative and identify the missing original. Do not bypass restrictions.
