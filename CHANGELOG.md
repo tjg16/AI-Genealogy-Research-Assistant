@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.8.2 · 2026-12-23
+
+- Compare the fictional GEDCOM export against FamilySearch’s official 7.0.18 structure and cardinality tables. Stop publication when the upstream release changes until compatibility is reviewed.
+- Show the family tree, fan, research dashboard and historical map in a guided tour. Add platform choices, example prompts, upgrade guidance and corrected counts for 25 templates and 21 sections.
+- Generate version and count labels with the packages. Test changes and verify release downloads before publishing each new version.
+- Refresh the assistant description and link the official GEDCOM repository. Existing projects need no migration.
+
 ## 4.8.1 · 2026-12-23
 
 - Match international events against automatically downloaded, checksum-verified CShapes country and territory data. Preserve local overlays and the U.S. atlas. Report coverage gaps, support offline reuse and keep project information out of download requests.

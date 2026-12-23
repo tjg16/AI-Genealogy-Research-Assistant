@@ -33,7 +33,7 @@ For a temporary personal experiment, attach the existing standalone guide plus a
 
 - Inspect source changes, template contents, skill name and archive file lists. Check that neither ZIP contains private research, secrets, a machine path or an old version.
 - Confirm the generated skill and guide contain the same research rules. Test the downloadable ZIP, the standalone guide and at least one limited-context case. Record which platforms were actually tested.
-- Commit sources, tests and generated files together. Publish only with authorization. If using tags, tag the reviewed commit with v followed by VERSION. The two archives are available directly from downloads even without a separate release.
+- Commit sources, tests and generated files together. Publish only with authorization. Changing VERSION on main triggers publication after checks pass. Write the first changelog entry before rebuilding. The workflow compares the upstream FamilySearch release, tests the fictional export and checks draft assets against the reviewed commit before publishing. If blocked, inspect the failed step and any draft. Correct the cause and rerun Release checks manually on main. Never move a published tag. Use a new patch version for corrections.
 - Verify both downloads against downloads/SHA256SUMS. On macOS run `shasum -a 256 -c SHA256SUMS` inside downloads. On Linux use `sha256sum -c SHA256SUMS`.
 - To roll back, restore the previous complete distribution and confirm its version. Preserve every user's separate research directory.
 

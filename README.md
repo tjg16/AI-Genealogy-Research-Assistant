@@ -1,12 +1,16 @@
 # AI Genealogy Research Assistant
 
+[![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
+
+**Current version 4.8.2** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+
 **Build a family tree you can explain, one record at a time.**
 
 You found two people with the same name. Three online trees agree on a birth date, but the certificate says something different. Or you have a box of family photographs and nobody left to identify everyone in them.
 
 AI Genealogy Research Assistant gives your AI a method for tackling those questions. Start with a name, a story, a photograph or an existing tree. Work toward a **documented family history** with records you can reopen, relationships you can trace and a clear account of what remains uncertain.
 
-**[Download the skill](downloads/ai-genealogy-research-assistant.zip?raw=true) · [Use the standalone guide](GENEALOGY.md) · [Get 22 research forms](downloads/research-templates.zip?raw=true)**
+**[Download the skill](downloads/ai-genealogy-research-assistant.zip?raw=true) · [Use the standalone guide](GENEALOGY.md) · [Get 25 research templates](downloads/research-templates.zip?raw=true)**
 
 [Export GEDCOM](#export-your-tree-as-gedcom) · [Explore the atlas](#explore-your-family-atlas) · [Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
 
@@ -19,8 +23,6 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 | A branch you haven’t touched in years | Review previous searches and try witnesses, neighbors and collateral relatives | A fresh research plan that explains which record to check next |
 
 **Free, open source and portable.** Use the Markdown guide with an AI that can read it, or install the packaged skill in a compatible host. No coding, subscription or existing family tree is required to start. Some historical collections require separate access.
-
-## Explore your family atlas
 
 ## From a research question to a family archive
 
@@ -46,7 +48,15 @@ Use an authorized pseudonymous match list to explore shared cM ranges, Leeds-sty
 
 [Research workflows and input formats](modules/FIELD_GUIDE.md) cover queue ranking, original-source grouping, historical U.S. jurisdiction lookup, verified content backups, per-file rollback, snapshot migration, integrity checks and map import. The bundled research.py runs with Python 3.9+ without network access. Optional Tesseract enables local OCR and Pillow enables visual duplicate suggestions. Handwriting, translation, narrative writing and record retrieval use the host AI’s available tools. Check its work against originals. Match inputs stay separate from the ordinary archive.
 
-**Version 4.8.1 · See where your family’s story unfolded.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
+## Explore your family atlas
+
+| Follow a household through the tree | See gaps across generations |
+|---|---|
+| ![Family tree with linked relatives](docs/images/tree.png) | ![Ancestor fan chart](docs/images/fan.png) |
+| **Choose the next research question** | **Explore places and changing borders** |
+| ![Research dashboard in the fictional atlas](docs/images/desk.png) | ![Atlas map with event locations](docs/images/map.png) |
+
+**Try it yourself.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
 
 Open **Map** to see where each branch lived. Numbered pins show place names, recorded years and how many relatives share a location. Choose a pin to read the dates and citations, then select **Zoom to place**. Try **All events with places** to compare births, marriages and other events with documented homes. The index retains records without coordinates. The map runs offline and sends no family details to a map service.
 
@@ -178,6 +188,19 @@ Each session can leave a [progress dashboard](templates/ResearchDashboard.md), [
 
 > Use AI Genealogy Research Assistant for this session. I want to identify the parents of someone who appears in a marriage register around 1890. I have a photo of the entry. Start with what the record actually says, ask only for missing details and show me the strongest next search. Work in chat until I choose a folder.
 
+### Which setup fits your AI?
+
+On ChatGPT or Claude, look for a skill importer and upload the **skill ZIP** if available. In Gemini, Copilot, Grok or any other assistant that accepts long files, attach **GENEALOGY.md** and ask it to apply the guide. If context is limited, start with the onboarding and core modules. Features depend on your account, tools and permissions. Try the fictional test below before sharing any records.
+
+| Task | Skill ZIP | Markdown guide | What the host needs |
+|---|---|---|---|
+| Interview, citations, conflict review and DNA match reasoning | Included | Included | Relevant records or authorized match summaries |
+| Live archive searches | Guided | Guided | Browsing and any required sign-in |
+| Save source files and update the research log | Guided | Guided | Writable project storage and download rights |
+| Generate a local atlas or GEDCOM file | Scripts included | Supply scripts separately | Python and file access |
+| Retrieve supported international boundary layers | Atlas tool included | Supply atlas tool separately | Network for initial download or a populated local cache |
+| Use blank project forms | Separate template ZIP | Separate template ZIP | File access or copy the forms manually |
+
 ### Choose the format your AI supports
 
 | Available feature | What to use | How to start |
@@ -186,7 +209,7 @@ Each session can leave a [progress dashboard](templates/ResearchDashboard.md), [
 | Folder-based Agent Skills | [Skill directory](skills/ai-genealogy-research-assistant/) | Copy the entire `ai-genealogy-research-assistant` directory into the host’s configured skills location. Keep the folder name intact. |
 | File attachments or project knowledge | [Standalone Markdown](GENEALOGY.md) | Attach the file, ask the assistant to follow it and confirm the version it can see. |
 | Text-only chat or small context | [Core](modules/CORE.md), [interview](modules/ONBOARDING.md) and [SSN handling](modules/PRIVACY.md) | Paste these sections into chat. Add the relevant [specialist modules](modules/) when needed. |
-| Only one skill file is retained | [SKILL.md](skills/ai-genealogy-research-assistant/SKILL.md) | Supply the whole file, including its opening metadata. All 20 sections are embedded. |
+| Only one skill file is retained | [SKILL.md](skills/ai-genealogy-research-assistant/SKILL.md) | Supply the whole file, including its opening metadata. All 21 sections are embedded. |
 
 For ChatGPT, Claude, Gemini, Microsoft Copilot, Grok and other assistants, choose the route your current account and app actually offer. Native skill support, context limits, browser access and file permissions vary. If a ZIP is rejected, extract it and use the Markdown route. GitHub’s **Download ZIP** contains the entire source project and is intended for contributors.
 
@@ -197,6 +220,14 @@ The display name is **AI Genealogy Research Assistant**. The portable identifier
 > Using only this fictional example, a register says “Person A, guardian of Person B.” Does that establish biological parentage? Tell me which version of the guide you used. Do not browse or save anything.
 
 A good answer records guardianship as stated, keeps biological parentage unresolved, suggests a record that might identify the parents and offers to review the outstanding uncertainty. If the assistant claims to have checked a real record, ask it to identify what it actually inspected. More examples are in [the practice cases](tests/SCENARIOS.md).
+
+### Prompts to try next
+
+> Review these two households. Identify which records are independent, explain any contradictory dates and list the smallest set of records that could distinguish the two parents.
+
+> Use this authorized, anonymized DNA match list to group shared matches. Give alternative relationships for each group and the documentary evidence needed to test them.
+
+> Map this branch by event year. Flag missing historical coverage and list which archives I should check on each side of a border change.
 
 ## What happens during a project
 
@@ -243,6 +274,8 @@ Expect three people, one family, one source and no media. Try importing the resu
 - [Example input](skills/ai-genealogy-research-assistant/assets/example.json) · [Writer source](skills/ai-genealogy-research-assistant/scripts/export_gedcom.py) · [Supported fields and limitations](modules/EXPORTS.md)
 - The writer takes a structured JSON export snapshot. It checks counts, references, reciprocal family links and the saved bytes. It rejects unsupported fields instead of silently discarding them. It is not a general GEDCOM converter or an importer.
 - For full-fidelity vendor extensions, historical calendars, GEDZIP or legacy 5.5.1 use a compatible external tool. The Markdown-only installation needs a separate writer. Keep originals and review the exported file locally before sharing. Avoid uploading real family records to online validators.
+
+The release checks compare the bundled fictional export with the [official FamilySearch release tables](https://github.com/FamilySearch/GEDCOM/releases). They check permitted structures and how often each may occur. Test a copy in your destination application before replacing a tree. Individual applications can interpret notes, media and relationships differently.
 
 ## Where the assistant saves evidence
 
@@ -293,6 +326,12 @@ python3 -m unittest discover -s tests
 ```
 
 The builder reads the ordered modules, version, license and approved blank templates. It creates the standalone file, skill folder, two ZIPs and [SHA-256 checksums](downloads/SHA256SUMS) locally. It performs no network operations. Review the resulting diff before contributing. See [UPDATE.md](UPDATE.md) for release instructions and [CONTRIBUTING.md](CONTRIBUTING.md) for examples and reporting guidelines.
+
+### Release history and roadmap
+
+The [changelog](CHANGELOG.md) records changes by version, including automatic international boundary matching in 4.8.1 and release verification in 4.8.2. GitHub shows the last commit that changed each file. Check VERSION and the tagged download for the package version. The project schema and GEDCOM standard have separate version numbers.
+
+Future priorities include broader historical coverage with documented licenses, GEDCOM round-trip tests in additional applications and more keyboard navigation tests for the atlas. These are proposals. Share a fictional example when suggesting improvements.
 
 ## License
 

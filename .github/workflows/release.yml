@@ -1,0 +1,83 @@
+name: Release checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python tools/build.py --check
+      - run: python -m unittest discover -s tests
+      - run: python tools/check_gedcom.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: cd downloads && sha256sum -c SHA256SUMS
+      - run: python tools/release_notes.py
+      - id: version
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || {
+            [[ "$GITHUB_EVENT_NAME" == push ]] && git diff --name-only "$BEFORE" "$GITHUB_SHA" -- VERSION | grep -qx VERSION
+          }; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+  publish:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.validate.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Tag the tested commit and publish the verified package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(cat VERSION)"
+          tag="v$version"
+          python3 tools/release_notes.py > "$RUNNER_TEMP/notes.md"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            test "$(git rev-list -n 1 "$tag")" = "$GITHUB_SHA"
+          fi
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --draft \
+              --title "AI Genealogy Research Assistant $tag" --notes-file "$RUNNER_TEMP/notes.md" \
+              downloads/ai-genealogy-research-assistant.zip downloads/research-templates.zip \
+              downloads/SHA256SUMS downloads/FamilyAtlas-Demo.html GENEALOGY.md
+          fi
+          test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
+          out="$RUNNER_TEMP/check"
+          gh release download "$tag" --dir "$out"
+          for file in downloads/*.zip downloads/SHA256SUMS downloads/FamilyAtlas-Demo.html GENEALOGY.md; do
+            cmp "$file" "$out/$(basename "$file")"
+          done
+          (cd "$out" && sha256sum -c SHA256SUMS)
+          if [[ "$(gh release view "$tag" --json isDraft --jq .isDraft)" == true ]]; then
+            gh release edit "$tag" --draft=false --latest
+          fi

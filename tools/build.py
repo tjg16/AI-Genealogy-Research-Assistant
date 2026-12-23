@@ -58,14 +58,14 @@ def render():
         check(not re.search(r"\]\((?!https?://)", text), f"Nonportable link in {key}")
         contents.append(f"{number}. {text.splitlines()[0][2:]}")
         sections.append(text.replace("# ", f"# {number}. ", 1).strip())
-    intro = ("Prefer public, free and no-cost government sources. Use paid access only when needed. Start with the interview in section 1 and the research rules in section 2. "
+    intro = ("Trace family lines, compare cited records, preserve documents and explore historical maps. Analyze authorized DNA matches or export FamilySearch GEDCOM 7 on request. Prefer public, free and no-cost government sources. Use paid access only when needed. Start with the interview in section 1 and the research rules in section 2. "
              "Use only the relevant sections. All instructions are included. "
              "Keep project data outside the distribution. Never claim unavailable capabilities.")
     guide = "\n\n".join([title, intro, "\n".join(contents), *sections,
                           "## Distribution license", license_text])
     header = f"""---
 name: {ID}
-description: Research family history, verify genealogical evidence, refresh local HTML family trees and maps, audit and export GEDCOM trees, resolve competing identities and preserve cited records. Use for new or returning genealogy research projects.
+description: Research family history using free sources first, verify cited evidence, preserve documents, map historical borders, analyze authorized DNA matches and export FamilySearch GEDCOM 7. Use for new or returning genealogy projects.
 license: MIT
 metadata:
   version: "{version}"
@@ -75,7 +75,7 @@ metadata:
     skill = header + guide
     ui = f"""interface:
   display_name: "{NAME}"
-  short_description: "Trace family lines and verify historical evidence"
+  short_description: "Trace family trees with cited records, maps and GEDCOM 7"
   default_prompt: "Use ${ID} to start or resume my genealogy research and identify the next record to check."
 """
     folder = f"skills/{ID}/"
@@ -99,6 +99,15 @@ metadata:
     outputs["downloads/SHA256SUMS"] = "".join(
         f"{hashlib.sha256(data).hexdigest()}  {Path(path).name}\n"
         for path, data in sorted(outputs.items()) if path.endswith(".zip")).encode()
+    readme = read("README.md")
+    for pattern, label in [
+        (r"Current version \d+\.\d+\.\d+", f"Current version {version}"),
+        (r"Get \d+ research templates", f"Get {len(forms)} research templates"),
+        (r"All \d+ sections", f"All {len(order)} sections"),
+    ]:
+        readme, count = re.subn(pattern, label, readme)
+        check(count == 1, f"Expected one README label for {label}")
+    outputs["README.md"] = readme.encode()
     return outputs
 
 

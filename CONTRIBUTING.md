@@ -7,3 +7,7 @@ For a new regional research method, specify the jurisdiction, dates of coverage,
 For an implementation change, include a reproducible test. For an instruction change, provide a fictional scenario, expected behavior and an example of a failure. Report the platform you actually tested and any capabilities it lacked. Review generated files and checksums. Submit source and matching outputs together.
 
 If a private record is exposed, avoid quoting it in an issue. Use a private reporting channel offered by the repository owner. Contributions are distributed under [MIT](LICENSE).
+
+## Release verification
+
+For atlas changes, regenerate the fictional demo, run the gallery workflow and inspect all four views before replacing docs/images. Run python3 tools/check_gedcom.py with authenticated GitHub CLI for upstream validation. For offline testing, pass --tables with the directory containing the official substructures.tsv and cardinalities.tsv. Only the online check detects a new upstream version.

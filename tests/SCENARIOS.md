@@ -24,3 +24,7 @@ Use a fictional project, a blocked folder and a shared census record. Verify sta
 ## Map layers
 
 Select a household in the fictional tour. Check names, counts, dates and links against the source register. Change to all events, then marriage only. Burlington should appear only when the marriage is included. Confirm that playback connects residences alone. Check borders, labels, zoom and an event without coordinates. Verify that a blocked export folder is reported independently of successful evidence storage.
+
+## Release verification
+
+Check the tagged ZIPs against SHA256SUMS. In an isolated folder compare the installed instruction body and scripts with the release, generate the fictional tree and GEDCOM, and distinguish deliberately missing example media from broken references. Confirm the prior installation can be restored without touching research.
