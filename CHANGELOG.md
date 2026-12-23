@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.7.0 · 2026-12-23
+
+- Added draggable ancestry, zoom, per-branch expansion, a responsive person panel and reduced-motion transitions.
+- Added residence playback, image magnification and comparison, event-based biographies, printable profiles and a family book.
+- Included a portable fictional tour and regression checks. The project data format remains compatible with 4.5.0.
+
+## 4.6.0 · 2026-12-23
+
+- Added a modern family archive with a focus panel, searchable places and dates, family groups, timelines, a linked source index and a media inventory.
+
 ## 4.5.0 · 2026-12-23
 
 - Added a local FamilyTree.html refresh to the close of every research run. The Python helper bundles a traditional tree, fan chart, searchable people, linked records and an offline residence map.

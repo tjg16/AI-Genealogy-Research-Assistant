@@ -36,3 +36,6 @@ For a temporary personal experiment, attach the existing standalone guide plus a
 - Commit sources, tests and generated files together. Publish only with authorization. If using tags, tag the reviewed commit with v followed by VERSION. The two archives are available directly from downloads even without a separate release.
 - Verify both downloads against downloads/SHA256SUMS. On macOS run `shasum -a 256 -c SHA256SUMS` inside downloads. On Linux use `sha256sum -c SHA256SUMS`.
 - To roll back, restore the previous complete distribution and confirm its version. Preserve every user's separate research directory.
+
+
+Run `python3 tools/demo.py` after changing the atlas and before testing. Publish only the scripted fictional demo. Never substitute real research data.

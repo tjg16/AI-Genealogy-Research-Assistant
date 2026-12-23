@@ -1,4 +1,4 @@
-# AI Genealogy Research Assistant · v4.5.0
+# AI Genealogy Research Assistant · v4.7.0
 
 Start with the interview in section 1 and the research rules in section 2. Use only the relevant sections. All instructions are included. Keep project data outside the distribution. Never claim unavailable capabilities.
 
@@ -835,6 +835,15 @@ The atlas is a local research report. Never upload the user's HTML, records or m
 4. With Python 3.9+ run `python3 scripts/build_atlas.py "SNAPSHOT_PATH" "PROJECT_ROOT"` from the installed skill directory. Replace both arguments with the selected absolute paths. The generator reads its own templates and bundled map, verifies references, stages a complete file and replaces only an existing page bearing its generator marker. Back up the last good atlas and snapshot before a refresh. Preserve unrelated files.
 5. Check the resulting HTML, its reported build time, counts, missing media IDs and a selection of profile, media and map links. Test tree, fan and directory navigation in a browser when supported. Compare the current changes with the previous run. Confirm the map includes only documented residences. Save the atlas path, revision and exceptions in the report and handoff. Give the user a direct link to the saved HTML and invite the uncertainty review.
 6. If there is no person yet, the host is read-only, or the user chose chat only, report that the atlas was not refreshed and why. If the bundled helper is unavailable, use an equivalent offline renderer when supported or provide the reviewed snapshot and local build instructions. If saving fails, preserve the previous atlas, mark it stale and give the next action in NeedsAttention.md. Never report an old file as freshly updated.
+
+Check the family timeline and its event filters, source citations, family groups and links to missing documents. Show dates as recorded. The first four-digit year sets the display order only. A citation means the record was referenced, not that it proves the claim.
+
+## Interactive archive review
+
+- Test zoom, branch toggles, centering, the person preview, fan, people search, timeline, sources, map and printable book. Verify a portrait or scan opens when available. Compare two images only when at least two are available. PDFs and unsupported image formats use the linked original.
+- The optional playback draws modern map connections between dated residence records for a single person. Only coordinates with a single explicitly dated record in a year qualify. Use a four-digit year or GEDCOM day/month/year with a three-letter month. Never turn a connection into a claim about the actual route, historical boundaries, residence duration or a move date.
+- Review assembled life stories against source notes before sharing. Preserve date qualifiers and contradictions. Use confirmed events for factual statements and attribute recollections in notes. Include the family book and individual print options in the handoff. Check for living people and restricted information before any sharing.
+- For keyboard users, focus the scroll region and use the arrow keys. Honor reduced motion. Report limitations honestly when a preview blocks local media or printing. Open the original HTML alongside its records for full browser access.
 
 ## Snapshot format
 

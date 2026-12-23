@@ -13,7 +13,7 @@ function get(selector) {
 }
 get('#records').textContent=input;
 let render;
-const context = {
+const context = {clearInterval(){},
   location:{hash:''},
   document:{querySelector:get,querySelectorAll:()=>[]},
   window:{scrollTo(){},addEventListener(event,fn){render=fn}}
@@ -46,3 +46,33 @@ get('#search').oninput();
 assert.match(get('main .grid').innerHTML,/Émile/);
 assert.doesNotMatch(get('main .grid').innerHTML,/Marion/);
 assert.match(open('#person/REMOVED'),/Profile unavailable/);
+assert.match(open('#timeline'),/1940/);
+assert.match(open('#timeline/P1'),/Montréal/);
+assert.doesNotMatch(get('main').innerHTML,/Lyon/);
+get('#period').onchange({target:{value:'Marriage'}});
+assert.match(get('#history').innerHTML,/Noah Lake/);
+assert.doesNotMatch(get('#history').innerHTML,/1914/);
+assert.match(open('#sources'),/Sketchbook/);
+assert.match(open('#sources/S1'),/Page 4/);
+assert.match(open('#person/P1'),/#sources\/S1/);
+open('#people');get('#search').value='Boston';get('#search').oninput();
+assert.match(get('main .grid').innerHTML,/June Lake/);
+assert.match(open('#tree/P1'),/Life timeline/);
+assert.match(open('#families'),/June Lake/);
+assert.match(open('#tree/P1'),/Grandparent/);
+assert.match(open('#tree/P1'),/Hide parents of Arthur Vale/);
+assert.match(open('#tree/P1'),/Zoom in/);
+assert.match(open('#person/P1'),/Clara Vale married .*Noah Lake/);
+assert.match(open('#person/P1'),/View &amp; compare/);
+assert.match(open('#book'),/Source register/);
+assert.equal((get('main').innerHTML.match(/class="chapter"/g)||[]).length,10);
+assert.match(open('#map/P1'),/Play residences/);
+get('#backStop').onclick();
+assert.match(get('#stopName').textContent,/1931/);
+get('#forwardStop').onclick();
+assert.match(get('#stopName').textContent,/1950/);
+assert.match(get('#mapbox').innerHTML,/class="track"/);
+assert.doesNotMatch(open('#map/P2'),/Play residences/);
+assert.equal(vm.runInNewContext(`stopsFor({id:'P1',residences:[
+ {date:'ABT 1900',lat:1,lon:2},{date:'1910',lat:1,lon:2},{date:'1910',lat:2,lon:3},
+ {date:'2 FEB 1911',lat:3,lon:4},{date:'1912'}]}).length`,context),1);

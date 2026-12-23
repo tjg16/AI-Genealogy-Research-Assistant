@@ -22,14 +22,23 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 
 ## Explore your family atlas
 
-**Finish each research run with a family tree you can open in your browser.** The assistant refreshes `FamilyTree.html` in your research folder from the current project snapshot. The diagrams, profiles and map work locally without an account, hosting or an internet connection.
+**New in 4.7.0 · Follow a branch, check its evidence and print its story.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
 
-| View | How to explore |
+Start with Clara Vale. Select her father Arthur to see his life alongside the tree. Open Clara’s profile and follow the citation for her 1931 Montréal residence to page 4 of the household register. Then play her two recorded residences and compare the illustrated index cards. One missing sketchbook is deliberately flagged so you can see how the archive handles an incomplete record.
+
+| Explore | What you can do |
 |---|---|
-| Tree | Follow parents and grandparents, then explore a partner or child. Select any relative and choose **Center tree here** to follow another branch. |
-| Fan chart | Switch between two, three and four generations. Blank wedges reveal missing ancestors. Select a name to read the evidence. |
-| People | Search names and IDs, including people with no verified family links. Each person has a bookmarkable page with relatives, events, residences, photos, descriptions and document links. |
-| Map | See recorded residences across the family or filter to one person. Select a pin to find who lived there, or locate a place from the list. Places awaiting coordinates stay listed. |
+| **Tree** | Drag or scroll, zoom, fit and recenter. Open one branch with **+** or reveal another generation across branches. Up to five generations of ancestors can be open above the focus person. Center on another person to go further. |
+| **Person details** | Select a different card to update the details panel, then select it again or choose **View profile**. Review relatives, residences, descriptions, sources and a life story assembled from the recorded events. On smaller screens the panel moves below the chart. |
+| **Fan chart** | Switch between two, three and four ancestral generations. Select a named segment to inspect its profile. Blank wedges represent unknown ancestors. |
+| **People and timeline** | Search names, IDs, places and dates. Filter events across the family or follow one person. The first four-digit year controls ordering. A date qualifier stays visible. |
+| **Residence map** | Select **Map residences** on a profile. Play, pause, step or scrub across mapped residences in distinct years. A dashed connection represents an interval between records. Actual routes and historical boundaries are unknown. Undated, approximate, unmapped and same-year entries remain in the index. |
+| **Sources and gallery** | Follow citations to specific pages. Open a supported image with **View & compare**, zoom up to 8×, scroll around the scan and compare a second image. Use the arrow keys to browse and Escape to close. PDFs and other documents open with their own viewer. |
+| **Family book** | Print one profile or open **Family book** for a chapter per person and a source register. Choose **Print or save PDF** in a standalone browser. Review living people and sensitive details before sharing. |
+
+**Accessible by design.** Use Tab to move through links, buttons and the chart. Arrow keys pan the focused chart. Labels, numbered map markers and selection outlines supplement color. The archive respects the device’s reduced-motion preference. Playback starts only when requested. Embedded previews may limit printing and access to local files.
+
+**Your archive travels with you.** At the end of each research run, a capable host refreshes `FamilyTree.html` from reviewed project data. The diagrams, profiles, indexes, map and book run offline. The downloadable fictional demo embeds two purpose-made comparison cards. Real projects retain local links to the research files.
 
 **Try it with fictional data.** Extract the [skill ZIP](downloads/ai-genealogy-research-assistant.zip?raw=true). From the extracted skill folder run the following with Python 3.9+ and open the generated HTML in a browser with JavaScript enabled.
 
