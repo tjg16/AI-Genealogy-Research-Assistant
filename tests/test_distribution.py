@@ -1,0 +1,56 @@
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import unittest
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+SLUG = 'ai-genealogy-research-assistant'
+
+
+class Distribution(unittest.TestCase):
+    def test_rebuild(self):
+        subprocess.run([sys.executable, str(ROOT / 'tools/build.py'), '--check'], check=True)
+
+    def test_skill(self):
+        guide = (ROOT / 'GENEALOGY.md').read_text(encoding='utf-8')
+        version = (ROOT / 'VERSION').read_text().strip()
+        with ZipFile(ROOT / 'downloads' / (SLUG + '.zip')) as z:
+            self.assertIsNone(z.testzip())
+            self.assertEqual(set(z.namelist()), {SLUG + '/' + f for f in ('SKILL.md','LICENSE','agents/openai.yaml')})
+            skill = z.read(SLUG + '/SKILL.md').decode()
+            self.assertEqual(skill.split('---\n', 2)[2].lstrip(), guide)
+            self.assertIn('name: ' + SLUG + '\n', skill)
+            self.assertIn('version: "' + version + '"', skill)
+            self.assertIn('AI Genealogy Research Assistant', z.read(SLUG + '/agents/openai.yaml').decode())
+            self.assertNotIn('](references/', skill)
+            self.assertIn('What is still uncertain', guide)
+            self.assertIn('NeedsAttention.md', guide)
+            self.assertIn('SSN REDACTED', guide)
+            self.assertIn('independently sourced', guide)
+
+    def test_templates(self):
+        expected = {p.relative_to(ROOT).as_posix() for p in (ROOT/'templates').rglob('*') if p.is_file()}
+        with ZipFile(ROOT/'downloads/research-templates.zip') as z:
+            self.assertEqual(set(z.namelist()), expected | {'LICENSE'})
+            self.assertIsNone(z.testzip())
+            state = json.loads(z.read('templates/10_StructuredData/ProjectState.json'))
+            self.assertIsNone(state['project_id'])
+            self.assertEqual(state['uncertainty_review']['numbered_items'], [])
+
+    def test_links(self):
+        for p in ROOT.rglob('*.md'):
+            for link in re.findall(r'\]\(([^)]+)\)', p.read_text(encoding='utf-8')):
+                if link.startswith(('https://', '#')):
+                    continue
+                self.assertTrue((p.parent / link.split('?')[0].split('#')[0]).exists(), (p,link))
+
+    def test_downloads(self):
+        sums = (ROOT/'downloads/SHA256SUMS').read_text().splitlines()
+        self.assertEqual(len(sums), 2)
+        for line in sums:
+            digest, filename = line.split()
+            self.assertEqual(hashlib.sha256((ROOT/'downloads'/filename).read_bytes()).hexdigest(), digest)

@@ -1,0 +1,123 @@
+"""Build or check the portable distributions. No network, credentials or dependencies."""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+from zipfile import ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+NAME = "AI Genealogy Research Assistant"
+ID = "ai-genealogy-research-assistant"
+
+
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8").rstrip() + "\n"
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def archive(files):
+    buf = io.BytesIO()
+    with ZipFile(buf, "w") as out:
+        for name, data in sorted(files.items()):
+            info = ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            out.writestr(info, data)
+    with ZipFile(buf) as test:
+        check(test.testzip() is None and set(test.namelist()) == set(files), "ZIP error")
+    return buf.getvalue()
+
+
+def render():
+    version = read("VERSION").strip()
+    check(re.fullmatch(r"\d+\.\d+\.\d+", version), "Use a numeric major.minor.patch version")
+    order = read("modules/order.txt").split()
+    modules = {p.stem: read(p) for p in (ROOT / "modules").glob("*.md")}
+    check(len(order) == len(set(order)) and set(order) == set(modules), "Check modules/order.txt")
+    check(order[:2] == ["ONBOARDING", "CORE"], "Keep the first two entry points stable")
+    check(all(s.startswith("# ") for s in modules.values()), "Every module needs a title")
+    state = json.loads(read("templates/10_StructuredData/ProjectState.json"))
+    sample = re.search(r"```json\n(.*?)\n```", modules["TEMPLATES"], re.S)
+    check(sample and json.loads(sample[1]) == state, "State form differs from its example")
+    license_text = read("LICENSE")
+    title = f"# {NAME} · v{version}"
+    contents, sections = [], []
+    for number, key in enumerate(order, 1):
+        def link(match):
+            label, dest = match.groups()
+            check(dest in order, f"Broken module reference {dest}")
+            return f"{label} (section {order.index(dest) + 1})"
+        text = re.sub(r"\[([^\]]+)\]\(([A-Z_]+)\.md\)", link, modules[key])
+        check(text.count("```") % 2 == 0, f"Unclosed code block in {key}")
+        check(not re.search(r"\]\((?!https?://)", text), f"Nonportable link in {key}")
+        contents.append(f"{number}. {text.splitlines()[0][2:]}")
+        sections.append(text.replace("# ", f"# {number}. ", 1).strip())
+    intro = ("Start with the interview in section 1 and the research rules in section 2. "
+             "Use only the relevant sections. All instructions are included. "
+             "Keep project data outside the distribution. Never claim unavailable capabilities.")
+    guide = "\n\n".join([title, intro, "\n".join(contents), *sections,
+                          "## Distribution license", license_text])
+    header = f"""---
+name: {ID}
+description: Research family history, verify genealogical evidence, audit GEDCOM trees, resolve competing identities and preserve cited records. Use for new or returning genealogy research projects.
+license: MIT
+metadata:
+  version: "{version}"
+---
+
+"""
+    skill = header + guide
+    ui = f"""interface:
+  display_name: "{NAME}"
+  short_description: "Trace family lines and verify historical evidence"
+  default_prompt: "Use ${ID} to start or resume my genealogy research and identify the next record to check."
+"""
+    folder = f"skills/{ID}/"
+    outputs = {"GENEALOGY.md": guide, folder + "SKILL.md": skill, folder + "agents/openai.yaml": ui}
+    outputs = {p: s.encode("utf-8") for p, s in outputs.items()}
+    install = {p.removeprefix("skills/"): data for p, data in outputs.items() if p.startswith(folder)}
+    install[ID + "/LICENSE"] = license_text.encode()
+    forms = {}
+    for rel in read("tools/forms.txt").splitlines():
+        check(re.fullmatch(r"[A-Za-z0-9_/]+\.(md|json)", rel), "Unsafe template path")
+        p = ROOT / "templates" / rel
+        check(not p.is_symlink() and (ROOT / "templates") in p.resolve().parents, "Unexpected link")
+        forms["templates/" + rel] = read(p).encode()
+    check(len(forms) == len(set(forms)) and len(forms) == len(read("tools/forms.txt").splitlines()), "Duplicate form")
+    outputs["downloads/" + ID + ".zip"] = archive(install)
+    outputs["downloads/research-templates.zip"] = archive({**forms, "LICENSE": license_text.encode()})
+    outputs["downloads/SHA256SUMS"] = "".join(
+        f"{hashlib.sha256(data).hexdigest()}  {Path(path).name}\n"
+        for path, data in sorted(outputs.items()) if path.endswith(".zip")).encode()
+    return outputs
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Report drift without writing files")
+    args = parser.parse_args()
+    changes = []
+    for rel, data in render().items():
+        path = ROOT / rel
+        check(ROOT in path.resolve().parents and not path.is_symlink(), "Unsafe output")
+        current = path.read_bytes() if path.exists() else None
+        if current and not rel.endswith(".zip"):
+            current = current.replace(b"\r\n", b"\n")
+        if current != data:
+            changes.append(rel)
+            if not args.check:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+    if changes and args.check:
+        raise SystemExit("Stale or missing files: " + ", ".join(changes))
+    print("Updated " + ", ".join(changes) if changes else "All generated files match.")
+
+
+if __name__ == "__main__":
+    main()

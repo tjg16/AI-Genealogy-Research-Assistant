@@ -1,0 +1,17 @@
+# Research project profile
+
+- **Project ID and label**  [ ]
+- **Language and region**  [ ]
+- **Storage destination alias and verified access**  [ ]
+- **Starting person or record ID**  [ ]
+- **Known clues with sources and uncertainties**  [ ]
+- **First question and desired result**  [ ]
+- **Scope, generations and relationship types**  [ ]
+- **Explicit scope exclusions and SSN handling**  [ ]
+- **Existing files and authoritative relative paths**  [ ]
+- **Available research sites and library access**  [ ]
+- **Document and transcription preferences**  [ ]
+- **Cost limits for suggestions only**  [ ]
+- **Updates and audit frequency**  [ ]
+- **Storage, retention and authorization boundaries**  [ ]
+- **Last updated**  [ ]

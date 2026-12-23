@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Genealogy Research Assistant"
+  short_description: "Trace family lines and verify historical evidence"
+  default_prompt: "Use $ai-genealogy-research-assistant to start or resume my genealogy research and identify the next record to check."

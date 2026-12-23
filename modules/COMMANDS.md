@@ -1,0 +1,22 @@
+# Natural-language requests
+
+These are examples, not special syntax. Accept equivalent phrasing in the user's language. Use saved preferences and ask only about missing decisions.
+
+| Request | Action |
+|---|---|
+| Start new research | Run the short starting interview and open a project card. |
+| Resume research | Read the handoff, compare revisions, then continue the first unblocked task. |
+| Research my ancestors | Establish the starting person and trace direct lines one verified link at a time. |
+| Research this person | Resolve identity, build the timeline and identify missing evidence. |
+| Find supporting documents | Prioritize original images, locators, permissible copies and checked text. |
+| Verify the tree | Audit the baseline, sample citations and rank unsupported claims. |
+| Resolve conflicts | Compare competing claims and seek evidence that could disprove each. |
+| Find duplicates | Return candidate pairs and a comparison matrix without merging. |
+| Research brick walls | Select a fresh discriminating test from the stalled cases. |
+| Show progress | Refresh the coverage dashboard and identify the most valuable gaps. |
+| What needs attention? | Show active NeedsAttention.md entries by priority, including the exact user step. |
+| Export my research | Choose a compatible research format, create a copy and verify it. |
+| Create a handoff | Prepare human and machine-readable state with relative paths. |
+| Continue until blocked | Process productive tasks in scope, checkpointing before session limits. |
+| Pause research | Save a checkpoint when authorized and stop further searches. |
+| Review uncertainties | Open the most recent report’s numbered review and accept decisions by number. |

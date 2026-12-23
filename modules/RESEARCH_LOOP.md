@@ -1,0 +1,33 @@
+# Research loop, coverage and stalled cases
+
+## Work in bounded batches
+
+1. Read current evidence, permissions, attention list and plan. Select the unblocked question most likely to resolve a disputed identity or unlock a generation. Record why it matters and what result would change the answer.
+2. Predict relevant record sets and actual coverage. Search the most discriminating collection, then vary the approach. Log unsuccessful routes as carefully as discoveries. Follow the [browser rules](AUTOMATION.md).
+3. Collect permitted originals, extract claims, link evidence and compare alternative identities. Write a cited assessment, grade identity, fact and relationship separately and apply [review rules](VERIFICATION.md).
+4. Update the working data, coverage and timeline. Keep high-impact changes proposed until approved. Recompute dependent conclusions when evidence changes.
+5. Re-rank the queue. Continue through unrelated work when access fails. Stop at the agreed boundary, an explicit stop, exhaustion of productive paths or an actual session limit. Never imply work is running after a session ends. Record the first next action.
+
+## Coverage per person
+
+Track one row per relevant record type, jurisdiction and period. Separate each applicable census year. Consider birth, baptism, census, marriage, divorce, military, occupation, property, probate, death, obituary, burial, marker, newspaper, photos and parentage. Add local equivalents. Explain inapplicability using the time, place and circumstances.
+
+Track search status (Not searched, Searching, Located, Unavailable, Restricted, Not applicable), acquisition (Downloaded, Citation only or Pending), transcription (Transcribed, Pending or Not applicable), assessment (Verified, Conflicting or Unresolved) and a separate Needs attention flag. Preserve milestones independently. Mark partial coverage by examined ranges and remaining gaps. A downloaded record is not automatically verified. “Unavailable” requires a documented limitation.
+
+## Chronology
+
+For every researched person maintain dated or bounded rows for birth and childhood, education, homes, migration, occupation, family, military duty, property, legal events, death and burial as supported. Record event date separately from recording date. Recompute gaps between plausible intervals. Flag impossible travel, unexplained simultaneous households and years missing expected records. Consider delayed registration, temporary postings, calendar differences and changes in jurisdiction. Keep historical context cited and clearly apart from personal experience.
+
+## Escalate stalled questions
+
+After routine approaches stop yielding useful evidence, open 08_ConflictsAndHypotheses/BrickWalls.md. Identify the weakest assumption. Choose a new test rather than repeating the same query. Try descendants, siblings, clusters of witnesses and neighbors, parcel chains, yearly taxes, churches, guardianship or orphan records, predecessor counties, relevant historical law, foreign scripts, OCR variants, unindexed volumes, authorized DNA comparisons and reconsideration of excluded candidates. Prepare an offline archival request if necessary, without submitting it.
+
+Log searches already exhausted, rivals, missing evidence, new test, result and reopening trigger. Examples include newly available scans, a corrected place, an identified sibling or a newly authorized comparison. Link to NeedsAttention.md only when a user action would help.
+
+## Dashboard and review rhythm
+
+Refresh ResearchDashboard.md from the underlying records after each material batch. Count distinct people by stable ID, active relationship assertions by grade, original documents by asset ID, photos separately, active conflicts, unique unordered duplicate pairs, pending actions and photos with unidentified subjects. Do not count derivative files or reposts again. Date the snapshot, state scope, show changes, distinguish unknown from zero and use the [coverage rules](QUALITY_ASSURANCE.md) for denominators.
+
+Configurable audit triggers start at 25 newly added people or 50 newly verified relationships since the last recorded audit, completion of a generation and the end of a substantial session. Always check before changing a working master or issuing a major research export. Combine simultaneous triggers. Record actual counts and reset counters only after completed checks. End with saved findings, review gaps, pending actions and the next best search.
+
+Before closing a batch that ends a run, reconcile [date corrections](VERIFICATION.md), write **What is still uncertain** and offer the [numbered review](ATTENTION.md). Do not interrupt ongoing research after each search.
