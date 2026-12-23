@@ -27,12 +27,24 @@ assert.match(open('#tree/P1'), /href="#person\/P9"/);
 assert.match(open('#fan/P1'), /href="#person\/P7"/);
 get('#depth').onchange({target:{value:4}});
 assert.ok((get('main').innerHTML.match(/<path /g)||[]).length >= 30);
-for(const p of JSON.parse(input).people)assert.ok(open('#person/'+p.id).includes('Person · '+p.id));
+get('#depth').onchange({target:{value:8}});
+assert.equal((get('main').innerHTML.split('<svg class="fan"')[1].split('</svg>')[0].match(/<path /g)||[]).length,511);
+assert.doesNotMatch(get('main').innerHTML,/fill="undefined"/);
+assert.match(get('main').innerHTML,/Fit fan/);
+for(const p of JSON.parse(input).people){
+ const page=open('#person/'+p.id);
+ assert.ok(page.includes('Person · '+p.id));
+ assert.match(page,/Life story/);
+ assert.doesNotMatch(page,/No recorded events yet/);
+}
 const profile=open('#person/P1');
 assert.match(profile,/Sketchbook/);
 assert.match(profile,/File unavailable/);
 assert.match(profile,/Portrait%20One.jpg/);
 assert.match(profile,/Family%20Register.pdf/);
+assert.match(profile,/class="document-preview"/);
+assert.match(profile,/Preview &amp; zoom PDF/);
+assert.match(profile,/data-photo="M0"/);
 assert.ok(!profile.includes('<em>unsafe</em>'));
 assert.match(open('#person/P2'),/Family%20Register.pdf/);
 assert.match(open('#map/P1'),/Boston/);
@@ -64,7 +76,7 @@ assert.match(open('#families'),/June Lake/);
 assert.match(open('#tree/P1'),/Grandparent/);
 assert.match(open('#tree/P1'),/Hide parents of Arthur Vale/);
 assert.match(open('#tree/P1'),/Zoom in/);
-assert.match(open('#person/P1'),/Clara Vale married .*Noah Lake/);
+assert.match(open('#person/P1'),/Clara married .*Noah Lake/);
 assert.match(open('#person/P1'),/View &amp; compare/);
 assert.match(open('#book'),/Source register/);
 assert.equal((get('main').innerHTML.match(/class="chapter"/g)||[]).length,10);
@@ -146,3 +158,90 @@ assert.ok(!mapMarkup().includes('Boston'));
 assert.ok(mapMarkup().includes('class="international"'));
 get('#era').onchange({target:{value:'modern'}});
 assert.ok(!mapMarkup().includes('class="international"'));
+
+// Welcome, composable family-line / birth-year filters and session favorites.
+assert.match(open('#home'),/A few lives to explore/);
+assert.match(get('main').innerHTML,/Choose a family branch/);
+open('#people');get('#clearFilters').onclick();
+assert.match(open('#people/P2'),/Family line/);
+assert.match(get('main .grid').innerHTML,/Jasper Vale/);
+assert.match(get('main .grid').innerHTML,/June Lake/);
+assert.doesNotMatch(get('main .grid').innerHTML,/Marion Roy/);
+get('#clearFilters').onclick();
+get('#bornFrom').value='1850';get('#bornThrough').value='1860';get('#bornFrom').oninput();
+assert.match(get('main .grid').innerHTML,/Iris Ward/);
+assert.doesNotMatch(get('main .grid').innerHTML,/Clara Vale/);
+get('#bornThrough').value='1800';get('#bornThrough').oninput();
+assert.match(get('#directoryStatus').textContent,/starting year/);
+get('#clearFilters').onclick();
+vm.runInNewContext("toggleFavorite('P7')",context);
+assert.match(open('#favorites'),/Iris Ward/);
+assert.match(get('main').innerHTML,/Browser storage is unavailable/);
+open('#people');get('#onlyFavorites').checked=true;get('#onlyFavorites').onchange();
+assert.match(get('main .grid').innerHTML,/Iris Ward/);
+assert.doesNotMatch(get('main .grid').innerHTML,/Clara Vale/);
+vm.runInNewContext("toggleFavorite('P7')",context);
+assert.match(open('#favorites'),/Find someone to save/);
+const span=date=>Array.from(vm.runInNewContext('birthSpan({events:[{tag:"BIRT",date:'+JSON.stringify(date)+'}]})',context)||[]);
+assert.deepEqual(span('BET 1850 AND 1860'),[1850,1860]);
+assert.deepEqual(span('BEF 1850'),[-Infinity,1849]);
+assert.deepEqual(span('AFT 1850'),[1851,Infinity]);
+assert.deepEqual(span('ABT 1850'),[1850,1850]);
+assert.deepEqual(span('unknown'),[]);
+assert.equal(vm.runInNewContext('sourceLink({url:"javascript:alert(1)"})',context),'');
+assert.match(vm.runInNewContext('sourceLink({url:"https://www.findagrave.com/memorial/123"})',context),/View original source/);
+
+// Rich record context stays escaped and uncertainty markers remain intact.
+const contextMarkup=vm.runInNewContext(`artifactInfo({id:'RICH',title:'Register',summary:'<b>unsafe</b>',keyFacts:['Name: Clara'],transcript:'Clara [?]',translation:'[illegible]',reference:'Volume 2',imageNumber:'12'})`,context);
+assert.match(contextMarkup,/&lt;b&gt;unsafe&lt;\/b&gt;/);
+assert.doesNotMatch(contextMarkup,/<b>unsafe/);
+assert.match(contextMarkup,/Clara \[\?\]/);
+assert.match(contextMarkup,/Volume 2/);
+assert.match(contextMarkup,/Related documents/);
+assert.match(open('#timeline/P1'),/timeline-story/);
+get('#timelineMode').onchange({target:{value:'events'}});
+assert.match(get('#history').innerHTML,/class="moment"/);
+get('#timelineMode').onchange({target:{value:'stories'}});
+assert.match(get('#history').innerHTML,/timeline-story/);
+assert.match(open('#person/P4'),/Grandparent relative to Clara Vale/);
+open('#tree/P4');
+assert.match(open('#person/P4'),/Grandparent relative to Clara Vale/);
+assert.match(open('#gaps/P1'),/First parent of/);
+assert.match(get('main').innerHTML,/No specific collection has been selected yet/);
+get('#gapDepth').onchange({target:{value:8}});
+assert.match(get('main').innerHTML,/Generation 8/);
+const graphChecks=vm.runInNewContext(`(()=>{
+ const ids=['TR','TP','TQ','TG','TA','TC','TU'];
+ for(const id of ids){const p={id,names:[id]};people.set(id,p);origins.set(id,[]);family.set(id,[])}
+ function group(child,first,second){
+  const f={id:'F'+child,husband:first,children:[{person:child,pedigree:'BIRTH'}]};if(second)f.wife=second;
+  origins.set(child,[f]);for(const p of parents(f).filter(Boolean))family.get(p.id).push(f);return f;
+ }
+ const root=people.get('TR'),target=people.get('TA');target.sex='F';
+ const f=group('TR','TP','TQ');group('TP','TG');group('TQ','TG');group('TA','TG');group('TC','TA');
+ const aunt=relationship(target,root),cousin=relationship(people.get('TC'),root);
+ const repeated=generationRows(root,2)[1];
+ f.children[0].pedigree='ADOPTED';const adoptive=relationship(people.get('TP'),root);
+ group('TG','TR');const cycle=generationRows(root,3)[2];
+ return JSON.stringify({aunt,cousin,adoptive,known:repeated.known,distinct:repeated.distinct,blocked:cycle.blocked,unrelated:relationship(people.get('TU'),root)});
+})()`,context);
+const checks=JSON.parse(graphChecks);
+assert.equal(checks.aunt,'aunt');
+assert.match(checks.cousin,/1st cousin/);
+assert.match(checks.adoptive,/adoptive links/);
+assert.equal(checks.known,2);assert.equal(checks.distinct,1);assert.equal(checks.blocked,2);
+assert.equal(checks.unrelated,'No recorded connection');
+
+// Confirm that actual relatives beyond the fourth ancestor ring remain linked.
+const deepFan=vm.runInNewContext(`(()=>{
+ let previous=people.get('P1');
+ for(let i=1;i<=8;i++){
+  const next={id:'DEEP'+i,names:['Ancestor '+i]};
+  const f={id:'DEEPF'+i,husband:next.id,children:[{person:previous.id}]};
+  people.set(next.id,next);origins.set(previous.id,[f]);origins.set(next.id,[]);
+  previous=next;
+ }
+ depth=8;
+ return fan(people.get('P1'));
+})()`,context);
+assert.match(deepFan,/href="#person\/DEEP8"/);

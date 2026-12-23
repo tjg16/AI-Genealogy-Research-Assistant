@@ -109,13 +109,32 @@ def prepare(data, root):
     screen(data)
     research=data.get('research',{})
     require(isinstance(research,dict) and set(research)<=set(
-            'queue changes conflicts assessments milestones chapters places overlays'.split()),'Unexpected research data')
+            'queue changes conflicts assessments milestones chapters places overlays timeline gaps'.split()),'Unexpected research data')
     for key in research:
         for entry in array(research,key):
             inspect(entry)
             if key=='conflicts':array(entry,'alternatives')
+            if key=='timeline':
+                require(all(isinstance(entry.get(field),str) and entry[field].strip()
+                            for field in ('title','text','date')), 'Timeline stories need title, text and date')
+                for person in array(entry,'people'):reference(person,'people')
+            if key=='gaps':
+                reference(entry.get('person'),'people')
+                require(isinstance(entry.get('nextRecord'),str) and entry['nextRecord'].strip(),
+                        'Generation gap needs a next record to seek')
+                require('parentSlot' not in entry or type(entry['parentSlot']) is int
+                        and entry['parentSlot'] in (0,1), 'Parent slot must be 0 or 1')
+                if 'family' in entry:reference(entry['family'],'families')
     for person in data['people']:
-        for entry in array(person,'stories')+array(person,'checklist'):inspect(entry)
+        for entry in array(person,'stories')+array(person,'checklist'):
+            inspect(entry)
+            for linked in array(entry,'people'):reference(linked,'people')
+            if 'date' in entry:require(isinstance(entry['date'],str),'Expected story date text')
+    for item in data['media']:
+        for field in ('date','reference','imageNumber','summary','credit','transcript','translation'):
+            if field in item:require(isinstance(item[field],str),'Expected media text for '+field)
+        require(all(isinstance(fact,str) for fact in array(item,'keyFacts')),'Expected text key facts')
+        for linked in array(item,'relatedMedia'):reference(linked,'media')
     def point(pt):
         require(isinstance(pt,list) and len(pt)==2 and all(type(n) in (int,float) and
                 abs(n)<=limit for n,limit in zip(pt,[180,90])),'Expected valid longitude and latitude')
@@ -363,6 +382,36 @@ def international(data,root,modern,mode):
     return layers,stats
 
 
+# Research assessments stay in the source snapshot, outside the web publication.
+PUBLIC_NOTE_LABEL = re.compile(
+    r'^\s*(?:[-*#>]\s*)?(?:\*\*)?(?:(?:fact|edge|path|identity|relationship|evidence)\s+)?'
+    r'(?:grades?|paths?|informants?)(?:\s+notes?)?(?:\*\*)?\s*[:=|]', re.I)
+PUBLIC_METADATA = {
+    'grade', 'grades', 'rating', 'factgrade', 'edgegrade', 'pathgrade', 'identitygrade',
+    'relationshipgrade', 'evidencegrade', 'path', 'paths', 'pathnotes',
+    'informant', 'informants', 'informantnotes', 'gradenotes',
+}
+
+
+def publication_data(value, field=None):
+    """Copy publication data without internal assessment fields or labeled notes.
+
+    Only labeled metadata lines are removed from prose. Ordinary historical
+    mentions of a path or a record informant remain part of the account.
+    Never modifies the reviewed source JSON or its evidence files.
+    """
+    if isinstance(value, dict):
+        return {key: publication_data(item, key) for key, item in value.items()
+                if re.sub('[^a-z]', '', key.lower()) not in PUBLIC_METADATA}
+    if isinstance(value, list):
+        return [clean for item in value
+                if (clean := publication_data(item, field)) != '']
+    if isinstance(value, str) and field in {'notes', 'note', 'text', 'description', 'reason', 'gaps'}:
+        return '\n'.join(line for line in value.splitlines()
+                         if not PUBLIC_NOTE_LABEL.match(line))
+    return value
+
+
 def refresh(snapshot, directory, maps='auto'):
     root = Path(directory).resolve(strict=True)
     output = root / 'FamilyTree.html'
@@ -373,6 +422,7 @@ def refresh(snapshot, directory, maps='auto'):
     data = json.loads(Path(snapshot).read_text(encoding='utf-8-sig'), object_pairs_hook=unique,
                       parse_constant=lambda _: None)
     missing = prepare(data, root)
+    data = publication_data(data)
     data['updated'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
     packed = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(',',':'))
     require(not SSN.search(packed), 'Possible SSN. Review snapshot before generating.')

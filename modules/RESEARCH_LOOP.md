@@ -10,9 +10,18 @@
 
 ## Coverage per person
 
-Track one row per relevant record type, jurisdiction and period. Separate each applicable census year. Consider birth, baptism, census, marriage, divorce, military, occupation, property, probate, death, obituary, burial, marker, newspaper, photos and parentage. Add local equivalents. Explain inapplicability using the time, place and circumstances.
+Track one row per relevant record type, jurisdiction and period. Separate each applicable census year. Consider birth, baptism, census, marriage, divorce, military, occupation, property, probate, death, obituary, burial, marker, newspaper, photos and parentage. For deceased people include a Find a Grave individual memorial search, review of its linked Family Members listings, a headstone-image check and an obituary-image check as distinct coverage items. Record candidates, memorial IDs, relationship leads, permitted assets and missing actions. Add local equivalents. Explain inapplicability using the time, place and circumstances.
 
 Track search status (Not searched, Searching, Located, Unavailable, Restricted, Not applicable), acquisition (Saved and verified, Reused and verified, Partial, Pending or Citation only), transcription (Transcribed, Pending or Not applicable), assessment (Verified, Conflicting or Unresolved) and a separate Needs attention flag. Preserve milestones independently. Mark partial coverage by examined ranges and remaining gaps. A downloaded record is not automatically verified. “Unavailable” requires a documented limitation.
+
+## Generation gaps and the next useful record
+
+After each research batch, summarize ancestry one documented generation at a time from the agreed starting person. Identify the selected parent groups and any alternate social, adoptive or disputed connections. Count recorded ancestor slots separately from distinct people; repeated ancestors occupy more than one slot. Flag cycles rather than extending them. A missing parent creates an open question, not an unnamed person to insert into the accepted tree. Later blank generations may depend on resolving the same earlier gap.
+
+For each missing parent of a named person, record the child's stable person ID, the parent slot if relevant, question, strongest anchor, best next record, holding collection or custodian when known, date or locality range, why the record could distinguish candidates, access status and remaining action. A single record may address both missing parents; link it to both questions. Do not invent a register, image, page or availability claim. If the collection is unknown, say so and propose identifying the appropriate birth, baptism, marriage, probate or other discriminating series. For blocked originals, separate the inspected index from the uninspected image and keep the limitation visible.
+
+Save these plans in the research queue and include reviewed display copies in `research.gaps` for the atlas using the [atlas schema](ATLAS.md). Keep candidates, confidence grades and full proof analysis in the private research records. The reader-facing generation summary shows the gap and next useful record without grading badges. End the batch with a plain-language account of what is new, accepted versus a lead, what blocked progress and what record to try next. Continue unblocked work within the agreed scope.
+
 
 ## Chronology
 

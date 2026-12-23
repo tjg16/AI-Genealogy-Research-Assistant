@@ -30,6 +30,32 @@ The named services below are examples, many from the United States. Substitute r
 | Historic geography | Atlas of Historical County Boundaries, David Rumsey Map Collection, gazetteers, local plat maps | Check map date, labels, scale, boundaries and record custody. |
 | Other jurisdictions | Reclaim the Records, national and provincial archives, The National Archives (UK), local record offices, religious institutions | Follow the person’s actual place, language, legal status, occupation and migration route. |
 
+## International starting points
+
+These are routing leads, not promises of complete coverage or unrestricted image downloads. Match the actual jurisdiction, denomination, language and event period first. Check the current collection description, surviving volumes, index coverage, image access and copying terms on each research run. Record those checks and use the relevant archive or civil registrar when a portal is incomplete.
+
+| Place or collection | Starting point | How to use it |
+|---|---|---|
+| European church registers | [Matricula](https://data.matricula-online.eu/en/) | Identify the holding archive, parish, register type and volume dates. Browse the original entry where available; a parish name does not establish complete denominational or geographic coverage. |
+| Italian civil and archival records | [Portale Antenati](https://antenati.cultura.gov.it/) | Identify the State Archive, municipality, series and year. Use name indexes when available and browse registers when indexing is incomplete. Preserve the archive reference and image locator. |
+| Polish genealogical indexes | [Geneteka](https://geneteka.genealodzy.pl/) | Select the region, parish and period. Follow linked scans or custodians and distinguish the index from the underlying record. |
+| Jewish records connected with Poland | [JRI-Poland](https://jri-poland.org/) | Identify town and record coverage, then follow the cited register or archive. Check current account, image-access and optional membership conditions without purchasing access. |
+| Irish civil and selected church collections | [IrishGenealogy.ie](https://www.irishgenealogy.ie/) | Distinguish civil and church searches, record jurisdiction and coverage, and inspect available images separately from search results. |
+| Irish Catholic parish register images | [National Library of Ireland parish registers](https://registers.nli.ie/) | Identify the Catholic parish and diocese, then the relevant volume and page. Distinguish the religious parish from a civil parish and document missing years. |
+| England and Wales civil registration indexes | [FreeBMD](https://www.freebmd.org.uk/) | Use transcribed index entries as locators. Preserve district, volume and page references, check transcription coverage and seek the underlying certificate when it could resolve the question. |
+
+Discover additional national, provincial, local, religious and community repositories as new places emerge. Follow both sides of a migration and historical jurisdiction changes. An index and the image it points to remain one underlying record, not independent corroboration.
+
+
+## Find a Grave memorial and family research
+
+Use [Find a Grave](https://www.findagrave.com/) routinely for in-scope deceased people when researching death, burial, a headstone, an obituary or family connections. Search the individual's memorial listing, not only a search-engine snippet. Search birth, married and alternate names, approximate dates and known cemetery or locality. Record the query, date, examined candidates and result in the research log. A failed search does not establish that no grave or memorial exists. If access is blocked, retain the exact route and continue with cemetery offices, official burial registers, funeral homes and newspaper archives.
+
+For a plausible memorial, record its memorial ID and stable URL, recorded name and dates, cemetery, locality, plot, inscription and cited sources. Review the individual memorial's **Family Members** listing. Follow each relevant linked parent, spouse, sibling and child to their own memorial; record their memorial IDs, names, dates, relationship as displayed and the originating link. Use this network to find maiden names, earlier marriages, collateral relatives, family plots and obituary leads. Keep uncertain matches under candidate IDs until identity is established. Preserve an explicit distinction between the memorial's contributed family listing, the photographed inscription and an independent record. Memorial links and copied family trees do not independently prove relationships. Reconcile them against vital, census, probate, obituary and cemetery evidence before adding confirmed edges.
+
+Inspect all relevant memorial photographs and attachments, including headstones, reverse inscriptions, family markers, portraits and obituary clippings. Follow obituary citations to the original funeral-home notice or newspaper issue when available. Apply the [preservation workflow](DIGITAL_ARCHIVE.md): save permitted files automatically, verify them in their final folders, credit contributors and link shared files to all relevant people. Record separate coverage outcomes for the memorial, linked-family review, headstone image and obituary. Do not mark any of these complete merely because a memorial was found.
+
+
 ## Maintain a local source directory
 
 Index each collection by country, state or province, county, period, record type, verified coverage, access cost, login, repository link, rights and date checked. Add a local source for each newly identified place. Use holdings, not assumptions about an entire provider. Include free local copies and library access before subscription-only mirrors.

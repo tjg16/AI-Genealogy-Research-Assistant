@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.8.3 · 2026-12-23
+
+- Introduce a welcoming atlas homepage, family-line and birth-year filters, and browser-saved favorites with a session fallback when storage is blocked.
+- Extend the fan and expandable pedigree to eight ancestor generations, with fan zoom, person previews and recentering. Add conversational profiles and copyable profile links.
+- Put images, PDFs and transcripts beside record summaries, supported facts, metadata, credits, related documents and transcription/translation panels. Preserve preview, zoom, rotation and image comparison controls.
+- Add Stories and All events timeline views with source thumbnails, fixed-reference relationship labels, and generation-gap summaries with next-record plans, distinct-ancestor counts and cycle detection.
+- Omit labeled grade, path and informant commentary from web data while retaining the source snapshot, original transcriptions and legitimate source locators.
+- Expand international research routing, require Find a Grave individual and linked-family review, and preserve permitted headstone and obituary images with source links and credits. Clarify index-only evidence, indirect proof, generation-gap planning and task-created browser tab cleanup.
+- Add fictional regression cases for rich record references, uncertain readings, alternate parentage, repeated ancestors, cycles, mobile reading, document controls and saved favorites. New display fields are optional; existing atlas snapshots continue to work.
+
 ## 4.8.2 · 2026-12-23
 
 - Compare the fictional GEDCOM export against FamilySearch’s official 7.0.18 structure and cardinality tables. Stop publication when the upstream release changes until compatibility is reviewed.

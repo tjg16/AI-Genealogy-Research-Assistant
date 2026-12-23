@@ -1,4 +1,4 @@
 interface:
   display_name: "AI Genealogy Research Assistant"
-  short_description: "Trace family trees with cited records, maps and GEDCOM 7"
+  short_description: "Research ancestry, preserve records and explore family stories"
   default_prompt: "Use $ai-genealogy-research-assistant to start or resume my genealogy research and identify the next record to check."

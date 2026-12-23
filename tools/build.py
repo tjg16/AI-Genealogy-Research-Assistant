@@ -65,7 +65,7 @@ def render():
                           "## Distribution license", license_text])
     header = f"""---
 name: {ID}
-description: Research family history using free sources first, verify cited evidence, preserve documents, map historical borders, analyze authorized DNA matches and export FamilySearch GEDCOM 7. Use for new or returning genealogy projects.
+description: Research family history using free sources first, verify cited records, preserve documents and images, explore family stories and generation gaps, map historical borders, analyze authorized DNA matches and export GEDCOM 7. Use for new or returning genealogy projects.
 license: MIT
 metadata:
   version: "{version}"
@@ -75,7 +75,7 @@ metadata:
     skill = header + guide
     ui = f"""interface:
   display_name: "{NAME}"
-  short_description: "Trace family trees with cited records, maps and GEDCOM 7"
+  short_description: "Research ancestry, preserve records and explore family stories"
   default_prompt: "Use ${ID} to start or resume my genealogy research and identify the next record to check."
 """
     folder = f"skills/{ID}/"

@@ -11,7 +11,7 @@ Start with supplied records and relevant public, free and no-cost government sou
 3. Save a checkpoint before a handoff. Include a question ID, provider, safe link, collection, filters, image or page, last completed action and exact next step. Omit SSNs and tokens from the checkpoint. Track access as untested, signed out, authenticated, collection confirmed, restricted, expired or unavailable. A successful login does not prove image access.
 4. Use the host's required handoff process. Group prompts when practical. For example, “Please sign in to [sites] in your external browser and complete any prompts there. Tell me when you’re ready. I’ll check [collection] starting at [page].” Request only the human step. Record a single [attention item](ATTENTION.md) per distinct blocker. If handoff pauses the session, resume from the checkpoint on return.
 5. If external control is unavailable, provide the verified official route for the user's own external browser. Ask for the smallest permitted record copy or transcription if necessary. Never claim to see a separate session. Continue open sources and offline analysis.
-6. After access returns, verify the target record, restore the search and update the log. Distinguish expired access, unavailable coverage, missing entitlement and technical failure from a genuine zero-hit search. Do not buy upgrades. Avoid repeated prompts. Leave existing user tabs intact.
+6. After access returns, verify the target record, restore the search and update the log. Distinguish expired access, unavailable coverage, missing entitlement and technical failure from a genuine zero-hit search. Do not buy upgrades. Avoid repeated prompts. Leave existing user tabs intact. Track tabs opened for the task, reuse a small number, and close only those task-created tabs when no longer needed. Preserve tabs required for a pending handoff or explicitly requested by the user.
 
 ## Coordinate researchers
 
@@ -31,6 +31,8 @@ Use multiple agents only when available and authorized. In a single-agent sessio
 | Tree engineer | Mapping, proposed patch and rollback |
 | Biographer | Cited narrative with uncertainty preserved |
 | Quality reviewer | Regression, privacy and research export checks |
+
+When authorized parallel research is useful, divide independent family branches or bounded record questions, with a separate findings file and source packet per worker. Recheck key names, dates and relationship wording against the cited images before merging. Do not run competing writers against the same master or treat agent agreement as independent evidence.
 
 Assign each worker a bounded question, permitted data, exclusions, baseline revision and return format. Use separate outputs. Only the designated writer applies accepted changes. Recheck baseline and reconcile competing patches before writing. A reviewer sees evidence before the preferred conclusion.
 

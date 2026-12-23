@@ -28,3 +28,9 @@ Select a household in the fictional tour. Check names, counts, dates and links a
 ## Release verification
 
 Check the tagged ZIPs against SHA256SUMS. In an isolated folder compare the installed instruction body and scripts with the release, generate the fictional tree and GEDCOM, and distinguish deliberately missing example media from broken references. Confirm the prior installation can be restored without touching research.
+
+## Record reading and generation gaps
+
+Use an invented archive in which the same grandparent appears on both sides, one parent group is adoptive and one corrupt edge points back to the starting person. Expect separate slot and distinct-person counts, qualification of social links, no invented ancestors, and an explicit cycle block. Give one missing-parent question a next-record plan and leave another collection unknown. Expect the supplied plan for the first and a clearly labeled suggestion for the second. Inspect a register index without access to its original image: retain a qualified, cited lead and queue the image rather than claiming an original was read. A case number in the locator remains a citation detail; a mock SSN is excluded.
+
+Supply a dated narrative, a source image with a summary, key facts, archive reference, credit, uncertain transcription and literal translation, and a related PDF. Check Stories versus All events, original date qualifiers, source thumbnails, related-record navigation and image/PDF/transcript zoom. The reader must preserve [?] and [illegible], escape embedded markup and mark missing metadata honestly. Recenter the tree and confirm person labels still reference the original starting person. Test keyboard, phone and print layouts without making a real-family screenshot.

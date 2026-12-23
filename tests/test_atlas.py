@@ -71,6 +71,42 @@ class Atlas(unittest.TestCase):
         self.assertEqual(self.refresh()['unavailable_media_ids'],['D1'])
         subprocess.run(['node',str(Path(__file__).with_name('atlas_views.cjs')),str(self.output)],check=True)
 
+    def test_publication_excludes_internal_notes(self):
+        person = self.data['people'][0]
+        person.update(grade='Possible', path='P1/P2', informant='Private analyst', rating='Probable')
+        person['notes'] = ['Grade: Possible', 'Path: P1/P2', 'Informant notes: private',
+                           'A harbor notebook survives.\n**Fact grade**: Strong',
+                           'A path led to the harbor.']
+        self.data['media'][0]['transcript'] = 'Grade: 4 on a school report'
+        self.refresh()
+        published = self.output.read_text().split('id="records" type="application/json">')[1].split('</script>')[0]
+        self.assertEqual(json.loads(published)['media'][0]['transcript'], 'Grade: 4 on a school report')
+        record = json.loads(published)['people'][0]
+        for key in ('grade', 'path', 'informant', 'rating'):
+            self.assertNotIn(key, record)
+        self.assertEqual(record['notes'], ['A harbor notebook survives.', 'A path led to the harbor.'])
+        self.assertEqual(json.loads(self.source.read_text())['people'][0]['grade'], 'Possible')
+
+    def test_rich_display_data_and_invalid_references(self):
+        self.data['research'] = dict(
+            timeline=[dict(title='A household', text='An attributed account.', date='ABT 1931',
+                           people=['P1'], media=['D1'], citations=[dict(source='S1')])],
+            gaps=[dict(person='P4', parentSlot=0, nextRecord='A baptism entry',
+                       collection='Collection still to be identified')])
+        self.data['media'][0].update(summary='A record summary', keyFacts=['Name: Clara'],
+                                     relatedMedia=[], reference='Volume 2', imageNumber='12')
+        self.refresh()
+        baseline = self.output.read_bytes()
+        original = json.loads(json.dumps(self.data))
+        for field in ('person', 'slot', 'media', 'facts'):
+            self.data = json.loads(json.dumps(original))
+            if field == 'person': self.data['research']['timeline'][0]['people'] = ['MISSING']
+            if field == 'slot': self.data['research']['gaps'][0]['parentSlot'] = 2
+            if field == 'media': self.data['media'][0]['relatedMedia'] = ['MISSING']
+            if field == 'facts': self.data['media'][0]['keyFacts'] = [123]
+            with self.assertRaises(ValueError): self.refresh()
+            self.assertEqual(self.output.read_bytes(), baseline)
+
     def test_mapped_person_and_family_events(self):
         birth=self.data['people'][0]['events'][0]
         marriage=self.data['families'][-1]['events'][0]

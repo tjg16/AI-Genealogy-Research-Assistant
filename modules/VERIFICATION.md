@@ -17,6 +17,12 @@ Use layered citations in the style of *Evidence Explained*. Record creator, coll
 
 Trace derivative copies to the earliest discoverable source. Record shared original, shared informant and possible copying separately. Group a scan, two indexes and a tree copying them under one underlying record. Two newspaper notices may share one family submission. Keep every citation for retrieval, but explain their dependence. Treat uncertain independence as unknown.
 
+## What was actually inspected
+
+Every material factual claim must have an inspected supporting source and an account of what it supports. Prefer the original image when it exists and access permits. Quote the relevant wording with its locator and preserve a permitted full-page copy and linked entry crop, labeling the crop as a derivative. If only an index, transcription or abstract was inspected, identify that representation explicitly, retain its useful information with suitable qualifications and queue the original. Do not claim to have read an unavailable image. Lack of an accessible original is a limitation to assess, not an automatic exclusion of all derivative evidence.
+
+A relationship may be supported by a reasoned combination of indirect evidence rather than a single explicit statement. Test competing identities, source dependence, conflicting evidence and reasonably exhaustive coverage before proposing acceptance. Never equate repeated website copies with independent records. Keep candidates outside the accepted graph until the applicable review is complete. Preserve the existing internal grade vocabulary and human acceptance requirements; reader-facing pages do not need to display those grades.
+
 ## When absence matters
 
 A zero-hit query is a search outcome. Before using absence as negative evidence establish why this person should appear, whether the series was created and survives, whether it covers the relevant place and period, how completeness and indexing were checked, what variants and adjacent jurisdictions were searched, and whether comparable people appear. Explain alternative causes of omission. A blocked viewer, missing volume or unsearched district is a gap.

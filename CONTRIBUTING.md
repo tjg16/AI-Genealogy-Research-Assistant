@@ -10,4 +10,4 @@ If a private record is exposed, avoid quoting it in an issue. Use a private repo
 
 ## Release verification
 
-For atlas changes, regenerate the fictional demo, run the gallery workflow and inspect all four views before replacing docs/images. Run python3 tools/check_gedcom.py with authenticated GitHub CLI for upstream validation. For offline testing, pass --tables with the directory containing the official substructures.tsv and cardinalities.tsv. Only the online check detects a new upstream version.
+For atlas changes, regenerate the fictional demo, run the gallery workflow and inspect the captured core views and record reader before replacing docs/images. Run python3 tools/check_gedcom.py with authenticated GitHub CLI for upstream validation. For offline testing, pass --tables with the directory containing the official substructures.tsv and cardinalities.tsv. Only the online check detects a new upstream version.

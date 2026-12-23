@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 4.8.2** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 4.8.3** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Build a family tree you can explain, one record at a time.**
 
@@ -50,6 +50,10 @@ Use an authorized pseudonymous match list to explore shared cM ranges, Leeds-sty
 
 ## Explore your family atlas
 
+| Start with the family | Read a record in context |
+|---|---|
+| ![Welcoming homepage with relatives and family branches](docs/images/home.png) | ![Artifact reader with source image, summary, key facts and transcription](docs/images/reader.png) |
+
 | Follow a household through the tree | See gaps across generations |
 |---|---|
 | ![Family tree with linked relatives](docs/images/tree.png) | ![Ancestor fan chart](docs/images/fan.png) |
@@ -59,6 +63,10 @@ Use an authorized pseudonymous match list to explore shared cM ranges, Leeds-sty
 **Try it yourself.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
 
 Open **Map** to see where each branch lived. Numbered pins show place names, recorded years and how many relatives share a location. Choose a pin to read the dates and citations, then select **Zoom to place**. Try **All events with places** to compare births, marriages and other events with documented homes. The index retains records without coordinates. The map runs offline and sends no family details to a map service.
+
+The welcome page introduces relatives, family branches and archive images. The People directory combines family-line and birth-year filters with search. Save favorite people in your browser and revisit them from the Favorites page.
+
+The fan chart supports **two through eight ancestor generations**, with zoom, person previews and a choice to center on another relative. Every profile includes a connected life story from the available records and a copyable page link. [Website publishing notes and suggested improvements](docs/WEB-PUBLISHING.md).
 
 ### One town, two countries
 
@@ -86,12 +94,13 @@ Start with Clara Vale. Select her father Arthur to see his life alongside the tr
 
 | Explore | What you can do |
 |---|---|
-| **Tree** | Drag or scroll, zoom, fit and recenter. Open one branch with **+** or reveal another generation across branches. Up to five generations of ancestors can be open above the focus person. Center on another person to go further. |
-| **Person details** | Select a different card to update the details panel, then select it again or choose **View profile**. Review relatives, residences, descriptions, sources and a life story assembled from the recorded events. On smaller screens the panel moves below the chart. |
-| **Fan chart** | Switch between two, three and four ancestral generations. Select a named segment to inspect its profile. Blank wedges represent unknown ancestors. |
-| **People and timeline** | Search names, IDs, places and dates. Filter events across the family or follow one person. The first four-digit year controls ordering. A date qualifier stays visible. |
+| **Tree** | Drag or scroll, zoom, fit and recenter. Open one branch with **+** or reveal another generation across branches. Up to eight generations of ancestors can be open above the focus person. Center on another person to go further. |
+| **Person details** | Select a different card to update the details panel, then select it again or choose **Read story**. Review relatives, residences, descriptions, sources and a life story assembled from the recorded events. Relationship labels stay relative to the archive’s starting person, even after recentering; social parentage remains qualified. On smaller screens the panel moves below the chart. |
+| **Fan chart** | Choose two through eight ancestor generations. Zoom into the fan, preview a named segment and recenter on another relative. Blank wedges represent unknown ancestors. |
+| **People and timeline** | Combine text search with family-line, birth-year and favorites filters. Switch the timeline between short stories with linked source thumbnails and all recorded events, across the family or for one person. The first four-digit year controls ordering. A date qualifier stays visible. |
 | **Residence map** | Select **Map residences** on a profile. Play, pause, step or scrub across mapped residences in distinct years. A dashed connection represents an interval between records. Actual routes and historical boundaries are unknown. Undated, approximate, unmapped and same-year entries remain in the index. |
-| **Sources and gallery** | Follow citations to specific pages. Open a supported image with **View & compare**, zoom up to 8×, scroll around the scan and compare a second image. Use the arrow keys to browse and Escape to close. PDFs and other documents open with their own viewer. |
+| **Sources and gallery** | Follow citations to specific pages. Open a supported image with **View & compare**, zoom up to 8×, scroll around the scan and compare a second image. Use the arrow keys to browse and Escape to close. Images, PDFs and transcripts open beside summaries, supported facts, archival metadata, credits, related documents and transcription/translation panels. PDF rendering uses the browser’s built-in reader. |
+| **Generation gaps** | Review recorded ancestor slots separately from distinct people, missing parents and cyclic links. See the next record to seek for each named person’s missing parents. Plans without a selected collection remain explicitly marked. |
 | **Family book** | Print one profile or open **Family book** for a chapter per person and a source register. Choose **Print or save PDF** in a standalone browser. Review living people and sensitive details before sharing. |
 
 **Accessible by design.** Use Tab to move through links, buttons and the chart. Arrow keys pan the focused chart. Labels, numbered map markers and selection outlines supplement color. The archive respects the device’s reduced-motion preference. Playback starts only when requested. Embedded previews may limit printing and access to local files.
@@ -142,6 +151,8 @@ These are research destinations the assistant can use when your AI has browsing 
 | Where did a relative serve? | Fold3, the U.S. National Archives, National Personnel Records Center, service history offices, state archives and equivalent institutions abroad | Separation papers, assignment orders, rosters, travel records and dated evidence placing an individual with a unit |
 | Where were they buried? | Cemetery and sexton registers, Find a Grave, BillionGraves, VA Nationwide Gravesite Locator and American Battle Monuments Commission | Marker photographs, plot ownership, interment dates and discrepancies between inscriptions and contributed biographies |
 | What was everyday life like? | School yearbooks, employer and union archives, Railroad Retirement Board, DPLA, WorldCat, PERSI, HathiTrust, Internet Archive and university special collections | Class photographs, employment histories, letters, maps, manuscripts and contemporary local histories |
+
+**Follow memorials and their families.** Check each relevant [Find a Grave](https://www.findagrave.com/) individual memorial and its Family Members listing. Follow linked relatives as research leads, compare them with independent records, and preserve permitted headstone photographs and obituary images with memorial IDs, source links and photographer credits. Track missing images and permissions explicitly.
 
 **Research beyond a surname.** The assistant can look for a woman under birth and married names, follow siblings through obituaries, trace witnesses through land transactions, or search a translated place name in its original script. For families affected by enslavement and forced separation, it can compare estate records with labor contracts, Freedmen’s Bureau records and post-emancipation households. A shared surname alone never establishes kinship.
 
@@ -220,6 +231,8 @@ The display name is **AI Genealogy Research Assistant**. The portable identifier
 > Using only this fictional example, a register says “Person A, guardian of Person B.” Does that establish biological parentage? Tell me which version of the guide you used. Do not browse or save anything.
 
 A good answer records guardianship as stated, keeps biological parentage unresolved, suggests a record that might identify the parents and offers to review the outstanding uncertainty. If the assistant claims to have checked a real record, ask it to identify what it actually inspected. More examples are in [the practice cases](tests/SCENARIOS.md).
+
+A [reusable starting prompt](docs/STARTING-RESEARCH.md) supplies known relatives, source limits and the expected generation-gap report.
 
 ### Prompts to try next
 
@@ -329,7 +342,7 @@ The builder reads the ordered modules, version, license and approved blank templ
 
 ### Release history and roadmap
 
-The [changelog](CHANGELOG.md) records changes by version, including automatic international boundary matching in 4.8.1 and release verification in 4.8.2. GitHub shows the last commit that changed each file. Check VERSION and the tagged download for the package version. The project schema and GEDCOM standard have separate version numbers.
+The [changelog](CHANGELOG.md) records changes by version, including automatic international boundary matching in 4.8.1, release verification in 4.8.2, and the expanded archive reader, story timeline and generation-gap plans in 4.8.3. GitHub shows the last commit that changed each file. Check VERSION and the tagged download for the package version. The project schema and GEDCOM standard have separate version numbers.
 
 Future priorities include broader historical coverage with documented licenses, GEDCOM round-trip tests in additional applications and more keyboard navigation tests for the atlas. These are proposals. Share a fictional example when suggesting improvements.
 

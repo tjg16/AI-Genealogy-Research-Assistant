@@ -37,6 +37,8 @@ with tempfile.TemporaryDirectory() as d:
         assessments=[dict(claim='Clara lived in Montréal in 1931',rating='Probable',reason='A household entry places her there.',gaps='Seek a second independent record.',citations=cite)],
         chapters=[dict(title='A household in Montréal',text='Clara and Marion were recorded in the same city. The surviving entry offers a starting point for tracing the household across the next two decades.',citations=cite)],
         places=[dict(title='Crestview area, Florida',text='Compare the 1910 and 1920 entries at the same coordinates. The county changes in 1915. Check both the predecessor and successor counties for records. Source · Newberry Atlas of Historical County Boundaries.')])
+    example['research']['gaps']=[dict(person='P4',nextRecord='A birth or baptism entry naming Jasper’s parents',collection='Identify the original register for the documented birthplace',reason='His parents are not supplied in the fictional tree.')]
+    example['research']['timeline']=[dict(title='A home recorded in Montréal',date='1931',text='Clara appears in the household register in Montréal. The entry gives a place to begin comparing her family’s records across the next two decades.',people=['P1'],citations=cite)]
     example['people'][0]['checklist']=[dict(record='1931 household register',status='Citation only',citations=cite),dict(record='Sketchbook',status='Pending'),dict(record='City directories',status='Searching')]
     example['people'][0]['stories']=[dict(title='A gap in the notebooks',text='The register places Clara in Montréal in 1931. A later card names Boston. Neither entry gives a travel date.',citations=cite)]
     for a in example['people']:
@@ -58,6 +60,12 @@ with tempfile.TemporaryDirectory() as d:
     data['people'][0]['events'][1].update(place='Cambridge, Massachusetts',lat=42.37,lon=-71.11)
     for i,(place,year,tone) in enumerate([('Montréal, Canada','1931','#184e4c'),('Boston, USA','1950','#843922')],2):
         data['media'].append(dict(id='D'+str(i),title=place+' · '+year,description='Fictional comparison card. Not historical evidence.',people=['P1'],image=True,transcript=place+" · "+year+" · Fictional comparison card",href=specimen(place,year,tone,i-1)))
+    for i,year in enumerate(['1931','1950'],2):
+        artifact=next(item for item in data['media'] if item['id']=='D'+str(i))
+        artifact.update(date=year,reference='Fictional Vale residence index',imageNumber=str(i-1),summary='A synthetic residence card used to demonstrate record reading and comparison. It is not historical evidence.',credit='Created for this fictional demonstration',keyFacts=['Name shown: Clara Vale','Recorded year: '+year],translation='Place names appear as supplied in the fictional record.',relatedMedia=['D'+str(5-i)],citations=cite)
+    data['people'][0]['residences'][0]['media']=['D2']
+    data['people'][0]['residences'][1]['media']=['D3']
+    data['research']['timeline'][0]['media']=['D2']
     before=before.replace("img-src 'self' file:","img-src 'self' file: data:")
     payload=json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')
     result=before+'id="records" type="application/json">'+payload+'</script>'+after
