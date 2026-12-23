@@ -4,9 +4,10 @@ import json
 from pathlib import Path, PureWindowsPath
 import tempfile
 
-DEFAULTS = ('02_Individuals', '03_OriginalRecords', '04_Photographs',
+DEFAULTS = ('01_FamilyTree', '02_Individuals', '03_OriginalRecords', '04_Photographs',
             '05_Transcriptions', '06_ResearchLogs', '07_EvidenceAndCitations',
-            '09_ProofsAndReports', '10_StructuredData', '12_Backups', '14_OtherMedia')
+            '08_ConflictsAndHypotheses', '09_ProofsAndReports', '10_StructuredData',
+            '11_Exports', '12_Backups', '14_OtherMedia')
 
 
 def check(root, folders=DEFAULTS):

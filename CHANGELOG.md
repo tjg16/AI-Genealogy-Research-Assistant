@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.7.2 · 2026-12-23
+
+- Added offline borders and reference labels, zoom and pan, selectable event layers, place summaries, source links and per-event coordinate checks.
+- Extended startup checks to every ordinary project directory. Continue saving authorized documents automatically without per-record prompts.
+
 ## 4.7.1 · 2026-12-23
 
 - Check scoped permissions at startup, save permitted evidence without repeated prompts and log exceptions. Added a local access checker and tests. Use patch increments for routine releases.

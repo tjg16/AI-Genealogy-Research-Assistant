@@ -76,3 +76,21 @@ assert.doesNotMatch(open('#map/P2'),/Play residences/);
 assert.equal(vm.runInNewContext(`stopsFor({id:'P1',residences:[
  {date:'ABT 1900',lat:1,lon:2},{date:'1910',lat:1,lon:2},{date:'1910',lat:2,lon:3},
  {date:'2 FEB 1911',lat:3,lon:4},{date:'1912'}]}).length`,context),1);
+assert.match(open('#map'),/All events with places/);
+const mapMarkup=()=>get('#mapbox').innerHTML;
+assert.match(mapMarkup(),/class="nation"/);
+assert.match(mapMarkup(),/class="province"/);
+assert.match(mapMarkup(),/Montréal, Canada/);
+assert.match(mapMarkup(),/1931 · 2 people/);
+get('#lines').onchange({target:{checked:false}});
+assert.ok(!mapMarkup().includes('class="nation"'));
+get('#names').onchange({target:{checked:false}});
+assert.ok(!mapMarkup().includes('class="geo-country"'));
+get('#layer').onchange({target:{value:'BIRT'}});
+assert.match(get('main').innerHTML,/Coordinates pending/);
+assert.doesNotMatch(get('main').innerHTML,/Play residences/);
+open('#map/P1');
+get('#backStop').onclick();
+assert.match(get('#inspector').innerHTML,/Montréal/);
+get('#forwardStop').onclick();
+assert.match(get('#inspector').innerHTML,/Boston/);

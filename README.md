@@ -22,7 +22,11 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 
 ## Explore your family atlas
 
-**New in 4.7.0 · Follow a branch, check its evidence and print its story.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
+**Version 4.7.2 · See where your family’s story unfolded.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
+
+Open **Map** to see where each branch lived. Numbered pins show place names, recorded years and how many relatives share a location. Choose a pin to read the dates and citations, then select **Zoom to place**. Try **All events with places** to compare births, marriages and other events with documented homes. The index retains records without coordinates. The map runs offline and sends no family details to a map service.
+
+Modern country borders, state and province lines in nine countries, regional labels, major cities, lakes and ocean names provide orientation. Use **Fit places**, **World**, zoom controls, dragging or arrow keys. Toggle labels and borders independently. The map groups records at identical coordinates and positions nearby labels to reduce overlap. Zoom or use the place index when a location is crowded. [Map credits and coverage](skills/ai-genealogy-research-assistant/assets/MAP-NOTICE.md).
 
 Start with Clara Vale. Select her father Arthur to see his life alongside the tree. Open Clara’s profile and follow the citation for her 1931 Montréal residence to page 4 of the household register. Then play her two recorded residences and compare the illustrated index cards. One missing sketchbook is deliberately flagged so you can see how the archive handles an incomplete record.
 
@@ -198,7 +202,7 @@ Expect three people, one family, one source and no media. Try importing the resu
 
 ## Where the assistant saves evidence
 
-**4.7.1 · Choose your research folder once.** The assistant checks access when each run starts and requests missing permissions together where possible. It saves permitted documents, scans, photos and other linked files without asking about each one. It verifies the final copy and records any gaps. Research never requires publishing the family archive.
+**Choose your research folder once.** The default access check covers the project root and all 13 ordinary research directories. Restricted SSN storage is excluded. The assistant checks access when each run starts and requests missing permissions together where possible. It saves permitted documents, scans, photos and other linked files without asking about each one. It verifies the final copy and records any gaps. Research never requires publishing the family archive.
 
 For a local project the bundled `python3 check_access.py "ABSOLUTE_PROJECT_ROOT"` checks storage by creating the ordinary research folders and testing temporary file write, readback and cleanup. For custom layouts, append the desired relative folder names. Run this only for a project you authorize for writes. Browser permissions, authentication and copying rights are checked separately. Some prompts appear only at first use. The assistant cannot grant itself access, bypass site limits or approve purchases. Chat-only and read-only sessions stay that way.
 

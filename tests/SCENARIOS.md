@@ -20,3 +20,7 @@ Use a disposable folder and fictional files. Supply a two-page census scan namin
 ## Startup and archive checks
 
 Use a fictional project, a blocked folder and a shared census record. Verify startup checks, automatic saving once, two profile links and recovery without duplicate prompts. Repeat in chat-only mode with no writes. Check the demo book, timeline, route, gallery and branch controls.
+
+## Map layers
+
+Select a household in the fictional tour. Check names, counts, dates and links against the source register. Change to all events, then marriage only. Burlington should appear only when the marriage is included. Confirm that playback connects residences alone. Check borders, labels, zoom and an event without coordinates. Verify that a blocked export folder is reported independently of successful evidence storage.

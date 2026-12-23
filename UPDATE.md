@@ -38,4 +38,4 @@ For a temporary personal experiment, attach the existing standalone guide plus a
 - To roll back, restore the previous complete distribution and confirm its version. Preserve every user's separate research directory.
 
 
-Run `python3 tools/demo.py` after changing the atlas and before testing. Publish only the scripted fictional demo. Never substitute real research data.
+To refresh geographic layers, follow the map notice, then run `python3 tools/map_layers.py DIRECTORY` with the documented Natural Earth GeoJSON files. Normal releases use the already embedded data. Run `python3 tools/demo.py` after changing the atlas and before testing. Publish only the scripted fictional demo. Never substitute real research data.

@@ -70,3 +70,16 @@ class Atlas(unittest.TestCase):
                                            description='<em>unsafe</em>'))
         self.assertEqual(self.refresh()['unavailable_media_ids'],['D1'])
         subprocess.run(['node',str(Path(__file__).with_name('atlas_views.cjs')),str(self.output)],check=True)
+
+    def test_mapped_person_and_family_events(self):
+        birth=self.data['people'][0]['events'][0]
+        marriage=self.data['families'][-1]['events'][0]
+        birth.update(lat=45.5,lon=-73.57)
+        marriage.update(place='Burlington',lat=44.48,lon=-73.21)
+        self.refresh()
+        self.assertIn('Burlington',self.output.read_text())
+        for event in [birth,marriage]:
+            original=event.pop('lon')
+            with self.assertRaises(ValueError):
+                self.refresh()
+            event['lon']=original

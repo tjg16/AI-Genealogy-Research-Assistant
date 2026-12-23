@@ -33,6 +33,11 @@ with tempfile.TemporaryDirectory() as d:
     payload,after=tail.split('</script>',1)
     data=json.loads(payload)
     data['updated']='2026-12-23T12:00:00+00:00'
+    # Synthetic coordinates are restricted to the fictional tour.
+    data['people'][0]['events'][0].update(lat=45.5,lon=-73.57)
+    data['families'][3]['events'][0].update(place='Burlington, Vermont',lat=44.48,lon=-73.21)
+    data['people'][1]['events'][0].update(place='Leeds, England',lat=53.8,lon=-1.55)
+    data['people'][0]['events'][1].update(place='Cambridge, Massachusetts',lat=42.37,lon=-71.11)
     for i,(place,year,tone) in enumerate([('Montréal, Canada','1931','#184e4c'),('Boston, USA','1950','#843922')],2):
         data['media'].append(dict(id='D'+str(i),title=place+' · '+year,description='Fictional comparison card. Not historical evidence.',people=['P1'],image=True,href=specimen(place,year,tone,i-1)))
     before=before.replace("img-src 'self' file:","img-src 'self' file: data:")

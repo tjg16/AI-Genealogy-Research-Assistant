@@ -55,3 +55,7 @@ class Access(unittest.TestCase):
             (root/'.git').mkdir()
             with self.assertRaises(ValueError):
                 access.check(root)
+
+    def test_default_coverage(self):
+        self.assertEqual(len(access.DEFAULTS),13)
+        self.assertEqual({int(p[:2]) for p in access.DEFAULTS},set(range(1,15))-{13})

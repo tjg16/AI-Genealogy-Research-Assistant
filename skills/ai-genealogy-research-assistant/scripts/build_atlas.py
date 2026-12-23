@@ -93,7 +93,7 @@ def prepare(data, root):
             inspect(row)
             for event in array(row, 'events'):
                 inspect(event)
-                if event.get('tag') == 'RESI':
+                if event.get('tag') == 'RESI' or 'lat' in event or 'lon' in event:
                     location_fields(event)
     for item in data['media']:
         for person in array(item, 'people'):
