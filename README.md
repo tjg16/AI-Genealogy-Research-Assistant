@@ -8,7 +8,7 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 
 **[Download the skill](downloads/ai-genealogy-research-assistant.zip?raw=true) · [Use the standalone guide](GENEALOGY.md) · [Get 22 research forms](downloads/research-templates.zip?raw=true)**
 
-[Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
+[Export GEDCOM](#export-your-tree-as-gedcom) · [Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
 
 | Start with… | Ask the assistant to… | Take away… |
 |---|---|---|
@@ -145,7 +145,25 @@ Every run ends with **What is still uncertain** and an invitation to review it. 
 
 For sign-in sites the instructions call for an external browser. When available, the assistant can open relevant collections early and resume after you sign in. Enter passwords and verification codes directly on the site. If browser control is unavailable, the assistant should give you a safe route and request the smallest permitted excerpt or image. An inaccessible record stays an access gap.
 
-The kit covers historical jurisdictions, collateral relatives, military service, authorized DNA analysis, handwriting, OCR, photos, source dependencies and stalled research. It provides procedures for GEDCOM 5.5.1, GEDCOM 7, GEDZIP, CSV, JSON, SQLite, Markdown, plain text and PDF. Actual conversions, browsing, backups and file writes require tools on the host. No crawler, database engine, unattended service or paid access is included.
+The kit covers historical jurisdictions, collateral relatives, military service, authorized DNA analysis, handwriting, OCR, photos, source dependencies and stalled research. It provides procedures for GEDCOM 5.5.1, GEDCOM 7, GEDZIP, CSV, JSON, SQLite, Markdown, plain text and PDF. Actual conversions, browsing, backups and file writes require tools on the host. The included GEDCOM writer requires Python 3.9 or newer. No crawler, database engine, unattended service or paid access is included.
+
+## Export your tree as GEDCOM
+
+> Export my verified family tree as a GEDCOM file. Include living people and citations. Tell me how many people and families were saved, which records could not be represented and what validation passed.
+
+The [skill ZIP](downloads/ai-genealogy-research-assistant.zip?raw=true) includes an offline Python writer targeting **[FamilySearch GEDCOM 7.0.18](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html)**. An assistant with file and Python access can prepare the input and write a new UTF-8 `.ged` file when you ask. The file can carry names, family links, common events, qualified dates, Unicode text, notes, citations and references to media. Keep the media folder alongside the file.
+
+**Try the fictional family first.** From the extracted skill folder, run the following with Python 3.9 or newer. There are no package dependencies.
+
+```sh
+python3 scripts/export_gedcom.py assets/example.json example.ged
+```
+
+Expect three people, one family, one source and no media. Try importing the result into an empty test tree. The writer refuses to overwrite existing files. For real research, use a reviewed copy of your data and choose a new file in your research folder outside this repository.
+
+- [Example input](skills/ai-genealogy-research-assistant/assets/example.json) · [Writer source](skills/ai-genealogy-research-assistant/scripts/export_gedcom.py) · [Supported fields and limitations](modules/EXPORTS.md)
+- The writer takes a structured JSON export snapshot. It checks counts, references, reciprocal family links and the saved bytes. It rejects unsupported fields instead of silently discarding them. It is not a general GEDCOM converter or an importer.
+- For full-fidelity vendor extensions, historical calendars, GEDZIP or legacy 5.5.1 use a compatible external tool. The Markdown-only installation needs a separate writer. Keep originals and review the exported file locally before sharing. Avoid uploading real family records to online validators.
 
 ## Where the assistant saves evidence
 

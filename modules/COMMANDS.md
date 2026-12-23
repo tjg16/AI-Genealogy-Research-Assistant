@@ -15,6 +15,7 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Research brick walls | Select a fresh discriminating test from the stalled cases. |
 | Show progress | Refresh the coverage dashboard and identify the most valuable gaps. |
 | What needs attention? | Show active NeedsAttention.md entries by priority, including the exact user step. |
+| Export my family tree as GEDCOM | Write a new .ged file targeting FamilySearch GEDCOM 7.0.18 and report record counts, exceptions and validation results. |
 | Export my research | Choose a compatible research format, create a copy and verify it. |
 | Create a handoff | Prepare human and machine-readable state with relative paths. |
 | Continue until blocked | Process productive tasks in scope, checkpointing before session limits. |

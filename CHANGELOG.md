@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.4.0 · 2026-12-23
+
+- Added a local Python writer for a documented subset of FamilySearch GEDCOM 7.0.18, a fictional input and export checks. The skill ZIP includes the helper. The project-state schema remains unchanged.
+- Added checks for malformed dates, invalid references, missing media, accidental overwrites and unsupported data.
+
 ## 4.3.1 · 2026-12-23
 
 - Require saving every permitted person-linked file in the selected project, verifying it at its final path and linking it from each relevant profile.

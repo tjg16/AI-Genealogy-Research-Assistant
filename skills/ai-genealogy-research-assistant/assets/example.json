@@ -1,0 +1,12 @@
+{
+  "people": [
+    {"id":"I1","names":["René /Sample/"],"sex":"M","events":[{"tag":"BIRT","date":"ABT 1880","place":"Example, Québec, Canada"}]},
+    {"id":"I2","names":["Ana /Demo/"],"sex":"F","notes":["@Example\nSecond line\n\nLast line"]},
+    {"id":"I3","names":["Zoë /Sample/"],"events":[{"tag":"BIRT","date":"29 FEB 1904","citations":[{"source":"S1","page":"Sheet 2, row 8"}]}]}
+  ],
+  "families": [
+    {"id":"F1","husband":"I1","wife":"I2","children":[{"person":"I3","pedigree":"BIRTH"}],"events":[{"tag":"MARR","date":"BET 1900 AND 1903"}]}
+  ],
+  "sources": [{"id":"S1","title":"Fictional example register","author":"Example Office"}],
+  "media": []
+}
