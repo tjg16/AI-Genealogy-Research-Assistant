@@ -1,10 +1,95 @@
 # AI Genealogy Research Assistant
 
-Trace a family line, check a disputed relationship, or make sense of a folder full of historical records. This open-source kit gives an AI assistant a research method, a way to document evidence, and a place to record what still needs work.
+**Build a family tree you can explain, one record at a time.**
 
-**[Download the skill](downloads/ai-genealogy-research-assistant.zip?raw=true) · [Read the standalone guide](GENEALOGY.md) · [Download 22 blank forms](downloads/research-templates.zip?raw=true) · [See what changed](CHANGELOG.md)**
+You found two people with the same name. Three online trees agree on a birth date, but the certificate says something different. Or you have a box of family photographs and nobody left to identify everyone in them.
 
-This is a set of instructions and templates. You can start with a single document or a half-remembered name. You don’t need a subscription, a GEDCOM file, a GitHub account or Python to use the research instructions.
+AI Genealogy Research Assistant gives your AI a method for tackling those questions. Start with a name, a story, a photograph or an existing tree. Work toward a **documented family history** with records you can reopen, relationships you can trace and a clear account of what remains uncertain.
+
+**[Download the skill](downloads/ai-genealogy-research-assistant.zip?raw=true) · [Use the standalone guide](GENEALOGY.md) · [Get 22 research forms](downloads/research-templates.zip?raw=true)**
+
+[Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
+
+| Start with… | Ask the assistant to… | Take away… |
+|---|---|---|
+| A person and an approximate year | Trace parents and siblings across households and jurisdictions | A family group with citations for each proposed connection |
+| A GEDCOM export | Find duplicate people, weak links and events that don’t fit | A prioritized repair list and reviewable changes |
+| A family story about military service | Compare individual assignments with unit movements | A service timeline showing where the paper trail ends |
+| An album or folder of scans | Read inscriptions, transcribe handwriting and connect people to records | A searchable inventory with source files and identification confidence |
+| A branch you haven’t touched in years | Review previous searches and try witnesses, neighbors and collateral relatives | A fresh research plan that explains which record to check next |
+
+**Free, open source and portable.** Use the Markdown guide with an AI that can read it, or install the packaged skill in a compatible host. No coding, subscription or existing family tree is required to start. Some historical collections require separate access.
+
+## One name, two families
+
+*Fictional example. The names, records and findings below demonstrate the method.*
+
+> “My grandmother said her mother was Rose Bell, born around 1890. I found two Rose Bells in the same county. Which one married a railway clerk?”
+
+| Discovery | What changes |
+|---|---|
+| Two census households contain a Rose Bell of the right age. | The assistant opens two candidate profiles. Matching a name and county is insufficient to merge them. |
+| A marriage return names the clerk, gives the bride’s address and lists a witness. | It saves the full page, transcribes the details and searches for the address and witness. |
+| A city directory places one candidate’s family at that address. The witness appears as her brother in an earlier household. | The address and family network favor the first candidate. The assistant checks dates and looks for evidence that could rule her out. |
+| Two newspaper databases show the same wedding notice. | Both locators are preserved. The repeated notice counts as one underlying source. |
+| The return gives the bride’s age but no date of birth. | The marriage identification may be strong while her exact birthday remains open. The assistant proposes a birth or baptismal register as the next test. |
+
+**What you get back:** a [candidate comparison](templates/08_ConflictsAndHypotheses/CandidateMatrix.md), a [timeline](templates/02_Individuals/Timeline.md), the saved records linked to the people they name, and a [written conclusion](templates/09_ProofsAndReports/Proof.md) explaining the evidence. You decide which relationships enter the verified tree.
+
+## Where it searches
+
+The assistant starts with the **place, period and question**. It identifies who created the record, which office may hold it today, what years survive and whether an image is available. A town that changed counties can send the search to a different courthouse even when the family never moved.
+
+These are research destinations the assistant can use when your AI has browsing tools and the necessary access. They are not bundled subscriptions or direct integrations. With no browser, the assistant can still analyze material you provide and prepare targeted searches.
+
+| Research question | Sources the assistant can explore | Evidence it looks for |
+|---|---|---|
+| Who were the parents? | FamilySearch, Ancestry, MyHeritage, Findmypast, civil registrars, diocesan archives and local churches | Birth entries, baptisms, marriage returns, amendments and informants who knew the family |
+| Where did they live and when did they move? | Census schedules, national archives, city directories, local tax rolls, historic maps and the Atlas of Historical County Boundaries | Household members, enumeration districts, occupations, addresses and neighbors who moved together |
+| What happened between censuses? | Newspapers.com, Chronicling America, GenealogyBank, Fulton History, ProQuest, NewsBank and local library microfilm | Wedding notices, social columns, court notices, business news, accidents and obituaries naming relatives |
+| What if the record never appears in a name search? | FamilySearch Catalog, Full-Text Search, Digital Library, archive finding aids and unindexed local registers | Original pages, handwritten indexes, marginal notes, continuations and entries missed by automated transcription |
+| Who inherited the farm or cared for the children? | Probate courts, deed books, guardianship files, tax rolls, Bureau of Land Management land patents and federal land files | Estate distributions, receipts, named heirs, witnesses, adjacent parcels and changes in ownership |
+| Where did the family come from? | Passenger lists, port records, naturalization courts, national and provincial archives, The National Archives in the UK and local religious registers | Names in the original language, origin towns, sponsors, relatives at the destination and return journeys |
+| Where did a relative serve? | Fold3, the U.S. National Archives, National Personnel Records Center, service history offices, state archives and equivalent institutions abroad | Separation papers, assignment orders, rosters, travel records and dated evidence placing an individual with a unit |
+| Where were they buried? | Cemetery and sexton registers, Find a Grave, BillionGraves, VA Nationwide Gravesite Locator and American Battle Monuments Commission | Marker photographs, plot ownership, interment dates and discrepancies between inscriptions and contributed biographies |
+| What was everyday life like? | School yearbooks, employer and union archives, Railroad Retirement Board, DPLA, WorldCat, PERSI, HathiTrust, Internet Archive and university special collections | Class photographs, employment histories, letters, maps, manuscripts and contemporary local histories |
+
+**Research beyond a surname.** The assistant can look for a woman under birth and married names, follow siblings through obituaries, trace witnesses through land transactions, or search a translated place name in its original script. For families affected by enslavement and forced separation, it can compare estate records with labor contracts, Freedmen’s Bureau records and post-emancipation households. A shared surname alone never establishes kinship.
+
+**Already looked everywhere?** The [stalled research protocol](modules/RESEARCH_LOOP.md) records the exact queries, years, collections and pages already examined. It distinguishes a missing volume from a failed name search and suggests a different test. For offline records it can prepare a request identifying the custodian, series and question for you to send.
+
+[Explore the source directory](modules/REPOSITORIES.md) · [Read the search methods](modules/RESEARCH_METHODS.md) · [See the military guide](modules/MILITARY_RESEARCH.md)
+
+## How the tree grows
+
+1. **Anchor the search.** Begin with the last person you can identify confidently. Record the original spelling, known relatives, places and date ranges. Label family recollections and imported claims so they can be checked.
+2. **Collect the evidence.** Preserve each permitted file in the chosen working folder. Record who created it, where it was found, the page or image number, the exact wording and which people it concerns. Keep the transcription separate from the interpretation.
+3. **Test the identity.** Compare partners, children, employment, addresses, signatures and associates. Check whether two people appear in different places at the same time. Keep competing candidates separate.
+4. **Weigh each claim.** Ask who supplied each fact and how they knew it. A death record can establish a death date while leaving a parent’s name uncertain. Follow copied indexes and repeated notices back to their common source.
+5. **Challenge the preferred answer.** Search for contradictions and ask what would favor another explanation. For major connections, seek an independent review. If only a self-check was possible, the report says so.
+6. **Build one relationship at a time.** Connect records to stable person IDs, distinguish biological, adoptive, step and guardianship relationships, and check timelines, duplicate candidates and reciprocal family links. Keep a reversible record of changes before moving back another generation.
+
+The method follows the five elements of the Genealogical Proof Standard. It calls for a reasonably exhaustive search, complete citations, correlation of evidence, resolution of conflicts and a written conclusion. **You own the final judgment.** The assistant can organize and challenge a case without certifying its own work.
+
+### How certain is the connection?
+
+| Question | Example assessment |
+|---|---|
+| **Identity** · Is this the right person? | The address and brother’s name support the match. |
+| **Fact** · Is this particular detail reliable? | The reported age supports an approximate year only. |
+| **Relationship** · Does the evidence establish the family link? | A guardian’s name alone cannot establish biological parentage. |
+
+A proposed relationship starts as a **hypothesis**, moves to the **working tree** when supported, and enters the **verified tree** after the required review and human acceptance. A well-documented ancestor can still have an uncertain connection to you.
+
+[See the evidence rules](modules/VERIFICATION.md) · [Review the tree-building process](modules/TREE_CONSTRUCTION.md) · [Explore the audit checklist](modules/QUALITY_ASSURANCE.md)
+
+### Make sense of DNA matches
+
+With authorized match data, the assistant can compare shared centimorgans, group matches by family branch, build descendant trees and test competing relationships. It considers half relationships, pedigree collapse and endogamy. Shared matches alone do not establish a common DNA segment. Documentary evidence is still required, and the assistant does not upload DNA or contact matches. [Read the genetic genealogy guide](modules/DNA_GENEALOGY.md).
+
+### Pick up where you left off
+
+Each session can leave a [progress dashboard](templates/ResearchDashboard.md), [action list](templates/NeedsAttention.md) and [handoff](templates/SessionHandoff.md). See which ancestral lines have evidence, which records are still missing and exactly where to resume. If you switch AI tools, you can take those files with you.
 
 ## Start in two minutes
 
@@ -50,13 +135,7 @@ The interview adapts to your goal. A single transcription can start immediately.
 
 See [all example requests](modules/COMMANDS.md). These are conversational prompts. No special command syntax is necessary.
 
-### How evidence changes the tree
-
-A public tree can supply a lead. An index, the image it describes and a tree copying the index all point back to one record. The assistant traces these dependencies before deciding how much weight to give them.
-
-- **Hypothesis** holds competing candidates and speculative relationships.
-- **Working** holds supported conclusions that still need review.
-- **Verified** holds human-accepted conclusions. A person’s identity, each fact, each relationship and the overall path have separate assessments.
+### Date corrections and your review
 
 In an editable working copy, two or more independently verified sources can justify correcting an entered date if they establish the same person, event and replacement at the stated precision and resolve material conflicts. A read-only audit only proposes the change. Originals remain intact. The report records old and new dates, citations and the reason. Identity merges and parent changes still require separate review.
 
@@ -67,6 +146,20 @@ Every run ends with **What is still uncertain** and an invitation to review it. 
 For sign-in sites the instructions call for an external browser. When available, the assistant can open relevant collections early and resume after you sign in. Enter passwords and verification codes directly on the site. If browser control is unavailable, the assistant should give you a safe route and request the smallest permitted excerpt or image. An inaccessible record stays an access gap.
 
 The kit covers historical jurisdictions, collateral relatives, military service, authorized DNA analysis, handwriting, OCR, photos, source dependencies and stalled research. It provides procedures for GEDCOM 5.5.1, GEDCOM 7, GEDZIP, CSV, JSON, SQLite, Markdown, plain text and PDF. Actual conversions, browsing, backups and file writes require tools on the host. No crawler, database engine, unattended service or paid access is included.
+
+## Where the assistant saves evidence
+
+By default the assistant saves every permitted file it finds that can be linked to a person in your project. This includes records that disagree with the current tree. Choose a working folder once. The assistant uses the following destinations or their existing equivalents.
+
+| Evidence | Folder within your research project |
+|---|---|
+| Certificates, census images, articles, PDFs and other documents | `03_OriginalRecords/` |
+| Photographs, album images and headstone photos | `04_Photographs/` |
+| OCR, transcriptions and translations | `05_Transcriptions/` |
+| Audio, video and other media | `14_OtherMedia/` |
+| Source links, storage paths and outstanding downloads | [Asset inventory](templates/07_EvidenceAndCitations/Assets.md) in `07_EvidenceAndCitations/` |
+
+A census image naming three people is saved once and linked to all three profiles. The assistant reopens the saved file and checks its contents. The [run report](templates/09_ProofsAndReports/RunReport.md) separates new files, verified copies already on disk, incomplete downloads, pending items and citation-only records. If a platform cannot write to your folder, the assistant offers an archive when possible or records exactly what still needs saving. Copying restrictions and SSN safeguards still apply.
 
 ## Keep your research separate
 

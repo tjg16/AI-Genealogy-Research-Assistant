@@ -8,8 +8,8 @@ Root files are ProjectProfile.md, ResearchPlan.md, ResearchDashboard.md, NeedsAt
 |---|---|
 | 01_FamilyTree | Original GEDCOM snapshots, working data and accepted tree |
 | 02_Individuals | Stable person IDs, profiles and timelines |
-| 03_OriginalRecords | Immutable acquired documents by asset ID |
-| 04_Photographs | Original photos, separate derivatives and identification notes |
+| 03_OriginalRecords | Document scans, complete PDFs, register pages, clippings, certificates and other documentary files grouped by record type and asset ID |
+| 04_Photographs | Portraits, family photos, grave marker photos and albums. Keep original images separate from derivatives and identification notes. |
 | 05_Transcriptions | Raw OCR, verified text and translations |
 | 06_ResearchLogs | SearchLog.md, AccessLog.md, Coverage.md and locality notes |
 | 07_EvidenceAndCitations | SourceRegister.md, Evidence.md and asset inventory |
@@ -19,6 +19,9 @@ Root files are ProjectProfile.md, ResearchPlan.md, ResearchDashboard.md, NeedsAt
 | 11_Exports | Dated research copies, handoffs, validation and loss manifests |
 | 12_Backups | Snapshots, checksums, restore records and reversal maps |
 | 13_SSN_Originals | Only necessary unredacted originals containing SSNs. Exclude this folder from ordinary copies and exports. |
+| 14_OtherMedia | Permitted recordings, interviews, videos and other person-linked media grouped by type and asset ID |
+
+Classify by content. A census page saved as a JPEG belongs with documents. A portrait belongs with photographs. Store transcriptions and OCR under 05_Transcriptions and link them to the original. Use these folders or their mapped equivalents under the active research root. Create missing subfolders as needed within the authorized root. Keep actual research files out of the skill, source repository, template distribution and unrelated projects.
 
 A folder name provides no access control. If protected storage is unavailable, do not copy SSN-bearing originals. Keep one source of truth per dataset. Generate reports from it and note the revision. Follow [data structure](DATA_MODEL.md). Record any existing folder mapping once.
 

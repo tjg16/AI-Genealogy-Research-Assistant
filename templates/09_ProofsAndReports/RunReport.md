@@ -3,6 +3,10 @@
 - Run ID, date and scope [ ]
 - Evidence inspected and findings [ ]
 - Changes actually saved and validation results [ ]
+- Destination and inventory link [ ]
+- Source items discovered [ ] = saved and verified [ ] + reused and verified [ ] + partial [ ] + pending [ ] + citation only [ ]
+- New files, relative paths, person IDs and profile links checked [ ]
+- Missing or restricted files, reason and next action [ ]
 
 ## Dates corrected this run
 

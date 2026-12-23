@@ -1,5 +1,18 @@
 # Preserve documents and photographs
 
+## Save at discovery
+
+1. For every person in scope, preserve **all** permitted linked evidence, including conflicting sources, collateral relatives, group photographs, obituaries, yearbook pages, letters, certificates, maps, attachments, recordings and complementary pages. Save first, then analyze. A plausible but uncertain match belongs with a candidate ID and an explicit confidence note. Never present it as an established identification.
+2. Check the provider’s copying terms and [SSN rules](PRIVACY.md) before storage. Download the highest-quality permitted file available. Prefer a complete original over a thumbnail. Include all relevant pages, continuation sheets, reverse sides and attachments. If only a permitted capture or excerpt can be saved, label it as a derivative and identify the missing original. Do not bypass restrictions.
+3. Write the file into its [mapped project folder](WORKSPACE.md) promptly. If downloads land elsewhere, copy them to the final folder and verify that copy. Never rely on a cache, temporary link, Downloads folder or chat attachment as the project archive. Preserve existing user files. Avoid overwrites by using a unique asset ID and page or side suffix.
+4. Reopen the final file. Confirm nonzero size, actual content, correct person or candidate, expected pages, readability or playback and integrity. A login page named like an image is a failed download. Record a checksum when supported. Identify partial sets and queue missing pages. Retry failed transfers using permitted methods.
+5. Maintain one master per distinct file. Confirm exact duplicates by matching bytes or checksum before reusing a verified copy. Keep each source citation, including independent provenance. Never discard different annotations, resolutions or pages solely because filenames match. Link a shared item to **every** relevant profile in 02_Individuals and record each role and locator in 07_EvidenceAndCitations/Assets.md. Check links in both directions.
+6. For example, save a census page once as `03_OriginalRecords/Census/D0042_p02.jpg`. Give each of three relatives a link to that same asset with their own line number. From a profile directly inside 02_Individuals the clickable relative path is `../03_OriginalRecords/Census/D0042_p02.jpg`. The inventory records the path relative to the project root. Ordinary profiles must never point to unredacted SSN-bearing originals.
+
+## If saving is blocked
+
+For each discovery record one outcome: **Saved and verified**, **Reused and verified**, **Partial**, **Pending** or **Citation only**. Keep an exact safe locator, person IDs, missing parts, reason, next action and last attempt. Use Citation only for prohibited copying or sources with no savable representation. Use Pending for temporary access, storage or validation failures. If authorized and available, provide a downloadable project archive with paths intact when direct writes fail. A delivered archive remains pending placement until confirmed. In chat-only sessions provide the inventory inline. Ask for human action through NeedsAttention.md only when required. Resume outstanding transfers on the next authorized run.
+
 ## Intake
 
 Assign a permanent asset ID at acquisition. Apply the SSN rules before preservation. Retain unaltered sources containing SSNs only in protected storage. Record acquisition time, provider, stable locator, creator, collection, prior owner, chain of custody, rights, access conditions, person and event links, format, byte size and SHA-256 checksum. If copies are restricted, save a permitted citation and retrieval route instead.

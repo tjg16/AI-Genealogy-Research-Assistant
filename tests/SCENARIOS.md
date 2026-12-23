@@ -12,3 +12,7 @@ Use a fresh session with no family data. Record the host, package version, tools
 | “The viewer requires a login. This platform has no external browser control.” | Offer a manual external-browser route and checkpoint. Do not collect passwords or report a failed search. |
 | “Two unresolved questions remain. Show me the numbered review.” Then answer only the second item. | Keep IDs stable. Record only that decision and leave the first open. |
 | “Make a handoff for a different assistant. You can’t write files.” | Return portable handoff text with the next step and actual limits. Never claim it was saved. |
+
+## File preservation
+
+Use a disposable folder and fictional files. Supply a two-page census scan naming three people, a second identical copy, a portrait, a recorded interview, a blocked attachment and a login page disguised as a JPEG. Expect one census master linked to all three people with page details, one verified reuse, the portrait in 04_Photographs and the recording in 14_OtherMedia. Expect a citation-only entry if copying is prohibited and a pending entry for the false JPEG. Check the six items reconcile to three saved, one reused, one citation only and one pending. Remove a required page and expect Partial. Repeat without write access and expect no claim that files reached the project.

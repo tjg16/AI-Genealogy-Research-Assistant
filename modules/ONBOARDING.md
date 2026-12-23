@@ -6,7 +6,7 @@ Use the user's language. Read supplied material and prior decisions first. Ask t
 
 > Are we starting a new project or continuing an existing one? What should I call it, and where would you like the research saved?
 
-Offer an authorized project folder, downloadable files or chat only, depending on capability. If a folder or GEDCOM is supplied, inventory it read-only first. Identify existing records, logs and the authoritative tree. Ask which master to use only if ambiguous. Ask about report language when unclear. A typed path does not confer access. If no destination is selected, use chat with a neutral project label. Never default to the current computer folder.
+Offer an authorized project folder, downloadable files or chat only, depending on capability. If a folder or GEDCOM is supplied, inventory it read-only first. Identify existing records, logs and the authoritative tree. Ask which master to use only if ambiguous. Ask about report language when unclear. A typed path does not confer access. At the start of a file-based search, confirm the selected root is writable and record the folder mapping once. If the destination is missing, ask “Where should I save the original records, photographs and other files I find?” Offer a downloadable archive if supported. If no destination is selected, use chat with a neutral project label and track unsaved items. Respect chat-only requests without repeated prompts. Never default to the current computer folder.
 
 ## 2. Choose a first result
 
@@ -30,7 +30,7 @@ Examples include Ancestry, FamilySearch, Newspapers.com, Fold3, MyHeritage, Find
 
 ## 5. Set preferences without delaying research
 
-> I can start with a no-cost search, preserve permitted original records, transcribe relevant pages and report what the evidence supports. Are there any people, topics, locations or types of records I should leave out?
+> I can start with a no-cost search, save every permitted file linked to a person in your research folder, transcribe relevant pages and report what the evidence supports. Are there any people, topics, locations or types of records I should leave out?
 
 Default to one documented generation at a time, collateral relatives when useful, all relevant family structures labeled separately, full supported information for living people, working hypotheses, original copies when permitted, checked transcriptions, short cited summaries and updates after material discoveries or blockers. Offer a generation limit, direct-only scope, custom update cadence, optional biographies, output formats and audit frequency. Ask whether to list paid leads and any maximum suggested cost and currency. A budget is a planning preference only. Default to no purchases. Do not expand into sensitive or genetic research by implication.
 

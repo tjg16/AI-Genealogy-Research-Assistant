@@ -54,3 +54,18 @@ class Distribution(unittest.TestCase):
         for line in sums:
             digest, filename = line.split()
             self.assertEqual(hashlib.sha256((ROOT/'downloads'/filename).read_bytes()).hexdigest(), digest)
+
+    def test_preservation_contract(self):
+        with ZipFile(ROOT/'downloads/research-templates.zip') as forms:
+            inventory = forms.read('templates/07_EvidenceAndCitations/Assets.md').decode()
+            report = forms.read('templates/09_ProofsAndReports/RunReport.md').decode()
+            person = forms.read('templates/02_Individuals/Person.md').decode()
+        with ZipFile(ROOT/'downloads'/(SLUG + '.zip')) as package:
+            guide = package.read(SLUG + '/SKILL.md').decode()
+        for status in ('saved and verified', 'reused and verified', 'partial', 'pending', 'citation only'):
+            for document in (inventory, report, guide):
+                self.assertIn(status, document.lower())
+        self.assertIn('Relative file link', person)
+        for folder in ('03_OriginalRecords', '04_Photographs', '14_OtherMedia'):
+            self.assertIn(folder, guide)
+        self.assertIn('Reopen the final file', guide)

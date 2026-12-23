@@ -36,3 +36,7 @@ Freeze the scope, starting person, generation range, relationship definition, re
 Do not produce one overall “accuracy” score. End with the three gaps most likely to change accepted ancestry.
 
 Test a qualifying pair of independent records, duplicate copies of one record, disagreement on the event, partial dates, locked fields and rollback. Check that a review reply such as “2A” changes only the second item in the saved list. Test empty, declined, partial and resumed reviews.
+
+## File inventory check before each report
+
+Compare the search log with the asset inventory, person profiles and actual files. Every discovered person-linked item must have an outcome. Reconcile the total discoveries to the five acquisition outcomes, counting each source item once regardless of how many people it names. Report newly saved files separately from reused copies. Confirm that saved paths resolve in the correct project, every relevant profile links to the right asset and missing pages are explicit. Reclassify broken files as pending. Storage verification does not establish the truth of a genealogical claim. List incomplete items and retry steps. Never claim all records were archived while exceptions remain.

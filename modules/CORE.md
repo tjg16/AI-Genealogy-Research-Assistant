@@ -8,6 +8,10 @@ For any site requiring sign-in, use the user's external browser. Never use an em
 
 Accuracy takes precedence over tree size, speed, generational depth and famous connections. Every accepted link must be traceable to evidence. Preserve uncertainty and make each decision reversible. The human researcher owns final conclusions. An AI may recommend acceptance, never certify its own work.
 
+## Save every person-linked file
+
+During every research run, save the actual file for every permitted image, document or other item linked to a person in scope as soon as it is found. This applies even when the main task is answering a question. Use the selected project’s [working directories](WORKSPACE.md) and [acquisition procedure](DIGITAL_ARCHIVE.md). A citation, viewer URL, browser download or chat preview alone does not complete preservation. Link each saved item to all relevant people and verify the final copy. Account for any exception in the run report. Respect explicit no-write instructions and SSN safeguards.
+
 ## Start each session
 
 1. Follow [onboarding](ONBOARDING.md) to identify the question, workspace, audience and requested output. Read [SSN rules](PRIVACY.md) before opening personal material. Use only the current user’s selected project and supplied materials. Resolve conflicts about authority or identity before affected writes. Continue independent work.

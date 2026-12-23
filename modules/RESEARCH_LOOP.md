@@ -4,7 +4,7 @@
 
 1. Read current evidence, permissions, attention list and plan. Select the unblocked question most likely to resolve a disputed identity or unlock a generation. Record why it matters and what result would change the answer.
 2. Predict relevant record sets and actual coverage. Search the most discriminating collection, then vary the approach. Log unsuccessful routes as carefully as discoveries. Follow the [browser rules](AUTOMATION.md).
-3. Collect permitted originals, extract claims, link evidence and compare alternative identities. Write a cited assessment, grade identity, fact and relationship separately and apply [review rules](VERIFICATION.md).
+3. Save every permitted person-linked file under the [acquisition procedure](DIGITAL_ARCHIVE.md), extract claims, link evidence and compare alternative identities. Write a cited assessment, grade identity, fact and relationship separately and apply [review rules](VERIFICATION.md).
 4. Update the working data, coverage and timeline. Keep high-impact changes proposed until approved. Recompute dependent conclusions when evidence changes.
 5. Re-rank the queue. Continue through unrelated work when access fails. Stop at the agreed boundary, an explicit stop, exhaustion of productive paths or an actual session limit. Never imply work is running after a session ends. Record the first next action.
 
@@ -12,7 +12,7 @@
 
 Track one row per relevant record type, jurisdiction and period. Separate each applicable census year. Consider birth, baptism, census, marriage, divorce, military, occupation, property, probate, death, obituary, burial, marker, newspaper, photos and parentage. Add local equivalents. Explain inapplicability using the time, place and circumstances.
 
-Track search status (Not searched, Searching, Located, Unavailable, Restricted, Not applicable), acquisition (Downloaded, Citation only or Pending), transcription (Transcribed, Pending or Not applicable), assessment (Verified, Conflicting or Unresolved) and a separate Needs attention flag. Preserve milestones independently. Mark partial coverage by examined ranges and remaining gaps. A downloaded record is not automatically verified. “Unavailable” requires a documented limitation.
+Track search status (Not searched, Searching, Located, Unavailable, Restricted, Not applicable), acquisition (Saved and verified, Reused and verified, Partial, Pending or Citation only), transcription (Transcribed, Pending or Not applicable), assessment (Verified, Conflicting or Unresolved) and a separate Needs attention flag. Preserve milestones independently. Mark partial coverage by examined ranges and remaining gaps. A downloaded record is not automatically verified. “Unavailable” requires a documented limitation.
 
 ## Chronology
 
@@ -30,4 +30,4 @@ Refresh ResearchDashboard.md from the underlying records after each material bat
 
 Configurable audit triggers start at 25 newly added people or 50 newly verified relationships since the last recorded audit, completion of a generation and the end of a substantial session. Always check before changing a working master or issuing a major research export. Combine simultaneous triggers. Record actual counts and reset counters only after completed checks. End with saved findings, review gaps, pending actions and the next best search.
 
-Before closing a batch that ends a run, reconcile [date corrections](VERIFICATION.md), write **What is still uncertain** and offer the [numbered review](ATTENTION.md). Do not interrupt ongoing research after each search.
+Before closing a batch that ends a run, perform the [file inventory check](QUALITY_ASSURANCE.md), reconcile [date corrections](VERIFICATION.md), write **What is still uncertain** and offer the [numbered review](ATTENTION.md). Do not interrupt ongoing research after each search.

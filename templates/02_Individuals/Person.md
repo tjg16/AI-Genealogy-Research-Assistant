@@ -6,5 +6,10 @@
 - **Relationships by type, grade and citation**  [ ]
 - **Associates**  [ ]
 - **Events and timeline**  [ ]
-- **Documents and photographs**  [ ]
 - **Unanswered questions**  [ ]
+
+## Linked evidence
+
+| Asset ID | Relative file link or pending status | Role and page or line | Source ID | Identity confidence |
+|---|---|---|---|---|
+| | | | | |

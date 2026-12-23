@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.3.1 · 2026-12-23
+
+- Require saving every permitted person-linked file in the selected project, verifying it at its final path and linking it from each relevant profile.
+- Add routing for non-photo media, shared records, partial downloads and a per-run inventory check. Existing project folders can be mapped in place.
+
 ## 4.3.0 · 2026-12-23
 
 - Renamed the skill to AI Genealogy Research Assistant. The new identifier is `ai-genealogy-research-assistant`.
