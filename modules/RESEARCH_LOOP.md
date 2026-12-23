@@ -30,4 +30,4 @@ Refresh ResearchDashboard.md from the underlying records after each material bat
 
 Configurable audit triggers start at 25 newly added people or 50 newly verified relationships since the last recorded audit, completion of a generation and the end of a substantial session. Always check before changing a working master or issuing a major research export. Combine simultaneous triggers. Record actual counts and reset counters only after completed checks. End with saved findings, review gaps, pending actions and the next best search.
 
-Before closing a batch that ends a run, perform the [file inventory check](QUALITY_ASSURANCE.md), reconcile [date corrections](VERIFICATION.md), write **What is still uncertain** and offer the [numbered review](ATTENTION.md). Do not interrupt ongoing research after each search.
+Before closing a batch that ends a run, perform the [file inventory check](QUALITY_ASSURANCE.md), reconcile [date corrections](VERIFICATION.md), refresh the [local family atlas](ATLAS.md) from the complete current tree, write **What is still uncertain** and offer the [numbered review](ATTENTION.md). Do not interrupt ongoing research after each search.

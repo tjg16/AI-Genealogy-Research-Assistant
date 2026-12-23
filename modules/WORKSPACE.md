@@ -2,7 +2,7 @@
 
 Use paths relative to the user-selected project root. Keep the owner’s identity out of filenames, commands, sample paths and default labels. Use portable project and record IDs. Keep subjects’ names inside authorized research data and preserve original source filenames in the source register after checking for SSNs. Use relative paths in logs and exports. Never embed a device username.
 
-Root files are ProjectProfile.md, ResearchPlan.md, ResearchDashboard.md, NeedsAttention.md and SessionHandoff.md. Copy blank templates only when needed. Map existing equivalents without moving original files. A conversation-only project can return these sections inline.
+Root files are FamilyTree.html, ProjectProfile.md, ResearchPlan.md, ResearchDashboard.md, NeedsAttention.md and SessionHandoff.md. Copy blank templates only when needed. Map existing equivalents without moving original files. A conversation-only project can return these sections inline.
 
 | Relative folder | Contents |
 |---|---|
@@ -15,7 +15,7 @@ Root files are ProjectProfile.md, ResearchPlan.md, ResearchDashboard.md, NeedsAt
 | 07_EvidenceAndCitations | SourceRegister.md, Evidence.md and asset inventory |
 | 08_ConflictsAndHypotheses | Conflicts.md, BrickWalls.md, candidate comparisons and rejected hypotheses |
 | 09_ProofsAndReports | Proofs, biographies and research reports |
-| 10_StructuredData | Validated JSON or SQLite, schema, ID mappings and ProjectState.json |
+| 10_StructuredData | Atlas.json, validated JSON or SQLite, schema, ID mappings and ProjectState.json |
 | 11_Exports | Dated research copies, handoffs, validation and loss manifests |
 | 12_Backups | Snapshots, checksums, restore records and reversal maps |
 | 13_SSN_Originals | Only necessary unredacted originals containing SSNs. Exclude this folder from ordinary copies and exports. |

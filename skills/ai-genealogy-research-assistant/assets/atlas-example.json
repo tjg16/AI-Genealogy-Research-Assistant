@@ -1,0 +1,22 @@
+{
+  "title":"The Vale Family", "focus":"P1", "revision":"Fictional demonstration",
+  "people":[
+    {"id":"P1","names":["Clara /Vale/"],"events":[{"tag":"BIRT","date":"1914","place":"Montréal, Canada"},{"tag":"DEAT","date":"1997"}],"notes":["Clara kept a notebook of sketches from the harbor. This fictional family illustrates how an atlas connects people, places and documents."],"residences":[{"date":"1931","place":"Montréal, Canada","lat":45.5,"lon":-73.57,"citations":[{"source":"S1","page":"Page 4"}]},{"date":"1950","place":"Boston, USA","lat":42.36,"lon":-71.06}],"media":["D1"]},
+    {"id":"P2","names":["Arthur /Vale/"],"events":[{"tag":"BIRT","date":"1882"},{"tag":"DEAT","date":"1955"}],"residences":[{"place":"York, England","date":"1901","lat":53.96,"lon":-1.08}]},
+    {"id":"P3","names":["Marion /Roy/"],"events":[{"tag":"BIRT","date":"1888"},{"tag":"DEAT","date":"1971"}],"residences":[{"place":"Montréal, Canada","date":"1931","lat":45.5,"lon":-73.57}]},
+    {"id":"P4","names":["Jasper /Vale/"],"events":[{"tag":"BIRT","date":"1852"},{"tag":"DEAT","date":"1928"}]},
+    {"id":"P5","names":["Alice /Reed/"],"events":[{"tag":"BIRT","date":"1856"},{"tag":"DEAT","date":"1934"}]},
+    {"id":"P6","names":["Émile /Roy/"],"events":[{"tag":"BIRT","date":"1854"},{"tag":"DEAT","date":"1921"}],"residences":[{"place":"Lyon, France","date":"1875","lat":45.76,"lon":4.84}]},
+    {"id":"P7","names":["Iris /Ward/"],"events":[{"tag":"BIRT","date":"1860"},{"tag":"DEAT","date":"1942"}]},
+    {"id":"P8","names":["Noah /Lake/"],"events":[{"tag":"BIRT","date":"1911"},{"tag":"DEAT","date":"1980"}]},
+    {"id":"P9","names":["June /Lake/"],"events":[{"tag":"BIRT","date":"1944"}],"residences":[{"place":"Boston, USA","date":"1950","lat":42.36,"lon":-71.06}]}
+  ],
+  "families":[
+    {"id":"F1","husband":"P2","wife":"P3","children":[{"person":"P1","pedigree":"BIRTH"}]},
+    {"id":"F2","husband":"P4","wife":"P5","children":[{"person":"P2"}]},
+    {"id":"F3","husband":"P6","wife":"P7","children":[{"person":"P3"}]},
+    {"id":"F4","husband":"P8","wife":"P1","children":[{"person":"P9"}],"events":[{"tag":"MARR","date":"1940"}]}
+  ],
+  "sources":[{"id":"S1","title":"Fictional household register"}],
+  "media":[{"id":"D1","title":"Sketchbook, 1932","description":"Harbor scenes, recorded in the fictional inventory. Image still needed."}]
+}

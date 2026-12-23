@@ -3,6 +3,8 @@
 - Run ID, date and scope [ ]
 - Evidence inspected and findings [ ]
 - Changes actually saved and validation results [ ]
+- FamilyTree.html link, revision and refresh time or reason skipped [ ]
+- People, family groups, map coverage, unavailable assets and navigation checks [ ]
 - Destination and inventory link [ ]
 - Source items discovered [ ] = saved and verified [ ] + reused and verified [ ] + partial [ ] + pending [ ] + citation only [ ]
 - New files, relative paths, person IDs and profile links checked [ ]

@@ -1,5 +1,7 @@
 # Session handoff
 
+- Local atlas path, last successful revision, media issues and pending checks [ ]
+
 - **Project ID, date and revision**  [ ]
 - **Agreed scope and permissions**  [ ]
 - **Authoritative files and backup reference**  [ ]

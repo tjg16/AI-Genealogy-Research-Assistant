@@ -13,6 +13,7 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Resolve conflicts | Compare competing claims and seek evidence that could disprove each. |
 | Find duplicates | Return candidate pairs and a comparison matrix without merging. |
 | Research brick walls | Select a fresh discriminating test from the stalled cases. |
+| Show my family tree | Refresh FamilyTree.html and link the tree, fan, people and map views. |
 | Show progress | Refresh the coverage dashboard and identify the most valuable gaps. |
 | What needs attention? | Show active NeedsAttention.md entries by priority, including the exact user step. |
 | Export my family tree as GEDCOM | Write a new .ged file targeting FamilySearch GEDCOM 7.0.18 and report record counts, exceptions and validation results. |

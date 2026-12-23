@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Family atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f6ef;color:#30233e;font:16px/1.55 system-ui,sans-serif}
+header{background:#30233e;color:#fffaf1}main,footer,.bar{width:min(1200px,94%);margin:auto}
+.bar,nav,.row,.actions,.brand,.chip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.row{justify-content:space-between}.bar{padding:16px 0}.brand{font:24px Georgia,serif}.brand svg{color:#efbf81}
+a{color:#573a80;text-underline-offset:4px}nav{gap:5px}nav a,.btn,button{font:600 14px system-ui;cursor:pointer;border:1px solid #ccc1d2;color:inherit;background:white;border-radius:8px;padding:11px 16px;text-decoration:none}
+nav a{color:#f4eafa;background:transparent;border-color:transparent}nav a[aria-current],nav a:hover{color:#30233e;background:#f7e2bd}
+main{padding:36px 0 20px;min-height:70vh}h1,h2,h3{font:normal 38px/1.15 Georgia,serif;margin:6px 0 12px;overflow-wrap:anywhere}h2{font-size:26px;margin:26px 0 14px}h3{font-size:20px}
+p{margin:8px 0 16px}small,.sub,footer{color:#665f6f;font-size:14px}.label{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:1.8px;color:#79502b}
+.btn:hover,button:hover,.card:hover,.chip:hover{border-color:#6d438b;background:#f2eafa}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c06a27;outline-offset:3px}
+input,select{font:inherit;color:inherit;background:white;border:1px solid #cbbfd0;border-radius:8px;padding:10px;max-width:100%}
+.panel{background:#fffefa;border:1px solid #e1d9ce;border-radius:16px;overflow:hidden;margin-top:20px}
+.pad{padding:22px}.rule{border-top:1px solid #e5dfd5}.scroll{overflow:auto}.tree{min-width:780px;padding:24px 8px;background:radial-gradient(#bdb2aa55 .8px,transparent .9px);background-size:18px 18px}
+.generation{display:flex;justify-content:space-around}.slot{width:100%;display:flex;justify-content:center;position:relative;padding:0 7px}
+.card{display:flex;align-items:center;gap:10px;background:white;border:1px solid #d7cbbe;border-radius:11px;color:inherit;text-decoration:none;padding:14px;width:min(100%,250px);box-shadow:0 3px 6px #392b4210;overflow-wrap:anywhere}
+.card strong,.chip strong{display:block;font:600 17px/1.3 Georgia,serif}.avatar{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#eee3cf;color:#654524;font:18px Georgia,serif;object-fit:cover}
+.root,.root:hover{background:#473057;color:white}.root small{color:#f8e8db}.unknown{border:1px dashed #cfc3b3;box-shadow:none;background:#faf8f3;color:#74695f;justify-content:center}
+.wire{display:block;width:100%;height:48px}.fan{display:block;width:100%;min-width:660px;max-width:1050px;margin:0 auto}
+.fan text{pointer-events:none;fill:#322339;font:17px Georgia,serif}.fan a:hover path,.fan a:focus path{stroke:#462b60;stroke-width:4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}.chip{padding:12px;border:1px solid #ddd4ca;background:white;border-radius:10px;text-decoration:none;color:inherit;overflow-wrap:anywhere}
+.media{border:1px solid #ddd4ca;background:white;border-radius:12px;padding:16px;overflow-wrap:anywhere}.media img{width:100%;height:190px;object-fit:contain;background:#f6f2eb;margin-bottom:10px;border-radius:6px}
+.map{width:100%;display:block;background:#d9e9ed}.map g[role=button]{cursor:pointer}.map g[role=button]:hover circle,.map g[role=button]:focus circle{fill:#9d391b}
+.entry{padding:15px 0;border-bottom:1px solid #ddd5c9;overflow-wrap:anywhere}.entry:last-child{border:0}.notes{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{border-top:1px solid #ddd5c9;padding:18px 0 30px}button.active,.primary{background:#483353;color:white}.primary:hover{background:#624782}.large{width:74px;height:74px;font-size:26px}
+@media(max-width:750px){.bar{justify-content:center;gap:14px}nav a,button,.btn{padding:10px 12px}.brand{font-size:21px}h1{font-size:31px}main{padding-top:24px}.pad{padding:14px}.map{min-height:245px}.row{gap:10px}.actions{gap:8px}.card{padding:10px}.row>div{max-width:100%}.grid{grid-template-columns:1fr}}
+@media print{header,button,.btn,select{display:none}.scroll{overflow:visible}.tree,.fan{min-width:0}.card{padding:4px}.avatar{display:none}.panel{break-inside:avoid}}
+</style></head><body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" width="33" height="33" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 36V10M20 29Q5 27 5 15Q17 15 20 29M20 23Q35 21 35 9Q23 9 20 23M20 15Q12 9 20 2Q28 9 20 15M11 36H29"/></svg>Family atlas</div><nav aria-label="Main"></nav></div></header>
+<main id="main" tabindex="-1"></main><footer></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="land" fill-rule="evenodd" d="%%LAND%%"/></defs></svg>
+<script id="records" type="application/json">%%DATA%%</script>
+<script>
+'use strict';
+const data=JSON.parse(document.querySelector('#records').textContent);
+const $=s=>document.querySelector(s), main=$('main');
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=a=>new Map(a.map(p=>[p.id,p])), people=byId(data.people), media=byId(data.media), sources=byId(data.sources);
+const name=p=>p?.names?.[0]?.replaceAll('/','').trim()||p?.id||'Unknown';
+const family=new Map(data.people.map(p=>[p.id,[]])), origins=new Map(data.people.map(p=>[p.id,[]]));
+const parents=f=>[f?.husband,f?.wife].map(id=>people.get(id));
+const kids=f=>(f.children||[]).map(c=>people.get(c.person));
+for(const f of data.families){
+ for(const p of parents(f))if(p)family.get(p.id).push(f);
+ for(const p of kids(f))origins.get(p.id).push(f);
+}
+const unique=a=>[...new Set(a.filter(Boolean))];
+const eventNames={BIRT:'Birth',DEAT:'Death',MARR:'Marriage',RESI:'Residence',BURI:'Burial',BAPM:'Baptism',CENS:'Census',DIV:'Divorce',EMIG:'Emigration',IMMI:'Immigration'};
+function years(p){
+ const [birth,death]=['BIRT','DEAT'].map(tag=>p.events?.find(e=>e.tag===tag)?.date);
+ return birth&&death?birth+' – '+death:birth?'b. '+birth:death?'d. '+death:'';
+}
+const places=p=>[...(p.residences||[]),...(p.events||[]).filter(e=>e.tag==='RESI'&&e.place),...family.get(p.id).flatMap(f=>(f.events||[]).filter(e=>e.tag==='RESI'))];
+const reverseFiles=new Map(data.people.map(p=>[p.id,[]]));
+for(const a of data.media)for(const id of a.people||[])reverseFiles.get(id).push(a);
+const chosen=new Map();
+function line(p){
+ const list=origins.get(p.id);
+ return list.find(f=>f.id===chosen.get(p.id))||list.find(f=>f.children.some(c=>c.person===p.id&&c.pedigree==='BIRTH'))||list[0];
+}
+function related(p){
+ const list=[];
+ for(const f of origins.get(p.id)){
+  const kind=f.children.find(c=>c.person===p.id).pedigree;
+  for(const a of parents(f))if(a)list.push([a,'Parent'+(kind?' · '+kind.toLowerCase():'')]);
+  for(const a of kids(f))if(a!==p)list.push([a,'Sibling']);
+ }
+ for(const f of family.get(p.id)){
+  for(const a of parents(f))if(a&&a!==p)list.push([a,'Partner']);
+  for(const a of kids(f))list.push([a,'Child']);
+ }
+ return list;
+}
+function assets(p){
+ const rows=[p,...(p.events||[]),...(p.residences||[]),...family.get(p.id),...family.get(p.id).flatMap(f=>f.events||[]),...origins.get(p.id)];
+ const cited=rows.flatMap(row=>row.citations||[]).map(c=>sources.get(c.source));
+ return unique([...reverseFiles.get(p.id),...[...rows,...cited].flatMap(row=>row.media||[]).map(id=>media.get(id))]);
+}
+const portrait=p=>[...reverseFiles.get(p.id),...(p.media||[]).map(id=>media.get(id))].find(a=>a?.href&&a.image&&a.kind==='photo');
+function avatar(p,big=false){
+ const a=portrait(p),css='avatar'+(big?' large':'');
+ return a?'<img class="'+css+'" src="'+esc(a.href)+'" alt="">':'<span class="'+css+'">'+esc(name(p).split(/\s+/).slice(0,2).map(s=>s[0]).join(''))+'</span>';
+}
+const url=(p,view='person')=>'#'+view+'/'+p.id;
+const chip=(p,role='')=>'<a class="chip" href="'+url(p)+'">'+avatar(p)+'<span><strong>'+esc(name(p))+'</strong><small>'+esc([role,years(p),p.id].filter(Boolean).join(' · '))+'</small></span></a>';
+const card=(p,root)=>p?'<a class="card '+(root?'root':'')+'" href="'+url(p)+'">'+avatar(p)+'<span><strong>'+esc(name(p))+'</strong><small>'+esc(years(p)||p.id)+'</small></span></a>':'<span class="card unknown">Unknown</span>';
+const grid=a=>'<div class="grid">'+a.join('')+'</div>';
+function tree(p){
+ const pp=parents(line(p)),grand=pp.flatMap(a=>a?parents(line(a)):[null,null]);
+ const row=(a,root=false)=>'<div class="generation">'+a.map(x=>'<div class="slot">'+card(x,root)+'</div>').join('')+'</div>';
+ function wire(n){
+  return '<div style="display:flex">'+Array.from({length:n},()=>'<svg class="wire" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0V23H75V0M50 23V48" stroke="#aa8c72" vector-effect="non-scaling-stroke" stroke-width="1.7" fill="none"/></svg>').join('')+'</div>';
+ }
+ return '<div class="scroll" tabindex="0" aria-label="Scroll through grandparents, parents and focus person"><div class="tree">'+row(grand)+wire(2)+row(pp)+wire(1)+row([p],true)+'</div></div>';
+}
+let depth=3;
+function fan(p){
+ const point=(r,a)=>[500+r*Math.cos(a),502+r*Math.sin(a)];
+ const step=390/depth;
+ let svg='<svg class="fan" viewBox="0 0 1000 550" aria-label="Pedigree fan">';
+ function draw(a,level,start,end,side){
+  if(level>depth)return;
+  const inner=90+(level-1)*step,outer=inner+step,mid=(start+end)/2;
+  const arc='M'+point(inner,start)+'L'+point(outer,start)+'A'+outer+' '+outer+' 0 0 1 '+point(outer,end)+'L'+point(inner,end)+'A'+inner+' '+inner+' 0 0 0 '+point(inner,start)+'Z';
+  const fills=side?['#bdb0dc','#d8cded','#e9e2f6','#f1ecfa']:['#eab77e','#f5ce9f','#fbe1bf','#fff0d8'];
+  const label=a?name(a):'Unknown',max=Math.floor(step/9);
+  const angle=mid*180/Math.PI+(mid<Math.PI*1.5?180:0);
+  if(a)svg+='<a href="'+url(a)+'" aria-label="'+esc(label)+'"><title>'+esc(label+' '+years(a))+'</title>';
+  svg+='<path d="'+arc+'" fill="'+(a?fills[level-1]:'#efece5')+'" stroke="#fffefa" stroke-width="3"/>';
+  if(a)svg+='<text text-anchor="middle" transform="translate('+point(inner+step/2,mid)+') rotate('+angle+')" y="5">'+esc(label.length>max?label.slice(0,max-1)+'…':label)+'</text></a>';
+  const up=parents(a?line(a):null);
+  draw(up[0],level+1,start,mid,side);draw(up[1],level+1,mid,end,side);
+ }
+ const up=parents(line(p));
+ draw(up[0],1,Math.PI,1.5*Math.PI,0);draw(up[1],1,1.5*Math.PI,2*Math.PI,1);
+ return '<div class="scroll" tabindex="0">'+svg+'<a href="'+url(p)+'"><title>'+esc(name(p))+'</title><path d="M412 502 A88 88 0 0 1 588 502Z" fill="#473057"/><text x="500" y="478" text-anchor="middle" style="fill:white">'+esc(name(p).length>15?name(p).slice(0,13)+'…':name(p))+'</text></a></svg></div>';
+}
+function diagram(p,view){
+ const isFan=view==='fan',fs=origins.get(p.id);
+ const pick=fs.length>1?'<label>Parent group <select id="group">'+fs.map(f=>'<option value="'+f.id+'" '+(line(p)===f?'selected':'')+'>'+esc(parents(f).filter(Boolean).map(name).join(' & ')+' · '+f.id)+'</option>').join('')+'</select></label>':'';
+ const extra=related(p).filter(([a,role])=>!parents(line(p)).includes(a)&&(isFan||!['Partner','Child'].includes(role)));
+ const branches=isFan?'':family.get(p.id).map(f=>{
+ const partner=parents(f).find(a=>a&&a!==p);
+ return '<div class="pad rule"><div class="actions"><strong>'+esc(name(p))+'</strong>'+(partner?' <span>with</span> '+chip(partner,'Partner'):'')+'</div>'+
+ (kids(f).length?'<div class="label" style="margin:15px 0 7px">Children</div>'+grid(kids(f).map(a=>chip(a))):'')+'</div>';
+ }).join('');
+ main.innerHTML='<div class="row"><div><div class="label">'+esc(data.title||'Family history')+'</div><h1>'+esc(name(p))+'</h1><div class="sub">Select a name to open a profile. Use “Center tree here” to change branches.</div></div><div class="actions"><a class="btn primary" href="'+url(p)+'">View profile</a><a class="btn" href="#people">Find a person</a></div></div>'+
+ '<div class="panel"><div class="row pad"><strong>'+(isFan?'Ancestor fan':'Family tree')+'</strong>'+pick+(isFan?'<label>Generations <select id="depth">'+[2,3,4].map(n=>'<option '+(n===depth?'selected':'')+'>'+n+'</option>').join('')+'</select></label>':'<small>Grandparents · Parents · Focus person</small>')+'</div>'+
+ (isFan?fan(p):tree(p))+branches+'<div class="pad rule sub">'+(isFan?'Read outward from the center. Blank segments are unknown. ':'')+'Each branch shows one parent group. Profiles include all recorded relationships.</div></div>'+
+ (extra.length?'<h2>More family</h2>'+grid(extra.map(([a,r])=>chip(a,r))):'');
+ if($('#group'))$('#group').onchange=e=>{chosen.set(p.id,e.target.value);diagram(p,view)};
+ if($('#depth'))$('#depth').onchange=e=>{depth=+e.target.value;diagram(p,view)};
+ const area=$('.scroll');area.scrollLeft=(area.scrollWidth-area.clientWidth)/2;
+}
+function citations(row){
+ return (row.citations||[]).map(c=>'<div class="sub">'+esc([sources.get(c.source).title||c.source,c.page].filter(Boolean).join(' · '))+'</div>').join('');
+}
+function profile(p){
+ const homes=places(p),files=assets(p);
+ const events=[...(p.events||[]).filter(e=>e.tag!=='RESI'),...family.get(p.id).flatMap(f=>f.events||[])];
+ main.innerHTML='<div class="row"><div class="actions">'+avatar(p,true)+'<div><div class="label">Person · '+p.id+'</div><h1>'+esc(name(p))+'</h1><div class="sub">'+esc((p.names||[]).slice(1).join(' · '))+'</div></div></div>'+
+ '<div class="actions"><a class="btn primary" href="'+url(p,'tree')+'">Center tree here</a><a class="btn" href="'+url(p,'fan')+'">Fan</a><a class="btn" href="'+url(p,'map')+'">Map residences</a></div></div>'+
+ (p.notes||[]).map(n=>'<p class="notes">'+esc(n)+'</p>').join('')+citations(p)+
+ '<h2>Family</h2>'+(related(p).length?grid(related(p).map(([a,r])=>chip(a,r))):'<p>No linked relatives yet.</p>')+
+ '<h2>Life events</h2>'+(events.map(e=>'<div class="entry"><b>'+esc(eventNames[e.tag]||e.tag)+'</b> · '+esc([e.date,e.place].filter(Boolean).join(' · '))+'<div class="notes">'+esc((e.notes||[]).join('\n'))+'</div>'+citations(e)+'</div>').join('')||'<p>No events recorded yet.</p>')+
+ '<h2>Residences</h2>'+(homes.map(e=>'<div class="entry"><a href="'+url(p,'map')+'">'+esc(e.place)+'</a> '+esc(e.date)+citations(e)+'</div>').join('')||'<p>No documented residences yet.</p>')+
+ '<h2>Photos &amp; documents · '+files.length+'</h2>'+(files.length?grid(files.map(a=>{
+ const title=esc(a.title||a.id),desc=esc(a.description||(a.notes||[]).join('\n'));
+ return '<article class="media">'+(a.href?'<a href="'+esc(a.href)+'" target="_blank" rel="noopener">'+(a.image?'<img loading="lazy" src="'+esc(a.href)+'" alt="'+title+'">':'')+'<strong>'+title+' ↗</strong></a>':'<strong>'+title+'</strong><div class="label">File unavailable</div>')+'<div class="notes">'+desc+'</div>'+citations(a)+'</article>';
+ })):'<p>No linked files yet.</p>');
+}
+function directory(){
+ main.innerHTML='<div class="row"><div><div class="label">Directory</div><h1>All people</h1></div><input id="search" type="search" placeholder="Search name or ID" aria-label="Search name or ID"></div><p class="sub" role="status"></p><div class="grid"></div>';
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
+ const list=data.people.slice().sort((a,b)=>name(a).localeCompare(name(b)));
+ function update(){
+ const q=norm($('#search').value.trim());
+ const matching=list.filter(p=>norm([p.id,...(p.names||[])].join(' ').replaceAll('/','')).includes(q));
+ $('main .sub').textContent=matching.length+' of '+list.length+' people';
+ $('main .grid').innerHTML=matching.map(p=>chip(p)).join('');
+ }
+ $('#search').oninput=update;update();$('#search').focus();
+}
+function atlas(person){
+ const rows=(person?[person]:data.people).flatMap(p=>places(p).map(e=>({p,e})));
+ const groups=new Map();
+ for(const {p,e} of rows){
+ const located=Number.isFinite(e.lat)&&Number.isFinite(e.lon);
+ const key=located?e.lat+','+e.lon:'?'+e.place;
+ if(!groups.has(key))groups.set(key,{located,x:e.lon+180,y:90-e.lat,items:[]});
+ groups.get(key).items.push({p,e});
+ }
+ const all=[...groups.values()].sort((a,b)=>Number(b.located)-Number(a.located)),pins=all.filter(g=>g.located);
+ main.innerHTML='<div class="row"><div><div class="label">Places · '+esc(person?name(person):'All people')+'</div><h1>Where they lived</h1></div><div class="actions">'+(person?'<a class="btn" href="'+url(person)+'">Profile</a><a class="btn" href="#map">All residences</a>':'')+'<button id="fit">Fit places</button><button id="world">World</button></div></div>'+
+ '<p class="sub">Select a numbered pin or choose a location below. Only documented residences are shown.</p><div class="panel" id="mapbox"></div><p class="sub">Land outlines · Natural Earth, 1:110m. Markers use recorded coordinates and may be approximate.</p>'+
+ (all.length?'<h2>Residence index</h2>'+grid(all.map((g,i)=>'<article class="media" id="place'+i+'">'+(g.located?'<button data-pin="'+i+'">Locate '+(i+1)+'</button>':'<small>Coordinates pending</small>')+g.items.map(({e,p})=>'<div class="entry"><b>'+esc(e.place)+'</b><br><a href="'+url(p)+'">'+esc(name(p))+'</a> '+esc(e.date)+citations(e)+'</div>').join('')+'</article>')):'<p>No residences recorded in this selection.</p>');
+ function show(mode){
+ let x=180,y=90,w=360;
+ if(pins.length&&mode!=='world'){
+ const ex=pins.map(g=>g.x),ey=pins.map(g=>g.y);
+ const min=xs=>xs.reduce((a,b)=>Math.min(a,b)),max=xs=>xs.reduce((a,b)=>Math.max(a,b));
+ x=(min(ex)+max(ex))/2;y=(min(ey)+max(ey))/2;
+ w=Math.min(360,Math.max(8,(max(ex)-min(ex))*1.35,(max(ey)-min(ey))*2.7));
+ if(typeof mode==='number'){x=pins[mode].x;y=pins[mode].y;w=Math.min(w,8)}
+ }
+ x=Math.max(w/2,Math.min(360-w/2,x));y=Math.max(w/4,Math.min(180-w/4,y));
+ const r=w/Math.min(70,Math.max(27,$('#mapbox').clientWidth/17));
+ $('#mapbox').innerHTML='<svg class="map" viewBox="'+[x-w/2,y-w/4,w,w/2].join(' ')+'" aria-label="Map of recorded residences"><use href="#land" fill="#faf1d9" stroke="#948465" stroke-width="'+w*.075+'" transform="scale(.01)"/>'+
+ pins.map((g,i)=>'<g role="button" tabindex="0" data-to="'+i+'" aria-label="Place '+(i+1)+' '+esc(g.items[0].e.place)+'" transform="translate('+g.x+' '+g.y+')"><title>'+esc(g.items[0].e.place)+'</title><circle fill="#49255c" stroke="white" stroke-width="'+r*.13+'" r="'+r+'"/><text y="'+r*.35+'" text-anchor="middle" fill="white" font-size="'+r+'" font-weight="bold">'+(i+1)+'</text></g>').join('')+'</svg>';
+ for(const el of document.querySelectorAll('[data-to]')){
+ const go=()=>{const b=$('#place'+el.dataset.to+' button');b.focus();b.scrollIntoView({block:'center'})};
+ el.onclick=go;el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();go()}};
+ }
+ }
+ show('fit');$('#fit').onclick=()=>show('fit');$('#world').onclick=()=>show('world');
+ for(const b of document.querySelectorAll('[data-pin]'))b.onclick=()=>{show(+b.dataset.pin);$('#mapbox').scrollIntoView({block:'center'})};
+}
+let focus=people.get(data.focus);
+function render(){
+ let [view,id]=location.hash.slice(1).split('/');
+ if(!['tree','fan','people','person','map'].includes(view))view='tree';
+ if(people.has(id))focus=people.get(id);
+ const p=focus;
+ $('nav').innerHTML=[['tree','Tree'],['fan','Fan chart'],['people','People'],['map','Map']].map(([v,t])=>'<a href="'+(['tree','fan'].includes(v)?url(p,v):'#'+v)+'" '+(v===view?'aria-current="page"':'')+'>'+t+'</a>').join('');
+ document.title=(view==='person'?name(p)+' · ':'')+(data.title||'Family atlas');
+ window.scrollTo(0,0);
+ if(id&&!people.has(id)){main.innerHTML='<h1>Profile unavailable</h1><a href="#people">Browse all people</a>';return}
+ if(view==='people')directory();
+ else if(view==='person')profile(p);
+ else if(view==='map')atlas(id?p:null);
+ else diagram(p,view);
+}
+$('footer').textContent=[data.revision,people.size+' people',data.families.length+' family groups','Updated '+new Date(data.updated).toLocaleString()].filter(Boolean).join(' · ');
+window.addEventListener('hashchange',render);render();
+</script></body></html>

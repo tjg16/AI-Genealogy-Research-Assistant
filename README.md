@@ -8,7 +8,7 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 
 **[Download the skill](downloads/ai-genealogy-research-assistant.zip?raw=true) · [Use the standalone guide](GENEALOGY.md) · [Get 22 research forms](downloads/research-templates.zip?raw=true)**
 
-[Export GEDCOM](#export-your-tree-as-gedcom) · [Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
+[Export GEDCOM](#export-your-tree-as-gedcom) · [Explore the atlas](#explore-your-family-atlas) · [Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
 
 | Start with… | Ask the assistant to… | Take away… |
 |---|---|---|
@@ -19,6 +19,28 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 | A branch you haven’t touched in years | Review previous searches and try witnesses, neighbors and collateral relatives | A fresh research plan that explains which record to check next |
 
 **Free, open source and portable.** Use the Markdown guide with an AI that can read it, or install the packaged skill in a compatible host. No coding, subscription or existing family tree is required to start. Some historical collections require separate access.
+
+## Explore your family atlas
+
+**Finish each research run with a family tree you can open in your browser.** The assistant refreshes `FamilyTree.html` in your research folder from the current project snapshot. The diagrams, profiles and map work locally without an account, hosting or an internet connection.
+
+| View | How to explore |
+|---|---|
+| Tree | Follow parents and grandparents, then explore a partner or child. Select any relative and choose **Center tree here** to follow another branch. |
+| Fan chart | Switch between two, three and four generations. Blank wedges reveal missing ancestors. Select a name to read the evidence. |
+| People | Search names and IDs, including people with no verified family links. Each person has a bookmarkable page with relatives, events, residences, photos, descriptions and document links. |
+| Map | See recorded residences across the family or filter to one person. Select a pin to find who lived there, or locate a place from the list. Places awaiting coordinates stay listed. |
+
+**Try it with fictional data.** Extract the [skill ZIP](downloads/ai-genealogy-research-assistant.zip?raw=true). From the extracted skill folder run the following with Python 3.9+ and open the generated HTML in a browser with JavaScript enabled.
+
+```sh
+mkdir demo
+python3 scripts/build_atlas.py assets/atlas-example.json demo
+```
+
+For your own project, ask “Refresh my family atlas from all reviewed profiles and saved evidence.” The assistant prepares [a snapshot](modules/ATLAS.md) and runs the bundled helper if the host supports file writes and Python. A host without those capabilities should explain what remains. These instructions run during an active session. Nothing watches your computer in the background.
+
+**Keep the file with your records.** The atlas embeds the supplied family information. Pictures and documents use relative links to the original project folders, so copying just the HTML does not include them. Do not put real project snapshots or generated pages in a public repository. The offline map uses [Natural Earth land outlines](skills/ai-genealogy-research-assistant/assets/MAP-NOTICE.md) and supplied coordinates. It makes no geocoding requests.
 
 ## One name, two families
 
@@ -107,7 +129,7 @@ Each session can leave a [progress dashboard](templates/ResearchDashboard.md), [
 | Folder-based Agent Skills | [Skill directory](skills/ai-genealogy-research-assistant/) | Copy the entire `ai-genealogy-research-assistant` directory into the host’s configured skills location. Keep the folder name intact. |
 | File attachments or project knowledge | [Standalone Markdown](GENEALOGY.md) | Attach the file, ask the assistant to follow it and confirm the version it can see. |
 | Text-only chat or small context | [Core](modules/CORE.md), [interview](modules/ONBOARDING.md) and [SSN handling](modules/PRIVACY.md) | Paste these sections into chat. Add the relevant [specialist modules](modules/) when needed. |
-| Only one skill file is retained | [SKILL.md](skills/ai-genealogy-research-assistant/SKILL.md) | Supply the whole file, including its opening metadata. All 19 sections are embedded. |
+| Only one skill file is retained | [SKILL.md](skills/ai-genealogy-research-assistant/SKILL.md) | Supply the whole file, including its opening metadata. All 20 sections are embedded. |
 
 For ChatGPT, Claude, Gemini, Microsoft Copilot, Grok and other assistants, choose the route your current account and app actually offer. Native skill support, context limits, browser access and file permissions vary. If a ZIP is rejected, extract it and use the Markdown route. GitHub’s **Download ZIP** contains the entire source project and is intended for contributors.
 

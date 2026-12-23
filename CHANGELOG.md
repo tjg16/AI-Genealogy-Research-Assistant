@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.5.0 · 2026-12-23
+
+- Added a local FamilyTree.html refresh to the close of every research run. The Python helper bundles a traditional tree, fan chart, searchable people, linked records and an offline residence map.
+- Added a fictional atlas snapshot, media validation, protected refresh behavior and navigation tests. The research-state schema remains unchanged.
+
 ## 4.4.0 · 2026-12-23
 
 - Added a local Python writer for a documented subset of FamilySearch GEDCOM 7.0.18, a fictional input and export checks. The skill ZIP includes the helper. The project-state schema remains unchanged.
