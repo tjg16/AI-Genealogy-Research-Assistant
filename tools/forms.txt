@@ -21,3 +21,5 @@ ProjectProfile.md
 ResearchDashboard.md
 ResearchPlan.md
 SessionHandoff.md
+06_ResearchLogs/Queue.json
+06_ResearchLogs/Localities.md

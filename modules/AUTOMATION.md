@@ -2,7 +2,7 @@
 
 ## Prioritize work
 
-Rank questions by impact on the direct line, risk of propagating error, ability to separate candidates, dependent conclusions, availability of originals, chance of unlocking generations, time and cost. Explain the top choice. Prefer a discriminating record over more copies of familiar evidence. Respect the agreed scope and budget. Re-rank after each discovery.
+Start with supplied records and relevant public, free and no-cost government sources. Use authorized subscriptions when needed to fill a gap or obtain better evidence. Record the reason. Do not incur charges. Use the [queue and field tools](FIELD_GUIDE.md) when available. Rank questions by impact on the direct line, risk of propagating error, ability to separate candidates, dependent conclusions, availability of originals, chance of unlocking generations, time and cost. Explain the top choice. Prefer a discriminating record over more copies of familiar evidence. Respect the agreed scope and budget. Re-rank after each discovery.
 
 ## External browser protocol
 

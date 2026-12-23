@@ -22,7 +22,7 @@ class Distribution(unittest.TestCase):
             self.assertIsNone(z.testzip())
             self.assertEqual(set(z.namelist()), {SLUG + '/' + f for f in ('SKILL.md','check_access.py','LICENSE','agents/openai.yaml', 'scripts/export_gedcom.py', 'assets/example.json',
                 'scripts/build_atlas.py', 'assets/atlas.html', 'assets/land.path',
-                'assets/atlas-example.json', 'assets/MAP-NOTICE.md', *(f'boundaries-{i:02}.txt' for i in range(8)))})
+                'assets/atlas-example.json', 'assets/MAP-NOTICE.md', "research.py", *(f'boundaries-{i:02}.txt' for i in range(8)))})
             skill = z.read(SLUG + '/SKILL.md').decode()
             self.assertEqual(skill.split('---\n', 2)[2].lstrip(), guide)
             self.assertIn('name: ' + SLUG + '\n', skill)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.8.0 · 2026-12-23
+
+- Prefer public, free and no-cost government records before subscription fallback.
+- Add ten research modes, offline queue and proof reviews, file history, OCR and media audits, and optional consent-based DNA match analysis.
+- Add the Research and Kinship views, year and branch controls, modern comparison, international layer import and expanded family book.
+
 ## 4.7.3 · 2026-12-23
 
 - Follow event dates through U.S. county, state and territory changes. Compare a year or switch to Census 2024 counties offline.

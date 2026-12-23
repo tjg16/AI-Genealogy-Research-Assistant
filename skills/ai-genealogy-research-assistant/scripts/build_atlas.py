@@ -32,7 +32,7 @@ def valid_id(value):
 
 
 def prepare(data, root):
-    require(isinstance(data, dict) and set(data) <= TYPES | {'title','focus','revision'},
+    require(isinstance(data, dict) and set(data) <= TYPES | {'title','focus','revision','research'},
             'Expected an atlas snapshot. Check top-level fields.')
     index = {}
     for group in sorted(TYPES):
@@ -98,6 +98,40 @@ def prepare(data, root):
     for item in data['media']:
         for person in array(item, 'people'):
             reference(person, 'people')
+    def screen(obj):
+        if isinstance(obj,dict):
+            require(not any(re.sub('[^a-z]','',k.lower()) in
+                    ('dna','genotype','genotypes','matches','segments','kitid','sharedcm','dnamatches','rawdnadata')
+                    for k in obj),'Keep match data outside the atlas')
+            for val in obj.values():screen(val)
+        elif isinstance(obj,list):
+            for val in obj:screen(val)
+    screen(data)
+    research=data.get('research',{})
+    require(isinstance(research,dict) and set(research)<=set(
+            'queue changes conflicts assessments milestones chapters places overlays'.split()),'Unexpected research data')
+    for key in research:
+        for entry in array(research,key):
+            inspect(entry)
+            if key=='conflicts':array(entry,'alternatives')
+    for person in data['people']:
+        for entry in array(person,'stories')+array(person,'checklist'):inspect(entry)
+    def point(pt):
+        require(isinstance(pt,list) and len(pt)==2 and all(type(n) in (int,float) and
+                abs(n)<=limit for n,limit in zip(pt,[180,90])),'Expected valid longitude and latitude')
+    for sheet in research.get('overlays',[]):
+        require(all(type(sheet.get(k)) is int for k in ('start','end')) and sheet['start']<=sheet['end']
+                and sheet.get('title') and sheet.get('source'),'Missing dated layer source')
+        if 'media' in sheet:
+            # Raster references use a single linked media ID.
+            require(len(sheet['media'])==1,'One raster per layer')
+            bounds=sheet['bounds']
+            require(isinstance(bounds,list) and len(bounds)==4,'Expected four bounds')
+            point(bounds[:2]);point(bounds[2:])
+            require(bounds[0]<bounds[2] and bounds[1]<bounds[3],'Reversed bounds')
+        for ring in array(sheet,'lines'):
+            require(isinstance(ring,list) and len(ring)>=2,'Invalid map path')
+            for pt in ring:point(pt)
     missing = []
     for item in data['media']:
         for field in ('href','image'):

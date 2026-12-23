@@ -15,3 +15,17 @@ Use only data the operator is authorized to analyze for the stated question. Rec
 ## Deliver privately
 
 Provide a match table, candidate paths, documentary support, contrary results, limitations and the least intrusive next test. Do not promote a relationship solely on DNA. If unexpected parentage emerges, suspend dissemination, check sample identity and alternate explanations, then report discreetly to the authorized researcher. Never imply relatives consented by appearing in a match list.
+
+## Optional offline match analysis
+
+Only after obtaining explicit authorization for this analysis, normalize a permitted autosomal match list locally. Do not request raw genotype files. Confirm authority over every included kit and the retention plan before processing. Record the question, scope, permitted outputs and deletion date separately. Keep this restricted input and all match-level outputs outside the atlas, GEDCOM, general backups, public repository and ordinary reports. Use unrelated aliases, never identifying kit numbers. A flag records an existing decision and cannot confer permission.
+
+```json
+{"consent":true,"scope":"Fictional training comparison","retention":"Discard after test","matches":[{"id":"M1","cm":225,"shared":["M2"],"anchor":true,"ancestor_ids":["A1"],"citations":["E1"]},{"id":"M2","cm":141,"shared":["M1"],"ancestor_ids":["A1"],"citations":["E2"]}]}
+```
+
+Run `python3 research.py dna PRIVATE.json` only in an authorized private environment. Redirect output to an authorized restricted destination if retention is allowed. Without Python follow these same steps manually.
+
+- Compare observed totals against selected overlapping [Shared cM Project 4.0 ranges](https://dnapainter.com/tools/sharedcmv4). C means cousin, R means generations removed. These empirical intervals are neither exhaustive nor probabilities. Recheck current reference, provider adjustments, age, endogamy, half and double relationships.
+- Follow [Dana Leeds’ selection guidance](https://www.danaleeds.com/which-matches/). The helper starts with 90–400 cM inclusive. Set exclude true for known two-grandparent matches or unsuitable cases. Inspect missing comparisons before drawing conclusions. Assign each highest ungrouped match and its direct shared matches to a group. Preserve overlap, singletons and excluded or unassigned matches. Never assume exactly four groups.
+- Correlate repeated ancestor_ids and anchor paths with the original citations. Treat them as hypotheses. Compare independent descendant lines, document gaps and prioritize unassigned branches. An unverified match tree alone cannot support a new parent. Ask separately before any later sharing, external upload or contact. Respect refusals, expiry and withdrawal.

@@ -58,7 +58,7 @@ def render():
         check(not re.search(r"\]\((?!https?://)", text), f"Nonportable link in {key}")
         contents.append(f"{number}. {text.splitlines()[0][2:]}")
         sections.append(text.replace("# ", f"# {number}. ", 1).strip())
-    intro = ("Start with the interview in section 1 and the research rules in section 2. "
+    intro = ("Prefer public, free and no-cost government sources. Use paid access only when needed. Start with the interview in section 1 and the research rules in section 2. "
              "Use only the relevant sections. All instructions are included. "
              "Keep project data outside the distribution. Never claim unavailable capabilities.")
     guide = "\n\n".join([title, intro, "\n".join(contents), *sections,
@@ -84,7 +84,7 @@ metadata:
     install = {p.removeprefix("skills/"): data for p, data in outputs.items() if p.startswith(folder)}
     for asset in ("check_access.py", "scripts/export_gedcom.py", "assets/example.json",
                   "scripts/build_atlas.py", "assets/atlas.html", "assets/land.path",
-                  "assets/atlas-example.json", "assets/MAP-NOTICE.md", *(f"boundaries-{i:02}.txt" for i in range(8))):
+                  "assets/atlas-example.json", "assets/MAP-NOTICE.md", "research.py", *(f"boundaries-{i:02}.txt" for i in range(8))):
         install[ID + "/" + asset] = read(folder + asset).encode("utf-8")
     install[ID + "/LICENSE"] = license_text.encode()
     forms = {}

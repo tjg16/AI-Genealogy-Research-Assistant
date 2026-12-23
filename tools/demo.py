@@ -29,6 +29,20 @@ with tempfile.TemporaryDirectory() as d:
     root=Path(d)
     example=json.loads((SKILL/'assets/atlas-example.json').read_text())
     example['people'][3]['residences']=[dict(place='Crestview area, Florida',lat=30.76,lon=-86.57,date=y) for y in ('1910','1920')]
+    cite=[dict(source='S1',page='Page 4')]
+    example['research']=dict(
+        queue=[dict(question='When did Clara move?',collection='Public city directories',access='free',reason='Narrow the 1931–1950 gap before checking subscription images.')],
+        changes=[dict(date='2026-12-23',person='Clara Vale',field='1931 residence',before='Unlocated',after='Montréal',reason='Matched the household entry.',citations=cite)],
+        conflicts=[dict(question='Which year was the sketchbook started?',alternatives=['1931 household note','1932 inventory description'],next='Compare the flyleaf with the inventory. Keep both dates open.')],
+        assessments=[dict(claim='Clara lived in Montréal in 1931',rating='Probable',reason='A household entry places her there.',gaps='Seek a second independent record.',citations=cite)],
+        chapters=[dict(title='A household in Montréal',text='Clara and Marion were recorded in the same city. The surviving entry offers a starting point for tracing the household across the next two decades.',citations=cite)],
+        places=[dict(title='Crestview area, Florida',text='Compare the 1910 and 1920 entries at the same coordinates. The county changes in 1915. Check both the predecessor and successor counties for records. Source · Newberry Atlas of Historical County Boundaries.')])
+    example['people'][0]['checklist']=[dict(record='1931 household register',status='Citation only',citations=cite),dict(record='Sketchbook',status='Pending'),dict(record='City directories',status='Searching')]
+    example['people'][0]['stories']=[dict(title='A gap in the notebooks',text='The register places Clara in Montréal in 1931. A later card names Boston. Neither entry gives a travel date.',citations=cite)]
+    for a in example['people']:
+        for e in a.get('residences',[]):
+            e['precision']='Town estimate'
+            e['country']={'Boston, USA':'United States','Montréal, Canada':'Canada','York, England':'United Kingdom','Lyon, France':'France','Crestview area, Florida':'United States'}.get(e['place'],'')
     sample=root/'tour.json'
     sample.write_text(json.dumps(example))
     build_atlas.refresh(sample,root)
@@ -43,7 +57,7 @@ with tempfile.TemporaryDirectory() as d:
     data['people'][1]['events'][0].update(place='Leeds, England',lat=53.8,lon=-1.55)
     data['people'][0]['events'][1].update(place='Cambridge, Massachusetts',lat=42.37,lon=-71.11)
     for i,(place,year,tone) in enumerate([('Montréal, Canada','1931','#184e4c'),('Boston, USA','1950','#843922')],2):
-        data['media'].append(dict(id='D'+str(i),title=place+' · '+year,description='Fictional comparison card. Not historical evidence.',people=['P1'],image=True,href=specimen(place,year,tone,i-1)))
+        data['media'].append(dict(id='D'+str(i),title=place+' · '+year,description='Fictional comparison card. Not historical evidence.',people=['P1'],image=True,transcript=place+" · "+year+" · Fictional comparison card",href=specimen(place,year,tone,i-1)))
     before=before.replace("img-src 'self' file:","img-src 'self' file: data:")
     payload=json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')
     result=before+'id="records" type="application/json">'+payload+'</script>'+after

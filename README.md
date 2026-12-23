@@ -22,7 +22,31 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 
 ## Explore your family atlas
 
-**Version 4.7.3 · See where your family’s story unfolded.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
+## From a research question to a family archive
+
+**Free sources first.** Start with the documents you already have, government archives, public libraries, FamilySearch, local collections, Chronicling America and other relevant no-cost sources. If a free index omits the page you need, the assistant can check an authorized subscription such as Ancestry, Newspapers.com or Fold3. It records why the paid collection matters. It never starts a trial or buys a record. Access depends on your host and accounts.
+
+Try “Verify the parents of my great-grandmother. Start with free records, save the original images and tell me what remains uncertain.” The assistant follows the evidence, records unsuccessful searches and uses collateral relatives to test competing explanations.
+
+| Explore | What to try |
+|---|---|
+| Research | Review the next searches, competing claims, change history, repeated ancestors, document coverage and family statistics. |
+| Kinship | Choose two relatives, follow a connecting path and expand or print an ancestor, descendant or hourglass chart. |
+| Map | Play recorded years, filter an ancestral branch, show density and compare historical and modern lines in synchronized views. Add licensed European or other local GeoJSON boundaries and aligned historical map scans for dated overlays. |
+| People | Search alternate names, service, occupations and transcriptions. Review a record checklist, rotate scans, compare images and inspect cited stories. |
+| Family book | Print a family timeline, household stories, biographies and sources. Use the color selector for system, light or dark display. |
+
+Choose Quick Research, Deep Research, Build My Tree, Document Everything, Verify My Tree, Break Through a Brick Wall, Explore Descendants, Create Family History, Continue Research or Full Autopilot. The assistant can infer a mode from an ordinary request. Autopilot operates within a bounded session. Scheduling, browsing, downloads and file access depend on your AI host.
+
+### Optional private DNA analysis
+
+Use an authorized pseudonymous match list to explore shared cM ranges, Leeds-style groups, shared matches and possible common ancestors. The local helper highlights overlapping groups and documentary leads. It does not read raw genomes or decide parentage. [Consent, schema and example](modules/DNA_GENEALOGY.md).
+
+### Local tools
+
+[Research workflows and input formats](modules/FIELD_GUIDE.md) cover queue ranking, original-source grouping, historical U.S. jurisdiction lookup, verified content backups, per-file rollback, snapshot migration, integrity checks and map import. The bundled research.py runs with Python 3.9+ without network access. Optional Tesseract enables local OCR and Pillow enables visual duplicate suggestions. Handwriting, translation, narrative writing and record retrieval use the host AI’s available tools. Check its work against originals. Match inputs stay separate from the ordinary archive.
+
+**Version 4.8.0 · See where your family’s story unfolded.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
 
 Open **Map** to see where each branch lived. Numbered pins show place names, recorded years and how many relatives share a location. Choose a pin to read the dates and citations, then select **Zoom to place**. Try **All events with places** to compare births, marriages and other events with documented homes. The index retains records without coordinates. The map runs offline and sends no family details to a map service.
 
@@ -32,7 +56,7 @@ A family could stay in one house and appear in two counties. Try **Map → Locat
 
 **Follow event** automatically updates U.S. outlines as you select pins or play residences. Zoom to a place for county names and lines. Each shared pin offers a separate event selector. The date above the map tells you which boundaries you are seeing. Only that event controls the outlines, even when other pins remain visible.
 
-The [Newberry Library atlas](https://publications.newberry.org/ahcb/) supplies U.S. county and equivalent boundaries from 1629 and states and territories from 1783 through 2000, where documented. Full dates use the event day. A month or year alone uses its last day. Undated, qualified, ranged and out-of-period dates use a labeled modern reference, including [2024 Census counties](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip). Outside the U.S. use Modern for present-day borders. The historical layer covers the U.S. only. County detail is embedded around recorded coordinates to keep the offline file smaller. Regenerate after adding locations. These generalized lines guide research. Check the source atlas and local records before assigning jurisdiction.
+The [Newberry Library atlas](https://publications.newberry.org/ahcb/) supplies U.S. county and equivalent boundaries from 1629 and states and territories from 1783 through 2000, where documented. Full dates use the event day. A month or year alone uses its last day. Undated, qualified, ranged and out-of-period dates use a labeled modern reference, including [2024 Census counties](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip). Outside the U.S. use Modern for present-day borders. Only U.S. historical data is bundled. Add credited local overlays for other locations. County detail is embedded around recorded coordinates to keep the offline file smaller. Regenerate after adding locations. These generalized lines guide research. Check the source atlas and local records before assigning jurisdiction.
 
 Modern country borders, state and province lines in nine countries, regional labels, major cities, lakes and ocean names provide orientation. Use **Fit places**, **World**, zoom controls, dragging or arrow keys. Toggle labels and borders independently. The map groups records at identical coordinates and positions nearby labels to reduce overlap. Zoom or use the place index when a location is crowded. [Map credits and coverage](skills/ai-genealogy-research-assistant/assets/MAP-NOTICE.md).
 

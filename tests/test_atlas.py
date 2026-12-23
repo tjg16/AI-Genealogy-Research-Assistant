@@ -83,3 +83,14 @@ class Atlas(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.refresh()
             event['lon']=original
+
+    def test_no_match_payload(self):
+        self.data['people'][0]['dna']={'kit':'X'}
+        with self.assertRaises(ValueError):self.refresh()
+
+    def test_boundaries_and_claims(self):
+        layer=dict(title='Example',source='Test',start=1900,end=1901,lines=[[[1,1],[1,2]]])
+        self.data['research']=dict(overlays=[layer],assessments=[dict(claim='Sample',citations=[dict(source='S1')])])
+        self.refresh()
+        layer['lines'][0][0][1]=91
+        with self.assertRaises(ValueError):self.refresh()
