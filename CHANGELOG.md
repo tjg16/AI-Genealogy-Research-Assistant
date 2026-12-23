@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.8.4 · 2026-12-23
+
+- Check published stable skill releases at startup, with a 24-hour cache, daily same-version update notices, numeric version comparison and nonblocking offline/error behavior. Failed online checks back off for one hour.
+- Add notify (default), explicitly opted-in automatic same-major installation, off and one-time install modes. Keep preferences and backups outside the installation and research archive, with no family data sent to GitHub.
+- Verify official release locations, ZIP checksums, per-file installation manifests, package paths, versions and Python syntax. Preserve local additions, block modified managed files and source checkouts, and stage updates with verified backups and rollback on failed replacement.
+- Package the updater and deterministic installation manifest. Document host reload requirements, manually uploaded skills, first-time upgrade limitations and launcher-based checks. Add offline tests for caching, opt-in installation, local edits, archive preservation, malformed packages, locking and rollback.
+
 ## 4.8.3 · 2026-12-23
 
 - Introduce a welcoming atlas homepage, family-line and birth-year filters, and browser-saved favorites with a session fallback when storage is blocked.

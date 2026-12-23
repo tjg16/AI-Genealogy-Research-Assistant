@@ -1,0 +1,28 @@
+{
+  "files": {
+    "LICENSE": "a03b148dae4225a06b4165fd00c38b7dc7997739cf26f820c7d04a98e64e217b",
+    "SKILL.md": "fdc0c38bc8ef20ce5c898da69681c15519060c2e0d47373de5f8f212f3ae81c2",
+    "agents/openai.yaml": "4b98625ff13373b4d86f72fa7f5b8ef66e1e66bf9d053cb0307a4968cda3a41a",
+    "assets/MAP-NOTICE.md": "fd1bd806a1423c6482a398189c52a99a9679d1af0378d3befb0380bf56fea8a5",
+    "assets/atlas-example.json": "43eed8834066a9798845d4e59805fb879164056a7ddfe94798e7dd04d73676a3",
+    "assets/atlas.html": "879d96e8ef248fc4961991bd8b454a9de78289ea6e43ebcf1419a295b0ea08ca",
+    "assets/example.json": "58e084970897a1e70c02cd982016d72d60f207374370a70b017c0fdd14326eed",
+    "assets/land.path": "17b83908fb5f5c18bc6d5df8ddd00d81e842306100745182739003b78437c7da",
+    "boundaries-00.txt": "4d874a4681430d213c105a0c93aa65b9cafa5fe0c644e3b3cbe128c3a79a77bd",
+    "boundaries-01.txt": "d3bb1d246a58689d23537b697ea7a18952091e5d868abfe92b727f0cfa77fa5d",
+    "boundaries-02.txt": "7b9717717e629bfeea70d65f5ab600eea4d3d51ff39fd7da1d5ccbcbc2783f1d",
+    "boundaries-03.txt": "644191a403ab8ec27a1751c7f91612947320ea2509308c57836633dd6d4f3fe1",
+    "boundaries-04.txt": "19722ede01af682e3da42f670470b9f2b3bea685808c5ef67c5597b29041d815",
+    "boundaries-05.txt": "82e340ca8151f6f00f581baf21b71150254becdeec58e56a47e5926bb1d80d05",
+    "boundaries-06.txt": "c8751256bece1406c0b689f5782f7f07e34dd9af674226b5f1771c2f9f6ed5ea",
+    "boundaries-07.txt": "f0a5950191d8a841d0f3fa56b20f5a9a2c76070b1238b6e6d78fa3de9a2cbabe",
+    "check_access.py": "0b02d5d8e621e42ecc94f044b8ad9dc28b0a00da81a7a29e99d40b2d283b32b2",
+    "check_update.py": "39a13fdfbef3af055fcdc5c93ad8401a4148d79a0cfe9aaa83ee29725857a4d0",
+    "research.py": "d57fb725baa8d7beab8519d9a7d12e6df8927d87bf43fac08a651487797283c3",
+    "scripts/build_atlas.py": "804d57f74d74a1f3371a6c1eef9e0939d65f34850184b30f14da1dd6e94359ac",
+    "scripts/export_gedcom.py": "5cad5cb813bcae4e761e9f80c3c3a44a29581979cf73ad7e5f1d144cdb6bb461"
+  },
+  "schema": 1,
+  "skill": "ai-genealogy-research-assistant",
+  "version": "4.8.4"
+}

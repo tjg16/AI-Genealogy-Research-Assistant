@@ -14,7 +14,7 @@ def notes():
 
 ### Choose a download
 
-- **ai-genealogy-research-assistant.zip** includes the installable skill, local tools and fictional examples.
+- **ai-genealogy-research-assistant.zip** includes the installable skill, version checker, installation manifest, local tools and fictional examples.
 - **GENEALOGY.md** works in assistants that accept long Markdown instructions.
 - **research-templates.zip** contains blank project forms.
 - **FamilyAtlas-Demo.html** opens offline with fictional records.

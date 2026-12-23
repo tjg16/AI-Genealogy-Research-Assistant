@@ -20,7 +20,7 @@ class Distribution(unittest.TestCase):
         version = (ROOT / 'VERSION').read_text().strip()
         with ZipFile(ROOT / 'downloads' / (SLUG + '.zip')) as z:
             self.assertIsNone(z.testzip())
-            self.assertEqual(set(z.namelist()), {SLUG + '/' + f for f in ('SKILL.md','check_access.py','LICENSE','agents/openai.yaml', 'scripts/export_gedcom.py', 'assets/example.json',
+            self.assertEqual(set(z.namelist()), {SLUG + '/' + f for f in ('SKILL.md','check_access.py','check_update.py','install-manifest.json','LICENSE','agents/openai.yaml', 'scripts/export_gedcom.py', 'assets/example.json',
                 'scripts/build_atlas.py', 'assets/atlas.html', 'assets/land.path',
                 'assets/atlas-example.json', 'assets/MAP-NOTICE.md', "research.py", *(f'boundaries-{i:02}.txt' for i in range(8)))})
             skill = z.read(SLUG + '/SKILL.md').decode()

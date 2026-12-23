@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 4.8.3** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 4.8.4** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Build a family tree you can explain, one record at a time.**
 
@@ -269,6 +269,31 @@ Every run ends with **What is still uncertain** and an invitation to review it. 
 For sign-in sites the instructions call for an external browser. When available, the assistant can open relevant collections early and resume after you sign in. Enter passwords and verification codes directly on the site. If browser control is unavailable, the assistant should give you a safe route and request the smallest permitted excerpt or image. An inaccessible record stays an access gap.
 
 The kit covers historical jurisdictions, collateral relatives, military service, authorized DNA analysis, handwriting, OCR, photos, source dependencies and stalled research. It provides procedures for GEDCOM 5.5.1, GEDCOM 7, GEDZIP, CSV, JSON, SQLite, Markdown, plain text and PDF. Actual conversions, browsing, backups and file writes require tools on the host. The included GEDCOM writer requires Python 3.9 or newer. No crawler, database engine, unattended service or paid access is included.
+
+## Automatic skill updates
+
+The skill now checks for the latest published stable release when an agent starts or resumes using it, where the host permits Python or web access. Successful checks are cached for 24 hours. A newer release produces a version notice and release link, without repeated same-version notices during that period. Offline or unavailable checks let research continue and never claim the installed version is current without a successful check. Failed online checks retry after one hour unless forced.
+
+**Notify-only is the default.** To check immediately, run this from the installed skill directory:
+
+```sh
+python3 check_update.py --force
+```
+
+To enable automatic installation of newer stable releases within the installed major version:
+
+```sh
+python3 check_update.py --set-mode auto
+```
+
+The preference applies to later startup checks. Use `--set-mode notify` to keep notifications without installation, or `--set-mode off` to disable checks. `--install` authorizes one installation of a newer stable release; major upgrades otherwise produce a notice. Use `--offline` to consult only a fresh cache, or `--no-cache` for a notify-only check without state writes. You can also tell an agent “enable automatic skill updates” or “notify me without installing.”
+
+The updater verifies the downloaded ZIP checksum, package manifest, version and Python syntax, creates a verified backup, and stages replacement with rollback on failure. It preserves added local files and refuses modified managed files, source checkouts, symbolic links or research folders inside the installation. **Research archives stay outside the installation and are never updated by this helper.** A blocked installation leaves a release link for manual handling. Failed automatic installations are not repeatedly attempted within 24 hours.
+
+Settings, cache and backups live outside the skill under an installation-specific directory in `XDG_STATE_HOME`, `LOCALAPPDATA`, or `~/.local/state/ai-genealogy-research-assistant/`. The helper sends only generic requests to the official GitHub repository and release download hosts. A different install path has separate preferences. Use `--state-dir` for an explicitly selected state location outside the installation and archive.
+
+Existing installations need **one manual update to 4.8.4 or later** to receive this mechanism. Hosts using uploaded ZIPs or a pasted Markdown guide may require manual replacement or re-upload. Reload the skill or start a new session after installation; a running agent may still have old instructions in context. A launcher that invokes the helper by its absolute path from outside the installation before loading the skill provides stronger enforcement. These are startup checks, not background monitoring. [Operating and recovery instructions](docs/SKILL-UPDATES.md).
+
 
 ## Export your tree as GEDCOM
 

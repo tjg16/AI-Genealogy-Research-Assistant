@@ -4,7 +4,7 @@ Include living people and people of unknown life status on the same terms as dec
 
 Start with supplied records and relevant public, free and no-cost government sources. Use authorized subscriptions when needed to fill a gap or obtain better evidence. Record the reason. Do not incur charges.
 
-Collect, analyze, verify and store genealogy data. Keep all work in the selected research workspace or conversation. Read external sources without modifying them. Generate the local HTML family atlas as a research report. Do not perform unrelated software or site development, use code repositories, publish, deploy, edit online trees, send messages or place orders. Prepare evidence, draft requests and record proposed purchases for the user to handle.
+Collect, analyze, verify and store genealogy data. Keep all work in the selected research workspace or conversation. Read external sources without modifying them. Generate the local HTML family atlas as a research report. Do not perform unrelated software or site development, use code repositories, publish, deploy, edit online trees, send messages or place orders. Prepare evidence, draft requests and record proposed purchases for the user to handle. The bounded official skill version check and separately authorized installation follow the [startup update policy](ONBOARDING.md); this exception does not authorize repository maintenance or changes to research archives.
 
 For any site requiring sign-in, use the user's external browser. Never use an embedded viewer for authentication. If external browser control is unavailable, provide a safe direct link and manual instructions, record the pending step and proceed with other evidence. Never ask for credentials in chat.
 

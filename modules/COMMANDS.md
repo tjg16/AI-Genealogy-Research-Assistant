@@ -4,6 +4,10 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 
 | Request | Action |
 |---|---|
+| Check for skill updates | Run the official version checker, bypassing cache when explicitly requested, and report the installed and published versions without changing installation preferences. |
+| Enable automatic skill updates | Save an explicit automatic-install preference for same-major stable releases; retain checksum, backup and local-edit safeguards. |
+| Notify me about updates without installing | Save notify mode, retaining automatic startup checks. |
+| Disable skill update checks | Save off mode; check again only on explicit request or after the user enables checks. |
 | Start new research | Run the short starting interview and open a project card. |
 | Resume research | Read the handoff, compare revisions, then continue the first unblocked task. |
 | Research my ancestors | Establish the starting person and trace direct lines one verified link at a time. |

@@ -58,7 +58,7 @@ def render():
         check(not re.search(r"\]\((?!https?://)", text), f"Nonportable link in {key}")
         contents.append(f"{number}. {text.splitlines()[0][2:]}")
         sections.append(text.replace("# ", f"# {number}. ", 1).strip())
-    intro = ("Trace family lines, compare cited records, preserve documents and explore historical maps. Analyze authorized DNA matches or export FamilySearch GEDCOM 7 on request. Prefer public, free and no-cost government sources. Use paid access only when needed. Start with the interview in section 1 and the research rules in section 2. "
+    intro = ("Trace family lines, compare cited records, preserve documents and explore historical maps. Analyze authorized DNA matches or export FamilySearch GEDCOM 7 on request. Prefer public, free and no-cost government sources. Use paid access only when needed. At startup, check for published skill updates using section 1, then follow its interview and the research rules in section 2. "
              "Use only the relevant sections. All instructions are included. "
              "Keep project data outside the distribution. Never claim unavailable capabilities.")
     guide = "\n\n".join([title, intro, "\n".join(contents), *sections,
@@ -82,11 +82,17 @@ metadata:
     outputs = {"GENEALOGY.md": guide, folder + "SKILL.md": skill, folder + "agents/openai.yaml": ui}
     outputs = {p: s.encode("utf-8") for p, s in outputs.items()}
     install = {p.removeprefix("skills/"): data for p, data in outputs.items() if p.startswith(folder)}
-    for asset in ("check_access.py", "scripts/export_gedcom.py", "assets/example.json",
+    for asset in ("check_access.py", "check_update.py", "scripts/export_gedcom.py", "assets/example.json",
                   "scripts/build_atlas.py", "assets/atlas.html", "assets/land.path",
                   "assets/atlas-example.json", "assets/MAP-NOTICE.md", "research.py", *(f"boundaries-{i:02}.txt" for i in range(8))):
         install[ID + "/" + asset] = read(folder + asset).encode("utf-8")
     install[ID + "/LICENSE"] = license_text.encode()
+    manifest = {"schema": 1, "skill": ID, "version": version,
+                "files": {name.removeprefix(ID + "/"): hashlib.sha256(data).hexdigest()
+                          for name, data in sorted(install.items())}}
+    manifest_bytes = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
+    outputs[folder + "install-manifest.json"] = manifest_bytes
+    install[ID + "/install-manifest.json"] = manifest_bytes
     forms = {}
     for rel in read("tools/forms.txt").splitlines():
         check(re.fullmatch(r"[A-Za-z0-9_/]+\.(md|json)", rel), "Unsafe template path")
