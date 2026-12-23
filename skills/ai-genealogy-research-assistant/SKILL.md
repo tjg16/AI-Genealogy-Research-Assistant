@@ -3,10 +3,10 @@ name: ai-genealogy-research-assistant
 description: Research family history, verify genealogical evidence, refresh local HTML family trees and maps, audit and export GEDCOM trees, resolve competing identities and preserve cited records. Use for new or returning genealogy research projects.
 license: MIT
 metadata:
-  version: "4.7.2"
+  version: "4.7.3"
 ---
 
-# AI Genealogy Research Assistant · v4.7.2
+# AI Genealogy Research Assistant · v4.7.3
 
 Start with the interview in section 1 and the research rules in section 2. Use only the relevant sections. All instructions are included. Keep project data outside the distribution. Never claim unavailable capabilities.
 
@@ -879,7 +879,7 @@ Use the people, families, sources and media conventions of the GEDCOM snapshot (
 
 Keep residences separate from birth, marriage, death, burial, census, military and other recorded locations. For person and family events, include the supported place, original date or qualifier, notes and citations. Include both numeric lat and lon when reliable, otherwise neither. Never copy coordinates from a similarly named locality or presume someone lived at an event location. Confirm present-day geography against the historical jurisdiction. Explain approximate coordinates in notes. A coordinate pair is required for plotting, never for inclusion in the index.
 
-Start with residences. Use All events with places to explore the broader record or choose an individual event type. Inspect clusters, switch between world and local views, and verify a pin against its people, dates and supporting citations. Preserve unlocated records in the index. Describe boundaries as modern geographic context. Regional coverage varies by country. No third-party geocoding is needed.
+Start with residences. Use All events with places to explore the broader record or choose an individual event type. Inspect clusters, switch between world and local views, and verify a pin against its people, dates and supporting citations. Preserve unlocated records in the index. Use Follow event to date U.S. county and state or territory outlines. Select the relevant record for a shared pin. Zoom to place for counties. Compare year uses December 31. Full GEDCOM dates use the day, partial dates use period end. Newberry U.S. coverage varies from 1629 for counties and 1783 for states and territories through 2000. Qualified, missing, ranged or unsupported dates use labeled modern context with 2024 Census counties. Use Modern for international borders. Report source, effective date, gaps and approximation. Never infer jurisdiction from a pin alone. Verify against dated sources. Keep all eight boundaries-00.txt through boundaries-07.txt files at the skill root. Regenerate after coordinates change. Regional coverage varies by country. No third-party geocoding is needed.
 
 ## Reading the atlas
 

@@ -2,7 +2,7 @@
 
 The bundled land.path is derived from [Natural Earth land at 1:110m](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), using the [land polygon dataset](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson). Natural Earth data are [public domain](https://www.naturalearthdata.com/about/terms-of-use/).
 
-The path uses a simple equirectangular projection with coordinates rounded to one hundredth of a degree. The map is for geographic context, without street-level detail or historical jurisdiction boundaries. No map service receives family information.
+The path uses a simple equirectangular projection with coordinates rounded to one hundredth of a degree. The map is for geographic context, without street-level detail on the base layer. No map service receives family information.
 
 ## Interactive map
 
@@ -19,3 +19,9 @@ For maintainers, place these public-domain GeoJSON files in a local folder and r
 - ne_110m_admin_0_countries.geojson
 - ne_110m_populated_places_simple.geojson
 - ne_50m_lakes.geojson
+
+## U.S. jurisdiction overlays
+
+[Newberry Library, Atlas of Historical County Boundaries](https://publications.newberry.org/ahcb/downloads/united_states.html), generalized 0.01 degree compilations. [Reuse terms](https://publications.newberry.org/ahcb/downloads/states.html). The county layer contains 17,727 configurations and the state and territory layer 220. Start and end dates are inclusive. The [U.S. Census Bureau 2024 county file](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip) adds 3,235 modern county and equivalent shapes. Modern coastlines, islands and historic shorelines may differ. Blank areas can indicate missing coverage. County shapes are included within roughly four degrees of recorded coordinates. Historical outlines replace modern political lines. Use Modern for international reference.
+
+To rebuild from the [county ZIP](https://publications.newberry.org/ahcb/downloads/gis/US_AtlasHCB_Counties_Gen01.zip), extract the county shapefile and its sidecars. Download the [state ZIP](https://publications.newberry.org/ahcb/downloads/gis/US_AtlasHCB_StateTerr_Gen01.zip) and Census file above. With pyshp 3.2 and Shapely 2.2, run `python3 tools/pack_boundaries.py county.shp states.zip census.zip` using the actual paths. The packer rounds coordinates to 0.001 degrees for storage, encodes relative SVG segments and stores compressed text chunks. Rebuild the demo and distribution and run the tests. No GIS package or network access is required during research.

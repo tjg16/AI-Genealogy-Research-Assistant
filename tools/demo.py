@@ -27,7 +27,11 @@ def specimen(place, year, tone, serial):
 
 with tempfile.TemporaryDirectory() as d:
     root=Path(d)
-    build_atlas.refresh(SKILL/'assets/atlas-example.json',root)
+    example=json.loads((SKILL/'assets/atlas-example.json').read_text())
+    example['people'][3]['residences']=[dict(place='Crestview area, Florida',lat=30.76,lon=-86.57,date=y) for y in ('1910','1920')]
+    sample=root/'tour.json'
+    sample.write_text(json.dumps(example))
+    build_atlas.refresh(sample,root)
     page=(root/'FamilyTree.html').read_text(encoding='utf8')
     before,tail=page.split('id="records" type="application/json">')
     payload,after=tail.split('</script>',1)

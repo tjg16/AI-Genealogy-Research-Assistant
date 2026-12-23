@@ -22,9 +22,17 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 
 ## Explore your family atlas
 
-**Version 4.7.2 · See where your family’s story unfolded.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
+**Version 4.7.3 · See where your family’s story unfolded.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
 
 Open **Map** to see where each branch lived. Numbered pins show place names, recorded years and how many relatives share a location. Choose a pin to read the dates and citations, then select **Zoom to place**. Try **All events with places** to compare births, marriages and other events with documented homes. The index retains records without coordinates. The map runs offline and sends no family details to a map service.
+
+### Which courthouse held the record?
+
+A family could stay in one house and appear in two counties. Try **Map → Locate** beside **Crestview area, Florida** in the fictional demo. Switch the selected event from 1910 to 1920. Watch the Okaloosa County line appear. Use **Compare year** to explore another December 31, then **Modern** to compare against the 2024 Census layer. The dates and places on the tree stay untouched.
+
+**Follow event** automatically updates U.S. outlines as you select pins or play residences. Zoom to a place for county names and lines. Each shared pin offers a separate event selector. The date above the map tells you which boundaries you are seeing. Only that event controls the outlines, even when other pins remain visible.
+
+The [Newberry Library atlas](https://publications.newberry.org/ahcb/) supplies U.S. county and equivalent boundaries from 1629 and states and territories from 1783 through 2000, where documented. Full dates use the event day. A month or year alone uses its last day. Undated, qualified, ranged and out-of-period dates use a labeled modern reference, including [2024 Census counties](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip). Outside the U.S. use Modern for present-day borders. The historical layer covers the U.S. only. County detail is embedded around recorded coordinates to keep the offline file smaller. Regenerate after adding locations. These generalized lines guide research. Check the source atlas and local records before assigning jurisdiction.
 
 Modern country borders, state and province lines in nine countries, regional labels, major cities, lakes and ocean names provide orientation. Use **Fit places**, **World**, zoom controls, dragging or arrow keys. Toggle labels and borders independently. The map groups records at identical coordinates and positions nearby labels to reduce overlap. Zoom or use the place index when a location is crowded. [Map credits and coverage](skills/ai-genealogy-research-assistant/assets/MAP-NOTICE.md).
 

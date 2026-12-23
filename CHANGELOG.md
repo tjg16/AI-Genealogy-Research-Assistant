@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.7.3 · 2026-12-23
+
+- Follow event dates through U.S. county, state and territory changes. Compare a year or switch to Census 2024 counties offline.
+- Retain automatic permitted evidence saving and startup checks.
+
 ## 4.7.2 · 2026-12-23
 
 - Added offline borders and reference labels, zoom and pan, selectable event layers, place summaries, source links and per-event coordinate checks.

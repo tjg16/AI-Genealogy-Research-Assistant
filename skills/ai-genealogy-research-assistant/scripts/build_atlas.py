@@ -122,6 +122,27 @@ def prepare(data, root):
     return missing
 
 
+def boundaries(data):
+    """Keep US state history and county shapes around mapped events offline."""
+    import base64, gzip
+    tiles = set()
+    for row in data['people'] + data['families']:
+        for event in row.get('events', []) + row.get('residences', []):
+            if event.get('lat') is not None and event.get('lon') is not None:
+                tiles.add((int(180 + event['lon']), int(90 - event['lat'])))
+    if not tiles:
+        return '[]'
+    encoded = ''.join((ASSETS.parent / f'boundaries-{i:02}.txt').read_text().strip()
+                      for i in range(8))
+    raw = gzip.decompress(base64.b64decode(encoded, validate=True))
+    features = json.loads(raw)
+    require(len(features) == 21182, 'Incomplete US boundary data')
+    def nearby(f):
+        return f[0] == 'state' or any(f[4]-5 <= x <= f[6]+4 and f[5]-5 <= y <= f[7]+4
+                                      for x,y in tiles)
+    return json.dumps([f for f in features if nearby(f)],separators=(',',':')).replace('<',r'\u003c')
+
+
 def refresh(snapshot, directory):
     root = Path(directory).resolve(strict=True)
     output = root / 'FamilyTree.html'
@@ -140,7 +161,7 @@ def refresh(snapshot, directory):
     coast = (ASSETS/'land.path').read_text(encoding='utf-8').strip()
     require(re.fullmatch('[MZ0-9, -]+',coast) and template.count('%%DATA%%') == 1
             and template.count('%%LAND%%') == 1, 'Incomplete template')
-    content = MARK+'\n'+template.replace('%%LAND%%',coast).replace('%%DATA%%',packed)
+    content = MARK+'\n'+template.replace('%%JURIS%%',boundaries(data)).replace('%%LAND%%',coast).replace('%%DATA%%',packed)
     with NamedTemporaryFile('w',dir=root,encoding='utf-8',delete=False) as tmp:
         staged = Path(tmp.name)
         try:

@@ -7,11 +7,12 @@ const input = html.split('id="records" type="application/json">')[1].split('</sc
 const elements = new Map();
 function get(selector) {
   if (!elements.has(selector)) elements.set(selector, {
-    innerHTML:'', textContent:'', clientWidth:960, scrollWidth:1000, value:'', focus(){}
+    innerHTML:'', textContent:'', clientWidth:960, scrollWidth:1000, value:'', scrollIntoView(){}, focus(){}
   });
   return elements.get(selector);
 }
 get('#records').textContent=input;
+get('#jurisdictions').textContent=html.split('id="jurisdictions" type="application/json">')[1].split('</script>')[0];
 let render;
 const context = {clearInterval(){},
   location:{hash:''},
@@ -78,6 +79,8 @@ assert.equal(vm.runInNewContext(`stopsFor({id:'P1',residences:[
  {date:'2 FEB 1911',lat:3,lon:4},{date:'1912'}]}).length`,context),1);
 assert.match(open('#map'),/All events with places/);
 const mapMarkup=()=>get('#mapbox').innerHTML;
+assert.match(mapMarkup(),/class="historic"/);
+get('#era').onchange({target:{value:'modern'}});
 assert.match(mapMarkup(),/class="nation"/);
 assert.match(mapMarkup(),/class="province"/);
 assert.match(mapMarkup(),/Montréal, Canada/);
@@ -94,3 +97,29 @@ get('#backStop').onclick();
 assert.match(get('#inspector').innerHTML,/Montréal/);
 get('#forwardStop').onclick();
 assert.match(get('#inspector').innerHTML,/Boston/);
+assert.match(get('#eraNote').textContent,/1950-12-31/);
+get('#nearby').onclick();
+assert.ok(mapMarkup().includes('class="county"'));
+get('#counties').onchange({target:{checked:false}});
+assert.ok(!mapMarkup().includes('class="county"'));
+get('#counties').onchange({target:{checked:true}});
+get('#asOf').value='1840';
+get('#era').onchange({target:{value:'manual'}});
+assert.match(get('#eraNote').textContent,/1840-12-31/);
+get('#era').onchange({target:{value:'modern'}});
+assert.ok(mapMarkup().includes('Suffolk County'));
+assert.ok(!mapMarkup().includes('class="historic"'));
+const day=s=>vm.runInNewContext('boundaryDay('+JSON.stringify(s)+')',context);
+assert.equal(day('FEB 1880'),18800229);
+assert.equal(day('29 FEB 1900'),0);
+assert.equal(day('ABT 1930'),0);
+assert.equal(day('BET 1880 AND 1890'),0);
+assert.equal(day('1 JAN 1850'),18500101);
+const demo=fs.readFileSync(__dirname+'/../downloads/FamilyAtlas-Demo.html','utf8');
+const regions=JSON.parse(demo.split('id="jurisdictions" type="application/json">')[1].split('</script>')[0]);
+vm.runInNewContext('jurisdictions.push(...extra)',{...context, jurisdictions:vm.runInNewContext('jurisdictions',context),extra:regions.filter(r=>r[1]==='Okaloosa')});
+const florida=date=>vm.runInNewContext('boundaryRows('+date+',92,58,95,61).map(row=>row[1])',context);
+assert.ok(!florida(19150906).includes('Okaloosa'));
+assert.ok(florida(19150907).includes('Okaloosa'));
+assert.ok(florida(18450302).includes('Florida Territory'));
+assert.ok(florida(18450303).includes('Florida'));
