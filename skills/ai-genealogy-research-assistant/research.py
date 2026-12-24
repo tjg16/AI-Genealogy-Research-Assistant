@@ -237,14 +237,20 @@ def migrate(path):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=['queue','dna','jurisdiction','evidence','media','checkpoint','restore','ocr','overlay','migrate','variants'])
+    parser.add_argument('action',choices=['case','queue','dna','jurisdiction','evidence','media','checkpoint','restore','ocr','overlay','migrate','variants'])
     parser.add_argument('path',type=Path)
     parser.add_argument('revision',nargs='?')
     args=parser.parse_args()
     p=args.path
     try:
         require('13_ssn_originals' not in [s.lower() for s in p.resolve().parts],'Restricted path')
-        if args.action=='migrate':result=migrate(p)
+        if args.action=='case':
+            from scripts import casework
+            result=casework.run(p,queue,checkpoint)
+            if isinstance(result,str):
+                print(result,end='')
+                raise SystemExit(0)
+        elif args.action=='migrate':result=migrate(p)
         elif args.action=='media':
             require(p.is_dir() and not p.is_symlink(),'Choose a media directory')
             result=media(p.resolve())
@@ -255,5 +261,5 @@ if __name__=='__main__':
             result=checkpoint(p,args.revision if args.action=='restore' else None)
         else:result={'variants':variants,'overlay':overlay,'queue':queue,'dna':dna,'jurisdiction':jurisdiction,'evidence':evidence}[args.action](load(p))
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
-    except (KeyError,ValueError,TypeError,OSError,subprocess.SubprocessError) as exc:
+    except (KeyError,ValueError,TypeError,IndexError,AttributeError,OSError,subprocess.SubprocessError) as exc:
         parser.error(str(exc) if args.action!='dna' else 'Check consent, purpose, retention and pseudonymous match data.')

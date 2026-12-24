@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.9.0 · 2026-12-24
+
+- Add an optional local research journal, repeat detection, namesake exclusions, rival predictions, coverage checks and search efficiency summaries.
+- Save dated film landmarks, coordinate local task leases and track repository access holds without background requests.
+- Compile reviewed Markdown briefs by person, surname, location or question. Preview and apply guarded Atlas.json updates with checkpoints and automatic rollback.
+- Include a blank journal, fictional exercises and offline package tests. Existing projects, queue files and Atlas snapshots remain compatible.
+
 ## 4.8.4 · 2026-12-23
 
 - Check published stable skill releases at startup, with a 24-hour cache, daily same-version update notices, numeric version comparison and nonblocking offline/error behavior. Failed online checks back off for one hour.

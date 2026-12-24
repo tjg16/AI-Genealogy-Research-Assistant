@@ -54,6 +54,15 @@ class Updates(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.base = Path(self.tmp.name)
+        # TMPDIR can be inside this checkout. Simulate a standalone installation
+        # for these fixtures only. Keep any .git marker inside the fixture visible.
+        if ROOT in self.base.parents:
+            exists = Path.exists
+            outside = {parent / '.git' for parent in self.base.parents}
+            marker = patch.object(Path, 'exists',
+                                  lambda path: path not in outside and exists(path))
+            marker.start()
+            self.addCleanup(marker.stop)
         self.root = self.base / up.SKILL
         self.state = self.base / 'updater-state'
         self.root.mkdir()

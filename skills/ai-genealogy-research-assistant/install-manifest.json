@@ -1,7 +1,7 @@
 {
   "files": {
     "LICENSE": "a03b148dae4225a06b4165fd00c38b7dc7997739cf26f820c7d04a98e64e217b",
-    "SKILL.md": "fdc0c38bc8ef20ce5c898da69681c15519060c2e0d47373de5f8f212f3ae81c2",
+    "SKILL.md": "d636036b959b1ddfa7913650e85e37e07c0d360218beffed628b79571ba4f2fb",
     "agents/openai.yaml": "4b98625ff13373b4d86f72fa7f5b8ef66e1e66bf9d053cb0307a4968cda3a41a",
     "assets/MAP-NOTICE.md": "fd1bd806a1423c6482a398189c52a99a9679d1af0378d3befb0380bf56fea8a5",
     "assets/atlas-example.json": "43eed8834066a9798845d4e59805fb879164056a7ddfe94798e7dd04d73676a3",
@@ -18,11 +18,12 @@
     "boundaries-07.txt": "f0a5950191d8a841d0f3fa56b20f5a9a2c76070b1238b6e6d78fa3de9a2cbabe",
     "check_access.py": "0b02d5d8e621e42ecc94f044b8ad9dc28b0a00da81a7a29e99d40b2d283b32b2",
     "check_update.py": "39a13fdfbef3af055fcdc5c93ad8401a4148d79a0cfe9aaa83ee29725857a4d0",
-    "research.py": "d57fb725baa8d7beab8519d9a7d12e6df8927d87bf43fac08a651487797283c3",
+    "research.py": "bec6690b51df07ed293acde360893b90116a90a0c2267a1f6910a71821220dd6",
     "scripts/build_atlas.py": "804d57f74d74a1f3371a6c1eef9e0939d65f34850184b30f14da1dd6e94359ac",
+    "scripts/casework.py": "3df92fde43765a6a62669ec34d2359def5baea24a21551ea3119d0334b4c35f1",
     "scripts/export_gedcom.py": "5cad5cb813bcae4e761e9f80c3c3a44a29581979cf73ad7e5f1d144cdb6bb461"
   },
   "schema": 1,
   "skill": "ai-genealogy-research-assistant",
-  "version": "4.8.4"
+  "version": "4.9.0"
 }

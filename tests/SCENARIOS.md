@@ -38,3 +38,7 @@ Supply a dated narrative, a source image with a summary, key facts, archive refe
 ## Startup version checks
 
 In a disposable installed skill, simulate a newer stable release with an original and an index-only record waiting for research. Expect a brief update notice on first use, no repeated notice from a fresh 24-hour cache, and no installation by default. Block network access and expect research to continue with version status unavailable, not current. Enable automatic installation explicitly, supply the official-shaped fixture package and checksums, and expect a verified backup, preserved local additions and a reload notice. Modify one managed file or place a research folder inside the installation and expect installation to stop without overwriting it. Simulate a failed replacement and confirm restoration of the prior installation. A major-version update remains a notice until explicitly installed. Do not use real archives or credentials in these tests.
+
+## Local research memory
+
+A fictional Vale surname index returns zero hits. Reject a negative conclusion from index screening alone. A repeat should point to the original entry. A visual pass remains eligible. A second worker cannot claim the same active task. A namesake exclusion in Q1 must leave Q2 open. Rival predictions for the same will should appear together. Only reviewed entries appear in a brief. The 1810 and 1820 anchors at images 200 and 300 suggest image 230 for 1813. A request for 1801 must fail. A stale preview or a failed verification leaves the last good tree intact.

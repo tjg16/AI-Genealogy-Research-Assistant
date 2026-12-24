@@ -9,6 +9,11 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Notify me about updates without installing | Save notify mode, retaining automatic startup checks. |
 | Disable skill update checks | Save off mode; check again only on explicit request or after the user enables checks. |
 | Start new research | Run the short starting interview and open a project card. |
+| /brief person P1 or /brief question Q1 | Compile a [reviewed brief](CASEWORK.md) by person, question, location or surname. |
+| Check previous searches | Review journal coverage, exclusions, access holds and strategy totals before queuing another attempt. |
+| Locate a year on a film | Use dated landmarks and verify the estimated page visually. |
+| Compare hypotheses | Rank proposed tests by their different predictions, then evaluate the best surviving record. |
+| Preview tree changes | Audit and stage the proposed working snapshot. Review before applying. |
 | Resume research | Read the handoff, compare revisions, then continue the first unblocked task. |
 | Research my ancestors | Establish the starting person and trace direct lines one verified link at a time. |
 | Research this person | Resolve identity, build the timeline and identify missing evidence. |

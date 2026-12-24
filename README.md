@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 4.8.4** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 4.9.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Build a family tree you can explain, one record at a time.**
 
@@ -10,9 +10,13 @@ You found two people with the same name. Three online trees agree on a birth dat
 
 AI Genealogy Research Assistant gives your AI a method for tackling those questions. Start with a name, a story, a photograph or an existing tree. Work toward a **documented family history** with records you can reopen, relationships you can trace and a clear account of what remains uncertain.
 
-**[Download the skill](downloads/ai-genealogy-research-assistant.zip?raw=true) · [Use the standalone guide](GENEALOGY.md) · [Get 25 research templates](downloads/research-templates.zip?raw=true)**
+**[Download the skill](downloads/ai-genealogy-research-assistant.zip?raw=true) · [Use the standalone guide](GENEALOGY.md) · [Get 26 research templates](downloads/research-templates.zip?raw=true)**
 
 [Export GEDCOM](#export-your-tree-as-gedcom) · [Explore the atlas](#explore-your-family-atlas) · [Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
+
+**New in 4.9.0** · [Research memory and safe tree updates](modules/CASEWORK.md)
+
+Ask “What have we already searched?”, “Which record would distinguish these two families?” or “Prepare a brief for this person.” Save searches with their coverage, track excluded namesakes, estimate a starting image in a dated register and compare results across strategies. The local tools also coordinate tasks, remember repository access problems and check proposed negative evidence. Preview and recover changes to a working Atlas.json copy. Existing projects need no migration. Persistent features require a writable project folder and Python 3.9 or later.
 
 | Start with… | Ask the assistant to… | Take away… |
 |---|---|---|
@@ -220,7 +224,7 @@ On ChatGPT or Claude, look for a skill importer and upload the **skill ZIP** if 
 | Folder-based Agent Skills | [Skill directory](skills/ai-genealogy-research-assistant/) | Copy the entire `ai-genealogy-research-assistant` directory into the host’s configured skills location. Keep the folder name intact. |
 | File attachments or project knowledge | [Standalone Markdown](GENEALOGY.md) | Attach the file, ask the assistant to follow it and confirm the version it can see. |
 | Text-only chat or small context | [Core](modules/CORE.md), [interview](modules/ONBOARDING.md) and [SSN handling](modules/PRIVACY.md) | Paste these sections into chat. Add the relevant [specialist modules](modules/) when needed. |
-| Only one skill file is retained | [SKILL.md](skills/ai-genealogy-research-assistant/SKILL.md) | Supply the whole file, including its opening metadata. All 21 sections are embedded. |
+| Only one skill file is retained | [SKILL.md](skills/ai-genealogy-research-assistant/SKILL.md) | Supply the whole file, including its opening metadata. All 22 sections are embedded. |
 
 For ChatGPT, Claude, Gemini, Microsoft Copilot, Grok and other assistants, choose the route your current account and app actually offer. Native skill support, context limits, browser access and file permissions vary. If a ZIP is rejected, extract it and use the Markdown route. GitHub’s **Download ZIP** contains the entire source project and is intended for contributors.
 

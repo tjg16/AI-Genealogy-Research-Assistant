@@ -23,3 +23,4 @@ ResearchPlan.md
 SessionHandoff.md
 06_ResearchLogs/Queue.json
 06_ResearchLogs/Localities.md
+10_StructuredData/Casework.json

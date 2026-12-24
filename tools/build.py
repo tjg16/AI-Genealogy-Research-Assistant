@@ -84,7 +84,7 @@ metadata:
     install = {p.removeprefix("skills/"): data for p, data in outputs.items() if p.startswith(folder)}
     for asset in ("check_access.py", "check_update.py", "scripts/export_gedcom.py", "assets/example.json",
                   "scripts/build_atlas.py", "assets/atlas.html", "assets/land.path",
-                  "assets/atlas-example.json", "assets/MAP-NOTICE.md", "research.py", *(f"boundaries-{i:02}.txt" for i in range(8))):
+                  "assets/atlas-example.json", "assets/MAP-NOTICE.md", "research.py", "scripts/casework.py", *(f"boundaries-{i:02}.txt" for i in range(8))):
         install[ID + "/" + asset] = read(folder + asset).encode("utf-8")
     install[ID + "/LICENSE"] = license_text.encode()
     manifest = {"schema": 1, "skill": ID, "version": version,
