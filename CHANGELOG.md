@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.12.0 · 2026-12-25
+
+- Redesign the family atlas and website editions. Lifelines draws every dated life on one scale. Drag, use the slider or play the years to see who was living, their approximate age and where they were last recorded.
+- Add an Explore page, a page for every recorded place, a family names index, a calendar of birthdays and anniversaries, and charts of lifespans and births.
+- Rebuild person pages around a clickable life strip, a place trail, a facts sheet that marks which recorded events link to a source, grouped relatives, ages on the timeline and section links.
+- Add Quick find across people, places, years, names and sources with the / key or Command/Control-K. Hover or focus a relative for a short preview.
+- Replace the inverted dark mode with a designed dark palette. Show dates in plain words and leave the stored values unchanged.
+- Give public editions a visitor presentation without research prompts, and accept an optional website title. Existing Atlas.json and Casework.json files remain compatible. No migration is required.
+
 ## 4.11.0 · 2026-12-25
 
 - Follow dated migration stops, compare family statistics and overlapping lifetimes, and print illustrated four-part personal booklets.

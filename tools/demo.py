@@ -53,6 +53,29 @@ with tempfile.TemporaryDirectory() as d:
     example['research']['places'].append(dict(title='Montréal, Canada',period='1931',
         text='The fictional Vale register places Clara and Marion in the same city. The addresses need further review.',citations=cite))
     example['people'][0]['events'].append(dict(tag='OCCU',value='Illustrator',date='1938'))
+    # Fuller synthetic lives, so shared timelines, places and the calendar have something to show.
+    folk={p['id']:p for p in example['people']}
+    for key,birth,place,lat,lon,trade in (
+            ('P2','14 DEC 1882','Leeds, England',53.8,-1.55,('Bookbinder','1901')),
+            ('P3','2 SEP 1888','Montréal, Canada',45.5,-73.57,('Teacher','1909')),
+            ('P4','9 DEC 1852','York, England',53.96,-1.08,('Bookbinder','1881')),
+            ('P5','1856','Whitby, England',54.49,-0.61,None),
+            ('P6','30 APR 1854','Lyon, France',45.76,4.84,('Silk weaver','1875')),
+            ('P7','ABT 1860','Québec, Canada',46.81,-71.21,None),
+            ('P8','21 JUN 1911','Halifax, Canada',44.65,-63.57,('Ship’s carpenter','1936')),
+            ('P9','6 DEC 1944','Boston, USA',42.36,-71.06,None)):
+        folk[key]['events'][0].update(date=birth,place=place,lat=lat,lon=lon)
+        if key in ('P2','P4','P8'):
+            folk[key]['events'][0]['citations']=[dict(source='S1',page='Births, page '+key[1:])]
+        if trade:
+            folk[key]['events'].append(dict(tag='OCCU',value=trade[0],date=trade[1]))
+    folk['P2']['events'].append(dict(tag='IMMI',date='1907',place='Montréal, Canada',lat=45.5,lon=-73.57,citations=cite))
+    folk['P6']['events'].append(dict(tag='IMMI',date='1883',place='Montréal, Canada',lat=45.5,lon=-73.57))
+    unions={f['id']:f for f in example['families']}
+    unions['F1']['events']=[dict(tag='MARR',date='8 JUN 1911',place='Montréal, Canada',lat=45.5,lon=-73.57,citations=cite)]
+    unions['F2']['events']=[dict(tag='MARR',date='1879',place='York, England',lat=53.96,lon=-1.08)]
+    unions['F3']['events']=[dict(tag='MARR',date='17 MAY 1885',place='Montréal, Canada',lat=45.5,lon=-73.57)]
+    unions['F4']['events'][0]['date']='12 OCT 1940'
     sample=root/'tour.json'
     sample.write_text(json.dumps(example))
     build_atlas.refresh(sample,root,'off')
@@ -64,7 +87,6 @@ with tempfile.TemporaryDirectory() as d:
     # Synthetic coordinates are restricted to the fictional tour.
     data['people'][0]['events'][0].update(lat=45.5,lon=-73.57)
     data['families'][3]['events'][0].update(place='Burlington, Vermont',lat=44.48,lon=-73.21)
-    data['people'][1]['events'][0].update(place='Leeds, England',lat=53.8,lon=-1.55)
     data['people'][0]['events'][1].update(place='Cambridge, Massachusetts',lat=42.37,lon=-71.11)
     for i,(place,year,tone) in enumerate([('Montréal, Canada','1931','#184e4c'),('Boston, USA','1950','#843922')],2):
         data['media'].append(dict(id='D'+str(i),title=place+' · '+year,description='Fictional comparison card. Not historical evidence.',people=['P1'],image=True,transcript=place+" · "+year+" · Fictional comparison card",href=specimen(place,year,tone,i-1)))

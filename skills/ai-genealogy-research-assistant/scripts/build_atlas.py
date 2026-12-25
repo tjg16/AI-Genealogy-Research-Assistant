@@ -1,6 +1,7 @@
 """Refresh one local FamilyTree.html from a reviewed project snapshot. Python 3.9+."""
 import argparse
 from datetime import datetime, timezone
+from html import escape
 import json
 import math
 import os
@@ -432,7 +433,8 @@ def publication_data(value, field=None):
     return value
 
 
-def refresh(snapshot, directory, maps='auto'):
+def refresh(snapshot, directory, maps='auto', edition=None):
+    require(edition in (None, 'public', 'private'), 'Unknown edition')
     root = Path(directory).resolve(strict=True)
     output = root / 'FamilyTree.html'
     require(not output.is_symlink(), 'Refusing a linked output')
@@ -443,6 +445,8 @@ def refresh(snapshot, directory, maps='auto'):
                       parse_constant=lambda _: None)
     missing = prepare(data, root)
     data = publication_data(data)
+    if edition:
+        data['edition'] = edition
     data['updated'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
     packed = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(',',':'))
     require(not SSN.search(packed), 'Possible SSN. Review snapshot before generating.')
@@ -457,6 +461,11 @@ def refresh(snapshot, directory, maps='auto'):
             and template.count('%%LAND%%') == 1, 'Incomplete template')
     require(template.count('%%WORLD%%')==1,'Missing international map slot')
     content = MARK+'\n'+template.replace('%%JURIS%%',local).replace('%%WORLD%%',world).replace('%%LAND%%',coast).replace('%%DATA%%',packed)
+    title = escape(data.get('title') or 'Family atlas')
+    head = '<title>'+title+'</title>'
+    if edition == 'public':
+        head += '\n<meta property="og:title" content="'+title+'"><meta name="description" content="Family history: people, places and lifelines.">'
+    content = content.replace('<title>Family atlas</title>', head, 1)
     with NamedTemporaryFile('w',dir=root,encoding='utf-8',delete=False) as tmp:
         staged = Path(tmp.name)
         try:

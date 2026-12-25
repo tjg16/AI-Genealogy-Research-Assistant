@@ -1,8 +1,14 @@
 # Family archive design
 
-The welcome page is the entry point, introducing the starting person, family branches, archive images and saved people. The family tree remains the primary exploration action. Use serif names, tabular dates and a restrained teal palette with amber accents. Preserve written relationships, labels, keyboard access, visible focus, non-color selection cues and reduced motion. Do not add remote fonts, analytics or map services. Use a portrait only when one has been linked. Otherwise display initials.
+The welcome page is the entry point, introducing the starting person, family branches, archive images and saved people. The family tree remains the primary exploration action. Use serif names, tabular dates and a restrained teal palette with amber accents. Preserve written relationships, labels, keyboard access, visible focus, non-color selection cues and reduced motion. Do not add remote fonts, analytics or map services. Color comes from the named custom properties at the top of the template. Light and dark each have chosen values. Do not invert the page or add literal colors to a component. Use a portrait only when one has been linked. Otherwise display initials.
 
 Use the compact person panel to keep names and evidence close to the chart. Put full dates and citations in the profile. Use the printable book for long-form reading. Follow the archive tests and check desktop, narrow, keyboard and print layouts before shipping a change.
+
+## Exploring time and place
+
+Lifelines is the signature view. The first parent's line is amber, the second parent's is teal and everyone else is grey, on lifelines, tree cards and the fan. Names, generation headings and a legend carry the same meaning without color. Check any change to the pair for contrast and color-vision separation on both backgrounds. A missing birth or death year fades out. Never close it with a guess.
+
+Every chart mark that opens something must also be reachable as a link or control. The slider mirrors dragging, the year is announced as text and previews repeat only what the linked page shows. Playback starts on request. Mark missing sources in words, never as a grade. Public editions speak to visitors, so leave out prompts, notices and empty sections that serve the researcher.
 
 ## Record reading and research gaps
 

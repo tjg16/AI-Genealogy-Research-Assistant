@@ -15,7 +15,7 @@ get('#records').textContent=input;
 get('#worldHistory').textContent=JSON.stringify([['Europe',18500101,18851231,'Fixture',[[[4,45],[5,46]]]]]);
 get('#jurisdictions').textContent=html.split('id="jurisdictions" type="application/json">')[1].split('</script>')[0];
 let render;
-const context = {clearInterval(){},
+const context = {clearInterval(){},clearTimeout(){},
   location:{hash:''},
   document:{querySelector:get,querySelectorAll:()=>[]},
   window:{scrollTo(){},addEventListener(event,fn){render=fn}}
@@ -215,6 +215,45 @@ assert.deepEqual(span('ABT 1850'),[1850,1850]);
 assert.deepEqual(span('unknown'),[]);
 assert.equal(vm.runInNewContext('sourceLink({url:"javascript:alert(1)"})',context),'');
 assert.match(vm.runInNewContext('sourceLink({url:"https://www.findagrave.com/memorial/123"})',context),/View original source/);
+
+// Lifelines keep missing dates open instead of inventing an end.
+const lives=JSON.parse(vm.runInNewContext(`(()=>{
+ const make=(id,events)=>{const p={id,names:[id],events};people.set(id,p);family.set(id,[]);origins.set(id,[]);personalRows.set(p,events.map(e=>({e,who:[p],label:e.tag})));return p};
+ const range=lifeRange(make('LA',[{tag:'BIRT',date:'1900'},{tag:'RESI',date:'1930',place:'X'}]));
+ const late=lifeRange(make('LB',[{tag:'DEAT',date:'ABT 1950'}]));
+ const wrong=lifeRange(make('LC',[{tag:'BIRT',date:'1950'},{tag:'DEAT',date:'1900'}]));
+ const p=make('LD',[{tag:'BIRT',date:'10 MAY 1900'}]);
+ const none=lifeRange(make('LE',[]));
+ const result=JSON.stringify({range,late,wrong,none,
+  states:[1899,1920,1931].map(y=>stateAt(range,y)),before:stateAt(late,1940),
+  exact:ageAt(p,{tag:'MARR',date:'9 MAY 1920'}),loose:ageAt(p,{tag:'MARR',date:'1920'})});
+ for(const id of ['LA','LB','LC','LD','LE'])people.delete(id);
+ return result;
+})()`,context));
+assert.deepEqual([lives.range.born,lives.range.died,lives.range.end],[1900,null,1930]);
+assert.equal(lives.late.approx,true);assert.equal(lives.wrong,null);assert.equal(lives.none,null);
+assert.deepEqual(lives.states,['later','living','unknown']);assert.equal(lives.before,'unknown');
+assert.equal(lives.exact,'age 19');assert.equal(lives.loose,'age about 20');
+assert.match(open('#lifelines/P1'),/data-life="P7"/);
+assert.match(get('main').innerHTML,/Birth or death year not recorded/);
+assert.match(open('#home'),/class="lifelines"/);
+assert.match(open('#explore'),/Through the year/);
+assert.match(open('#places'),/#place\/Boston%2C%20USA/);
+assert.match(open('#place/Boston%2C%20USA'),/June Lake/);
+assert.doesNotMatch(get('main').innerHTML,/Marion Roy/);
+assert.match(open('#place/%E0%A4%A'),/Place not found/);
+assert.match(open('#names'),/<strong>Vale<\/strong><span>3 people/);
+assert.match(open('#calendar'),/recorded events have a full date/);
+assert.match(open('#person/P1'),/no source linked/);
+assert.match(get('main').innerHTML,/link shows where to look; it is not a measure of proof/);
+const found=q=>JSON.parse(vm.runInNewContext('JSON.stringify(findMatches('+JSON.stringify(q)+'))',context));
+assert.equal(found('emile')[0].href,'#person/P6');
+assert.equal(found('1931')[0].href,'#lifelines/P1/1931');
+assert.ok(found('boston').some(h=>h.kind==='Place'));
+assert.deepEqual(found('zzzz'),[]);
+assert.match(get('nav').innerHTML,/Research/);
+assert.equal(vm.runInNewContext("showDate('BET 3 MAR 1850 AND ABT 1860')",context),'between 3 Mar 1850 and about 1860');
+assert.doesNotMatch(html,/filter:invert/);
 
 // Rich record context stays escaped and uncertainty markers remain intact.
 const contextMarkup=vm.runInNewContext(`artifactInfo({id:'RICH',title:'Register',summary:'<b>unsafe</b>',keyFacts:['Name: Clara'],transcript:'Clara [?]',translation:'[illegible]',reference:'Volume 2',imageNumber:'12'})`,context);

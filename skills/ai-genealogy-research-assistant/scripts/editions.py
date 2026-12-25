@@ -159,7 +159,12 @@ def website(data,root,req):
     require(not destination.exists() and not destination.is_symlink(), 'Choose a new output name')
     public = edition=='public'
     require(not public or not req.get('media'), 'Public edition excludes files')
+    title = req.get('title')
+    require(title is None or isinstance(title,str) and 0 < len(title.strip()) <= 80 and title.isprintable(),
+            'Use a short plain-text title')
     copy,excluded = public_copy(data,req) if public else (deepcopy(data),[])
+    if title:
+        copy['title'] = title.strip()
     denied = req.get('excludeNames',[])
     require(isinstance(denied,list) and all(isinstance(n,str) for n in denied),'Invalid exclusion list')
     with TemporaryDirectory(dir=root) as temp:
@@ -188,7 +193,7 @@ def website(data,root,req):
             (site/item['file']).write_bytes(source.read_bytes())
         snapshot = Path(temp)/'input.json'
         snapshot.write_text(json.dumps(copy), encoding='utf-8')
-        refresh(snapshot,site,'off')
+        refresh(snapshot,site,'off',edition)
         (site/'FamilyTree.html').rename(site/'index.html')
         report = scan(site,excluded+denied)
         require(not public or not report['reviewRequired'], 'Privacy check flagged the public copy. Review selection and labels.')
