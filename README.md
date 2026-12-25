@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 4.12.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 4.13.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Build a family tree you can explain, one record at a time.**
 
@@ -13,6 +13,10 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 **[Download the skill](downloads/ai-genealogy-research-assistant.zip?raw=true) · [Use the standalone guide](GENEALOGY.md) · [Get 26 research templates](downloads/research-templates.zip?raw=true)**
 
 [Export GEDCOM](#export-your-tree-as-gedcom) · [Explore the atlas](#explore-your-family-atlas) · [Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
+
+**New in 4.13.0** · [Explore the ancestor fan](#explore-your-family-atlas)
+
+The **fan chart** is redrawn. Names and years curve along the inner rings, each grandparent’s line has its own shade, and pointing to an ancestor lights the line back to the center. Refresh your atlas to use it.
 
 **New in 4.12.0** · [Explore the redesigned atlas](#explore-your-family-atlas)
 
@@ -80,7 +84,7 @@ Use an authorized pseudonymous match list to explore shared cM ranges, Leeds-sty
 |---|---|
 | ![Lifelines chart showing which relatives were living in 1931](docs/images/lifelines.png) | ![Person page with place trail, life strip, story and facts](docs/images/person.png) |
 | **Follow a household through the tree** | **See gaps across generations** |
-| ![Family tree with linked relatives](docs/images/tree.png) | ![Ancestor fan chart](docs/images/fan.png) |
+| ![Family tree with linked relatives](docs/images/tree.png) | ![Ancestor fan chart with names and years on each ring](docs/images/fan.png) |
 | **Choose the next research question** | **Explore places and changing borders** |
 | ![Research dashboard in the fictional atlas](docs/images/desk.png) | ![Atlas map with event locations](docs/images/map.png) |
 
@@ -125,7 +129,7 @@ Start with Clara Vale. Select her father Arthur to see his life alongside the tr
 | **Lifelines** | Drag, use the slider or play the years. See who was living, approximate ages and last recorded places. Share a link to one year. |
 | **Places, names and calendar** | Open a page for each recorded place, group people by surname and variant spellings, and see fully dated births, marriages and deaths by month. |
 | **Quick find** | Press **/** or Command/Control-K and type a person, place, year, surname or source. Accents are optional. |
-| **Fan chart** | Choose two through eight ancestor generations. Zoom into the fan, preview a named segment and recenter on another relative. Blank wedges represent unknown ancestors. |
+| **Fan chart** | Names and years follow each ring, with a shade for every grandparent’s line. Point to or select an ancestor to light the line back to the center. The fan opens at the generations you have recorded, and you can choose two through eight. A dashed outline marks the first missing ancestor on a line. Print it on one landscape page. |
 | **People and timeline** | Combine text search with family-line, birth-year and favorites filters. Switch the timeline between short stories with linked source thumbnails and all recorded events, across the family or for one person. The first four-digit year controls ordering. A date qualifier stays visible. |
 | **Residence map** | Select **Map residences** on a profile. Play, pause, step or scrub across mapped residences in distinct years. A dashed connection represents an interval between records. Actual routes and historical boundaries are unknown. Undated, approximate, unmapped and same-year entries remain in the index. |
 | **Sources and gallery** | Follow citations to specific pages. Open a supported image with **View & compare**, zoom up to 8×, scroll around the scan and compare a second image. Use the arrow keys to browse and Escape to close. Images, PDFs and transcripts open beside summaries, supported facts, archival metadata, credits, related documents and transcription/translation panels. PDF rendering uses the browser’s built-in reader. |

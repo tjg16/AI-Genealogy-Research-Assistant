@@ -6,7 +6,7 @@ Use the compact person panel to keep names and evidence close to the chart. Put 
 
 ## Exploring time and place
 
-Lifelines is the signature view. The first parent's line is amber, the second parent's is teal and everyone else is grey, on lifelines, tree cards and the fan. Names, generation headings and a legend carry the same meaning without color. Check any change to the pair for contrast and color-vision separation on both backgrounds. A missing birth or death year fades out. Never close it with a guess.
+Lifelines is the signature view. The first parent's line is amber, the second parent's is teal and everyone else is grey, on lifelines, tree cards and the fan. Names, generation headings and a legend carry the same meaning without color. Check any change to the pair for contrast and color-vision separation on both backgrounds. On the fan, shade each grandparent’s line within its side, keep type level with the ring where it fits, and hide type too small to read until the reader zooms in. Outline only the first missing ancestor on a line. A missing birth or death year fades out. Never close it with a guess.
 
 Every chart mark that opens something must also be reachable as a link or control. The slider mirrors dragging, the year is announced as text and previews repeat only what the linked page shows. Playback starts on request. Mark missing sources in words, never as a grade. Public editions speak to visitors, so leave out prompts, notices and empty sections that serve the researcher.
 

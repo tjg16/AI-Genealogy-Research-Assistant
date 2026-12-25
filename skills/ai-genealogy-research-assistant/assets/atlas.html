@@ -21,7 +21,7 @@ input,select{font:inherit;color:inherit;background:var(--card);border:1px solid 
 .card strong,.chip strong{display:block;font:600 17px/1.3 var(--serif)}.avatar{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--sand);color:var(--sand-ink);font:18px var(--serif);object-fit:cover}
 .root,.root:hover{background:var(--pine);color:white}.root small{color:#f8e8db}.unknown{border:1px dashed var(--line);box-shadow:none;background:var(--tint);color:var(--muted);justify-content:center}
 .wire{display:block;width:100%;height:48px}.fan{display:block;width:100%;min-width:660px;max-width:1050px;margin:0 auto}
-.fan text{pointer-events:none;fill:var(--ink);font:17px var(--serif)}.fan a:hover path,.fan a:focus path{stroke:var(--link);stroke-width:4}
+.fan text{pointer-events:none;fill:var(--ink);font:17px var(--serif)}.fan a:focus{outline:none}.fan a:focus-visible .seg{stroke:var(--ink);stroke-width:4}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}.chip{padding:12px;border:1px solid var(--line);background:var(--card);border-radius:10px;text-decoration:none;color:inherit;overflow-wrap:anywhere}
 .media{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px;overflow-wrap:anywhere}.media img{width:100%;height:190px;object-fit:contain;background:var(--tint);margin-bottom:10px;border-radius:6px}
 .map{width:100%;display:block;background:#d9e9ed}.map g[role=button]{cursor:pointer}.map g[role=button]:hover circle,.map g[role=button]:focus circle{fill:#9d391b}
@@ -180,13 +180,17 @@ details>summary{cursor:pointer;padding:6px 0}
 @media print{.sheet{break-before:page}#lineage{zoom:.72}.limbs summary{list-style:none}#printGroups,#sheet,#printDesk{display:none}}
 #credits:not(:empty){padding:12px 16px;background:var(--tint);color:var(--link);border-left:4px solid var(--link)}
 .fan-canvas{max-height:70vh;background:var(--tint);overscroll-behavior:contain}
-.fan-canvas .fan{max-width:none;min-width:660px;margin:0;touch-action:auto}
-.fan a.chosen path{stroke:var(--ink);stroke-width:4;stroke-dasharray:6 3}
+.fan-canvas .fan{--zoom:1;width:calc(max(var(--floor,0px),min(100%,var(--tall)*var(--shape)))*var(--zoom));max-width:none;min-width:0;margin:0 auto;touch-action:auto}
+.fan .seg{stroke:var(--tint);stroke-width:2.5;transition:opacity .15s}.fan text{transition:opacity .15s}.fan-centre .seg{fill:var(--pine)}.fan .fan-years{fill:color-mix(in oklab,var(--ink) 90%,var(--card));font-family:inherit;font-variant-numeric:tabular-nums}.fan .fan-centre text{fill:#fff}.fan .fan-centre .fan-years{fill:#d5e8e3}
+.fan-gap{fill:none;stroke:var(--edge);stroke-width:1.3;stroke-dasharray:3 5}.fan .tiny{visibility:hidden}
+.fan.tracing a:not(.lit){opacity:.36}.fan.resting a:not(.lit){opacity:.62}.fan.tracing .fan-gap,.fan.tracing>.fan-years{opacity:.45}
+.fan-trace{margin:0;padding:10px 22px 14px;min-height:4.6em;text-align:center;background:var(--tint);color:var(--muted);font-size:14px;line-height:1.55;overflow-wrap:anywhere}.fan-trace strong{font:18px var(--serif);color:var(--ink)}
+.fan a.chosen .seg{stroke:var(--ink);stroke-width:3}
 .story{margin:32px 0;padding:24px 0;border-block:1px solid var(--line)}
 .story p:not(.sub){margin-bottom:18px}.story .sub{margin-bottom:18px}
 .label{text-transform:none;letter-spacing:.025em;font-size:13px}
 @media(max-width:750px){.fan-canvas{max-height:60vh}.story p:not(.sub){font-size:18px}nav{grid-template-columns:repeat(4,1fr)}}
-@media print{.fan-canvas{max-height:none;overflow:visible!important}.fan-canvas .fan{width:100%!important;min-width:0}.story{border:0;padding:0}}
+@media print{.fan-canvas{max-height:none;overflow:visible!important}.fan-canvas .fan{width:100%!important;min-width:0;max-height:158mm}.story{border:0;padding:0}}
 .media .image-preview{width:100%;padding:0;border:0;border-radius:6px;background:var(--tint);overflow:hidden;text-align:left}
 .media .image-preview img{margin:0;display:block}.image-preview span{display:block;padding:8px 12px}
 .document-preview{display:block;border:1px solid var(--line);border-radius:6px;width:100%;height:230px;background:var(--tint);margin-bottom:12px}
@@ -352,6 +356,9 @@ meter::-webkit-meter-optimum-value{background:var(--link)}meter::-moz-meter-bar{
  .facts>div{grid-template-columns:92px minmax(0,1fr)}.index-row>summary,.index-row>a{grid-template-columns:1fr;gap:2px}.year-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}.days span,.days button{font-size:11px}.month{min-width:0}
  .day-list li{grid-template-columns:78px minmax(0,1fr)}
 }
+@media(max-width:750px){.fan-canvas .fan{--floor:600px}}
+@page fan{size:landscape;margin:10mm}
+@media print{main:has(.fan){page:fan}main:has(.fan) :is(.metrics,.layout>aside,.fan-trace,.chart>.row,.chart>.pad),main:has(.fan) .layout~*,body:has(.fan) footer{display:none!important}.fan .tiny{visibility:visible}.fan.tracing :is(a,.fan-gap,.fan-years){opacity:1!important}.fan a.chosen .seg{stroke:var(--tint)}.fan-canvas{background:none}}
 @media print{#peek,#finder,.jump,.more-tools,.life-scrub,.life-head .actions,.strip{display:none!important}.lifelines,.panel{border:0;padding:0}.life-row,.facts>div,.index-row{break-inside:avoid}.life-bar,.days button,.bars i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style></head><body><a class="skip" href="#main" onclick="event.preventDefault();document.querySelector('main').focus()">Skip to content</a><dialog id="finder" aria-label="Quick find"></dialog><div id="peek" hidden aria-hidden="true"></div><dialog id="lightbox" aria-label="Archive image viewer"></dialog>
 <header><div class="bar"><a class="brand" href="#home"><svg viewBox="0 0 40 40" width="33" height="33" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 36V10M20 29Q5 27 5 15Q17 15 20 29M20 23Q35 21 35 9Q23 9 20 23M20 15Q12 9 20 2Q28 9 20 15M11 36H29"/></svg><span id="brandName">Family Atlas</span></a><nav aria-label="Main"></nav><div class="utility"><button id="findAnything" aria-label="Quick find" aria-keyshortcuts="/ Control+K Meta+K"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6"/></svg><span>Quick find</span><kbd>/</kbd></button><select id="theme" aria-label="Color mode"><option value="system">System</option><option value="day">Light</option><option value="night">Dark</option></select></div></div></header>
@@ -540,41 +547,118 @@ function bindTree(p){
  };
  center();highlight();
 }
-let depth=3, fanScale=1;
+let depth=3, fanScale=1, depthPicked=false;
+// Ring widths and type sizes by generation. Names follow the ring through generation three, then read outward.
+const fanRings=[80,92,100,108,122,122,116,112,104],fanType=[18,18,17,15,15,14,13,12,9];
+const fanStart=170,fanSweep=200,fanPart=100;
+// Count the generations with a recorded ancestor, stopping at the limit.
+function fanReach(p,limit=5){
+ let rows=[p],n=0;
+ while(n<limit){
+  rows=unique(rows.flatMap(a=>parents(line(a))));
+  if(!rows.length)break;
+  n++;
+ }
+ return n;
+}
+// Short years for a segment. The preview and profile keep the full recorded date.
+function fanYears(p){
+ const [birth,death]=['BIRT','DEAT'].map(tag=>{
+  const date=String((p.events||[]).find(e=>e.tag===tag)?.date||''),year=date.match(/\b\d{3,4}\b/)?.[0];
+  return year?(/\bBEF\b/.test(date)?'bef. ':/\bAFT\b/.test(date)?'aft. ':/\b(?:ABT|EST|CAL|BET|FROM|INT)\b/.test(date)?'c. ':'')+year:'';
+ });
+ return birth&&death?birth+'–'+death:birth?'b. '+birth:death?'d. '+death:'';
+}
+const textWidth=(t,size)=>[...t].reduce((n,c)=>n+(/[\u2e80-\u9fff\uac00-\ud7ff\uff00-\uffef]/.test(c)?1:/[A-ZÀ-ÞmwMW]/.test(c)?.68:/[iljtf.,' ]/.test(c)?.3:.5),0)*size;
+// Fit a name by using two lines, then middle initials, then slightly smaller type. Shorten it only as a last resort.
+function fanName(p,room,size,rows){
+ const full=name(p),raw=p.names?.[0]||'',cut=raw.indexOf('/')>0?raw.indexOf('/'):full.lastIndexOf(' ');
+ if(textWidth(full,size)<=room)return {lines:[full],size};
+ const given=(cut>0?(raw.indexOf('/')>0?raw:full).slice(0,cut):full).trim(),last=cut>0?full.slice(given.length).trim():'';
+ const brief=given.split(/\s+/).map((w,n)=>n&&w.length>2?w[0]+'.':w).join(' ');
+ const options=[...(rows>1&&last?[[given,last]]:[]),[(brief+' '+last).trim()],...(rows>1&&last?[[brief,last]]:[])];
+ for(const scale of [1,.9,.8])for(const lines of options)if(lines.every(t=>textWidth(t,size*scale)<=room))return {lines,size:size*scale};
+ const small=size*.8,clip=t=>{let a=[...t];if(textWidth(t,small)<=room)return t;while(a.length>1&&textWidth(a.join('')+'…',small)>room)a.pop();return a.join('').trim()+'…'};
+ return {lines:options.at(-1).map(clip),size:small};
+}
 function fan(p){
- const point=(r,a)=>[500+r*Math.cos(a),502+r*Math.sin(a)];
- const step=390/depth;
- let svg='<svg class="fan" viewBox="0 0 1000 550" aria-label="Pedigree fan">';
- function draw(a,level,start,end,side){
+ const edge=[];fanRings.reduce((sum,w,n)=>edge[n]=sum+w,0);
+ const R=edge[depth],W=2*R+24,cx=W/2,cy=R+12,H=Math.ceil(cy+Math.max(fanRings[0],R*Math.sin((fanSweep-180)/2*Math.PI/180))+12);
+ const at=(r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)].map(n=>n.toFixed(2)).join(' ');
+ const wedge=(r1,r2,a,b)=>'M'+at(r1,a)+'L'+at(r2,a)+'A'+r2+' '+r2+' 0 0 1 '+at(r2,b)+'L'+at(r1,b)+'A'+r1+' '+r1+' 0 0 0 '+at(r1,a)+'Z';
+ let segments='',defs='';
+ // Lines are stacked outermost first. Curved lines each follow their own arc.
+ const write=(lines,n,level,start,end)=>{
+  const mid=(start+end)/2,middle=(edge[level-1]+edge[level])/2,total=lines.reduce((sum,l)=>sum+l.size*1.2,0);
+  let y=-total/2,out='';
+  lines.forEach((l,i)=>{
+   y+=l.size*1.2;
+   const base=y-l.size*.32,attrs=' data-size="'+l.size.toFixed(1)+'" style="font-size:'+l.size.toFixed(1)+'px"'+(l.dates?' class="fan-years"':'');
+   if(level<4){
+    const id='arc'+n+'-'+i,r=(middle-base).toFixed(2);
+    defs+='<path id="'+id+'" d="M'+at(r,start)+'A'+r+' '+r+' 0 0 1 '+at(r,end)+'"/>';
+    out+='<text'+attrs+' text-anchor="middle"><textPath href="#'+id+'" startOffset="50%">'+esc(l.text)+'</textPath></text>';
+   }else out+='<text'+attrs+' text-anchor="middle" transform="translate('+at(middle,mid)+') rotate('+(mid+(mid<270?180:0)).toFixed(2)+')" y="'+base.toFixed(1)+'">'+esc(l.text)+'</text>';
+  });
+  return out;
+ };
+ function draw(a,n,level,start,end){
   if(level>depth)return;
-  const inner=90+(level-1)*step,outer=inner+step,mid=(start+end)/2;
-  const arc='M'+point(inner,start)+'L'+point(outer,start)+'A'+outer+' '+outer+' 0 0 1 '+point(outer,end)+'L'+point(inner,end)+'A'+inner+' '+inner+' 0 0 0 '+point(inner,start)+'Z';
-  const fill='color-mix(in oklab,var(--side-'+(side?'b':'a')+') '+Math.max(14,46-level*4)+'%,var(--card))';
-  const label=a?name(a):'Unknown',max=Math.max(4,Math.floor(step/7)),font=Math.min(17,(outer+inner)/2*(end-start)*.7);
-  const angle=mid*180/Math.PI+(mid<Math.PI*1.5?180:0);
-  if(a)svg+='<a href="'+url(a)+'" aria-label="'+esc(label)+'"><title>'+esc(label+' '+years(a))+'</title>';
-  svg+='<path d="'+arc+'" style="fill:'+(a?fill:'var(--tint)')+';stroke:var(--card)" stroke-width="3"/>';
-  if(a)svg+='<text style="font-size:'+font+'px" text-anchor="middle" transform="translate('+point(inner+step/2,mid)+') rotate('+angle+')" y="5">'+esc(label.length>max?label.slice(0,max-1)+'…':label)+'</text>';
-  if(a)svg+='</a>';
-  const up=parents(a?line(a):null);
-  draw(up[0],level+1,start,mid,side);draw(up[1],level+1,mid,end,side);
+  const inner=edge[level-1],outer=edge[level],middle=(inner+outer)/2,arc=(end-start)*Math.PI/180*middle,size=fanType[level];
+  if(!a){
+   // Outline only the first missing ancestor on a line and leave the space beyond it clear.
+   segments+='<path class="fan-gap" d="'+wedge(inner+4,outer-4,start+260/middle,end-260/middle)+'"/>'+(level<5?write([{text:isPublic?'Not included':'Not recorded',size:12,dates:true}],n,level,start,end):'');
+   return;
+  }
+  const mid=(start+end)/2,second=n>>(level-1)===3,shade=level===1?42:((n>>(level-2))%2?24:38)-(level-2);
+  const room=level<4?arc-22:outer-inner-14,space=level<4?outer-inner-14:arc-6,dates=fanYears(a),small=Math.max(11,size-3);
+  const fitted=fanName(a,room,size,space>=size*2.4+(dates?small*1.2:0)?2:1),lines=fitted.lines.map(text=>({text,size:fitted.size}));
+  if(dates&&space>=lines.length*fitted.size*1.2+small*1.2&&textWidth(dates,small)<=room)lines.push({text:dates,size:small,dates:true});
+  segments+='<a href="'+url(a)+'" data-n="'+n+'" aria-label="'+esc([name(a),years(a),'generation '+level].filter(Boolean).join(', '))+'"><path class="seg" d="'+wedge(inner,outer,start,end)+'" style="fill:color-mix(in oklab,var(--side-'+(second?'b':'a')+') '+shade+'%,var(--card))"/>'+write(lines,n,level,start,end)+'</a>';
+  parents(line(a)).forEach((q,i)=>i?draw(q,2*n+1,level+1,mid,end):draw(q,2*n,level+1,start,mid));
  }
  const up=parents(line(p));
- draw(up[0],1,Math.PI,1.5*Math.PI,0);draw(up[1],1,1.5*Math.PI,2*Math.PI,1);
- return '<div class="tools actions"><button id="fanLess" aria-label="Zoom out">−</button><output id="fanRatio">'+Math.round(fanScale*100)+'%</output><button id="fanMore" aria-label="Zoom in">+</button><button id="fanFit">Fit fan</button><button id="fanPrint">Print fan</button></div><div class="scroll fan-canvas" tabindex="0" role="region" aria-label="Ancestor fan, scroll or use arrow keys to pan">'+svg+'<a href="'+url(p)+'"><title>'+esc(name(p))+'</title><path d="M412 502 A88 88 0 0 1 588 502Z" style="fill:var(--pine)"/><text x="500" y="478" text-anchor="middle" style="fill:white">'+esc(name(p).length>15?name(p).slice(0,13)+'…':name(p))+'</text></a></svg></div>';
+ draw(up[0],2,1,fanStart,fanStart+fanPart);draw(up[1],3,1,fanStart+fanPart,fanStart+fanSweep);
+ const centre=fanName(p,128,19,2),dates=fanYears(p),rows=[...centre.lines.map(text=>({text,size:centre.size})),...(dates?[{text:dates,size:13,dates:true}]:[])];
+ let y=cy-rows.reduce((sum,l)=>sum+l.size*1.2,0)/2;
+ const middle='<a class="fan-centre" href="'+url(p)+'" data-n="1" aria-label="'+esc([name(p),years(p),'center person'].filter(Boolean).join(', '))+'"><circle class="seg" cx="'+cx+'" cy="'+cy+'" r="'+(fanRings[0]-4)+'"/>'+rows.map(l=>{y+=l.size*1.2;return '<text x="'+cx+'" y="'+(y-l.size*.32).toFixed(1)+'" text-anchor="middle" data-size="'+l.size.toFixed(1)+'" style="font-size:'+l.size.toFixed(1)+'px"'+(l.dates?' class="fan-years"':'')+'>'+esc(l.text)+'</text>'}).join('')+'</a>';
+ return '<div class="tools actions"><button id="fanLess" aria-label="Zoom out">−</button><output id="fanRatio">'+Math.round(fanScale*100)+'%</output><button id="fanMore" aria-label="Zoom in">+</button><button id="fanFit">Fit fan</button><button id="fanPrint">Print fan</button></div><div class="scroll fan-canvas" tabindex="0" role="region" aria-label="Ancestor fan, scroll or use arrow keys to pan"><svg class="fan" role="group" viewBox="0 0 '+W+' '+H+'" style="--tall:'+(depth>5?62:56)+'vh;--shape:'+(W/H).toFixed(3)+'" aria-label="Ancestors of '+esc(name(p))+'"><defs>'+defs+'</defs>'+segments+middle+'</svg></div><p class="fan-trace" id="fanTrace"></p>';
 }
 function bindFan(p){
  const area=$('.fan-canvas'),chart=$('.fan');
  $('#fanPrint').onclick=()=>window.print();
  if(!area?.style)return;
+ const links=[...chart.querySelectorAll('a')],byNumber=new Map(links.map(a=>[+a.dataset.n,a]));
+ const who=a=>people.get(a.getAttribute('href').split('/')[1]);
+ // Light the line from one ancestor back to the center and spell it out below.
+ function trace(link,resting=false){
+  const path=[];
+  for(let n=link?+link.dataset.n:0;n;n>>=1)path.push(byNumber.get(n));
+  const on=path.length>1;
+  chart.classList.toggle('tracing',on);chart.classList.toggle('resting',on&&resting);
+  links.forEach(a=>a.classList.toggle('lit',on&&path.includes(a)));
+  $('#fanTrace').innerHTML=on?'<strong>'+esc(name(who(link)))+'</strong>'+(years(who(link))?' <span>'+esc(years(who(link)))+'</span>':'')+'<br>'+path.map(a=>esc(name(who(a)))).join(' → '):'Point to an ancestor, or select one, to follow the line back to '+esc(name(p))+'.';
+ }
+ let picked=null;
+ const rest=()=>trace(picked,true);
+ const mark=()=>links.forEach(a=>a.classList.toggle('chosen',a===picked));
+ picked=links.find(a=>who(a)===selected&&selected!==p)||null;mark();rest();
+ area.onpointerover=e=>{if(e.pointerType==='mouse'){const a=e.target.closest('a');a?trace(a):rest()}};
+ area.onpointerleave=rest;
+ chart.addEventListener('focusin',e=>{const a=e.target.closest('a');if(a)trace(a)});
+ chart.addEventListener('focusout',rest);
+ // Hide type too small to read at this size. Zooming in brings it back.
+ const labels=[...chart.querySelectorAll('text')];
+ const legible=()=>{const ratio=chart.getBoundingClientRect().width/chart.viewBox.baseVal.width;if(ratio)labels.forEach(t=>t.classList.toggle('tiny',t.dataset.size*ratio<6.5))};
  function zoom(n){
   const ratio=n/fanScale;
   const x=(area.scrollLeft+area.clientWidth/2)*ratio,y=(area.scrollTop+area.clientHeight/2)*ratio;
   fanScale=Math.max(1,Math.min(5,n));
-  chart.style.width=(fanScale*100)+'%';
+  chart.style.setProperty('--zoom',fanScale);
   $('#fanRatio').textContent=Math.round(fanScale*100)+'%';
   $('#fanLess').disabled=fanScale<=1;$('#fanMore').disabled=fanScale>=5;
   area.scrollLeft=x-area.clientWidth/2;area.scrollTop=y-area.clientHeight/2;
+  legible();
  }
  $('#fanLess').onclick=()=>zoom(Math.max(1,fanScale/1.4));
  $('#fanMore').onclick=()=>zoom(Math.min(5,fanScale*1.4));
@@ -582,13 +666,14 @@ function bindFan(p){
  area.onclick=e=>{
   const a=e.target.closest('a');
   if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  const candidate=people.get(a.getAttribute('href').split('/')[1]);
+  const candidate=who(a);
   if(!candidate||candidate===selected)return;
   e.preventDefault();selected=candidate;$('main .layout > aside').outerHTML=summary(candidate);
-  area.querySelectorAll('a').forEach(el=>el.classList.toggle('chosen',el.getAttribute('href')===url(selected)));
+  picked=candidate===p?null:a;mark();rest();
   if(window.matchMedia('(max-width:1119px)').matches)$('main .layout > aside').scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});
  };
  zoom(fanScale);
+ if(window.ResizeObserver)new ResizeObserver(legible).observe(chart);
 }
 const icons={
  home:'M3 11l9-8 9 8M5 10v11h14V10M9 21v-7h6v7',favorites:'M12 3l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
@@ -847,6 +932,7 @@ function summary(p){
 function diagram(p,view){
  const isFan=view==='fan',fs=origins.get(p.id);
  if(isFan&&anchor!==p.id){anchor=p.id;selected=p;fanScale=1}
+ if(isFan&&!depthPicked)depth=Math.max(2,fanReach(p));
  const pick=fs.length>1?'<label>Parent group <select id="group">'+fs.map(f=>'<option value="'+f.id+'" '+(line(p)===f?'selected':'')+'>'+esc(parents(f).filter(Boolean).map(name).join(' & ')+' · '+f.id)+'</option>').join('')+'</select></label>':'';
  const extra=related(p).filter(([a,role])=>!parents(line(p)).includes(a)&&(isFan||!['Partner','Child'].includes(role)));
  const branches=isFan?'':family.get(p.id).map(f=>{
@@ -854,12 +940,12 @@ function diagram(p,view){
  return '<div class="pad rule"><div class="actions"><strong>'+esc(name(p))+'</strong>'+(partner?' <span>with</span> '+chip(partner,'Partner'):'')+'</div>'+
  (kids(f).length?'<div class="label" style="margin:15px 0 7px">Children</div>'+grid(kids(f).map(a=>chip(a))):'')+'</div>';
  }).join('');
- main.innerHTML='<div class="row mast"><div><h1>'+esc(data.title||'Family archive')+'</h1>'+metrics()+'</div><div class="actions"><a class="btn" href="#book">'+icon('sources')+'Family book</a><a class="btn find" href="#people">'+icon('search')+'Find a person</a></div></div>'+
+ main.innerHTML='<div class="row mast"><div><h1>'+esc(isFan?'Ancestors of '+name(p):data.title||'Family archive')+'</h1>'+metrics()+'</div><div class="actions"><a class="btn" href="#book">'+icon('sources')+'Family book</a><a class="btn find" href="#people">'+icon('search')+'Find a person</a></div></div>'+
  '<div class="layout"><div class="panel chart"><div class="row pad"><strong>'+icon(isFan?'fan':'tree')+(isFan?'Ancestor fan':'Family tree')+'</strong>'+pick+(isFan?'<label>Ancestor generations <select id="depth">'+[2,3,4,5,6,7,8].map(n=>'<option '+(n===depth?'selected':'')+'>'+n+'</option>').join('')+'</select></label>':'<a class="switch" href="'+url(p,'fan')+'">Fan chart ↗</a>')+'</div>'+
- (isFan?fan(p):tree(p))+branches+'<div class="pad rule sub">'+(isFan?'Read outward from the center person, who is not counted in the ancestor generations. Blank segments are unknown. ':'')+''+(isFan?'Select a segment to preview a person, then select again to open their story. Center the fan on any relative to explore further. Zoom in for small segments.':'Drag or scroll to pan. Select a card to preview a person, then select again for the profile. Use + or − above a card to change branches.')+'</div></div>'+summary(selected||p)+'</div>'+
+ (isFan?fan(p):tree(p))+branches+'<div class="pad rule sub">'+(isFan?'Each ring is one generation back. '+(isPublic?'A dashed outline marks an ancestor who is not included here.':'A dashed outline marks the first ancestor not recorded on a line.')+' Select a person to preview them, then select again to open their story. Zoom in to bring up the smallest names.':'Drag or scroll to pan. Select a card to preview a person, then select again for the profile. Use + or − above a card to change branches.')+'</div></div>'+summary(selected||p)+'</div>'+
  (extra.length?'<h2>More family</h2>'+grid(extra.map(([a,r])=>chip(a,r))):'');
  if($('#group'))$('#group').onchange=e=>{chosen.set(p.id,e.target.value);diagram(p,view)};
- if($('#depth'))$('#depth').onchange=e=>{depth=+e.target.value;diagram(p,view)};
+ if($('#depth'))$('#depth').onchange=e=>{depth=+e.target.value;depthPicked=true;diagram(p,view)};
  if(isFan)bindFan(p);else bindTree(p);
  const area=$('.scroll');area.scrollLeft=(area.scrollWidth-area.clientWidth)/2;
 }
@@ -1875,7 +1961,7 @@ function showPeek(link){
 main.onpointerover=e=>{
  if(e.pointerType!=='mouse')return;
  const link=e.target.closest?.('a[href^="#person/"]');
- if(link===peekFor)return;
+ if(link===peekFor||link?.closest('.fan'))return;
  hidePeek();
  if(link){peekFor=link;peekTimer=setTimeout(()=>showPeek(link),320)}
 };

@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.13.0 · 2026-12-25
+
+- Redraw the ancestor fan. Names and years curve along the inner rings and read outward beyond them, long names wrap or shorten to fit, and each grandparent's line has its own shade.
+- Point to, focus or select an ancestor to light the line back to the center and read it below the chart.
+- Open the fan at the deepest recorded generation, up to five. Outline only the first missing ancestor on each line instead of filling whole rings with blank segments.
+- Hide names too small to read until the reader zooms in. Print the fan on one landscape page. Existing Atlas.json files remain compatible.
+
 ## 4.12.0 · 2026-12-25
 
 - Redesign the family atlas and website editions. Lifelines draws every dated life on one scale. Drag, use the slider or play the years to see who was living, their approximate age and where they were last recorded.
