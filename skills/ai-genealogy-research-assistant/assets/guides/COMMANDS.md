@@ -9,6 +9,11 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Notify me about updates without installing | Save notify mode, retaining automatic startup checks. |
 | Disable skill update checks | Save off mode; check again only on explicit request or after the user enables checks. |
 | Start new research | Run the short starting interview and open a project card. |
+| Follow an ancestor's journey | Open Migration and distinguish dated stops from travel assumptions. |
+| Make a personal booklet | Build a printable account with places, relatives, sources and [historical context](EDITIONS.md). |
+| Compare lifetimes and occupations | Show Family figures with sample sizes and overlapping lives. |
+| Match photos and reuse corrections | Review workshop candidates and preview saved rules after reconciling IDs. |
+| Export a website | Choose a separate private or public [edition](EDITIONS.md), inspect it locally and report the ZIP. |
 | /frontier, /extend 6, /enrich, /exhaust | Select gaps or a specific research stage using the [branch planner](WORKFLOW.md). |
 | /autopilot, /cleanup, /offline | Process bounded family groups, restrict work to review or use local evidence only. |
 | /audit, /impact, /upgrade-citations | Check findings, dependent statements and original-source opportunities. |

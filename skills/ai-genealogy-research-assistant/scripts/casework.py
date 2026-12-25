@@ -359,6 +359,10 @@ def run(path, rank, checkpoint):
     action = req['action']
     journal = root / 'Casework.json'
     require(path.resolve() not in (journal, root / 'Atlas.json'), 'Use a separate request')
+    if action in ('website','workshop','remember','replay'):
+        from . import editions
+        with writer(root):
+            return editions.run(root,req,checkpoint)
     if action=='publication':
         from .publication import scan
         private = req.get('excludeNames', [])

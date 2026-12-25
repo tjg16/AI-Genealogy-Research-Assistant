@@ -22,7 +22,7 @@ class Distribution(unittest.TestCase):
             self.assertIsNone(z.testzip())
             self.assertEqual(set(z.namelist()), {SLUG + '/' + f for f in ('SKILL.md','check_access.py','check_update.py','install-manifest.json','LICENSE','agents/openai.yaml', 'scripts/export_gedcom.py', 'assets/example.json',
                 'scripts/build_atlas.py', 'assets/atlas.html', 'assets/land.path',
-                'assets/atlas-example.json', 'assets/MAP-NOTICE.md', "research.py", "scripts/casework.py", "scripts/workflow.py", "scripts/publication.py", *(f"assets/guides/{m.stem}.md" for m in (ROOT/"modules").glob("*.md")), *(f'boundaries-{i:02}.txt' for i in range(8)))})
+                'assets/atlas-example.json', 'assets/MAP-NOTICE.md', "research.py", "scripts/casework.py", "scripts/workflow.py", "scripts/publication.py", "scripts/editions.py", *(f"assets/guides/{m.stem}.md" for m in (ROOT/"modules").glob("*.md")), *(f'boundaries-{i:02}.txt' for i in range(8)))})
             skill = z.read(SLUG + '/SKILL.md').decode()
             self.assertLess(len(skill),len(guide)//20)
             for module in (ROOT/'modules').glob('*.md'):

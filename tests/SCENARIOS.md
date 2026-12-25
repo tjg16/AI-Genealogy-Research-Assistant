@@ -46,3 +46,7 @@ A fictional Vale surname index returns zero hits. Reject a negative conclusion f
 ## Branch review and efficient context
 
 In the fictional Vale atlas, one parent is blocked and a shared ancestor appears twice. Return each distinct ancestor once. Rewind only eligible people after preview. Flag a derivative paired with an original without deleting it. Identify the story affected by a corrected residence. Refuse a stale approval. In offline mode return only local work. A brief packet should omit unrelated notes and preserve links to further evidence. Check the release scanner with a private name inside a ZIP and neutral coordinates inside a map.
+
+## Static edition and import review
+
+Use only the fictional Vale records. Follow Clara's mapped stops and print every leaf. Show a season description without inventing daily observations. Check an unassigned portrait against same-surname candidates. Change the linked person's identity before replay and expect a skipped correction. Exclude the undated-death subject and all attachments from a public copy. Verify the public ZIP has no private notes, media references or excluded names. Check that approved private media open using relative links after extraction.

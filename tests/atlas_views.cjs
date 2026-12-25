@@ -22,6 +22,28 @@ const context = {clearInterval(){},
 };
 vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],context);
 const open=hash=>{context.location.hash=hash;render();return get('main').innerHTML};
+// Interactive migration and booklet views stay usable without the network.
+assert.match(open('#figures/P1'),/Family figures/);
+assert.match(get('main').innerHTML,/1914 to 1955/);
+for(let i=0;i<4;i++)get('[data-leaf="'+i+'"]').setAttribute=()=>{};
+assert.match(open('#booklet/P1'),/Print or save PDF/);
+get('[data-leaf="1"]').onclick();
+assert.equal(get('#leaf0').hidden,true);
+assert.equal(get('#leaf1').hidden,false);
+assert.match(open('#workshop'),/Photo workshop/);
+assert.match(open('#migration/P1'),/Play migration/);
+assert.match(get('main').innerHTML,/km between stops/);
+const measures=vm.runInNewContext(`(()=>{
+ const p=people.get('P1');
+ const a=life(p);
+ const e={lat:1,lon:2,place:'X',date:'1931',tag:'CENS'};
+ a.push({e});
+ const ambiguous=migrationStops(p).some(q=>q.date==='1931');
+ a.pop();
+ return [ambiguous,Math.round(km({lat:0,lon:179},{lat:0,lon:-179})),peers(people.get('P9')).length]
+})()`,context);
+assert.deepEqual([...measures],[false,222,0]);
+
 assert.match(open('#desk'), /Research progress/);
 assert.match(open('#desk'), /People audited/);
 assert.match(open('#person/P1'), /progress-tag/);

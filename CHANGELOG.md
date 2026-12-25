@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.11.0 · 2026-12-25
+
+- Follow dated migration stops, compare family statistics and overlapping lifetimes, and print illustrated four-part personal booklets.
+- Add cited weather context, place histories and a photo workshop with reviewable candidate suggestions. Retain approved corrections across reimports with identity and field checks.
+- Export separate offline website folders and ZIPs with selected private media or an allowlisted public edition. No automatic upload, outside enrichment service or migration required.
+- Include a storytelling guide, updated demo, privacy tests and browser checks.
+
 ## 4.10.0 · 2026-12-24
 
 - Introduce a compact skill entry point with on-demand guides, paged results and focused research packets. Retain the standalone guide and prior case files.

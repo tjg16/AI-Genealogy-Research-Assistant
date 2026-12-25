@@ -48,6 +48,11 @@ with tempfile.TemporaryDirectory() as d:
     for person,stage in zip(example['people'],('audited','enriched','distilled','extended','exhausted')):
         person['stage']=stage
     example['people'][4]['hold']='unresolved'
+    example['people'][0]['residences'][0]['weather']=dict(kind='Season',station='Fictional district almanac',
+        summary='Illustrative local climate only. No daily observation survives in this example.',citations=cite)
+    example['research']['places'].append(dict(title='Montréal, Canada',period='1931',
+        text='The fictional Vale register places Clara and Marion in the same city. The addresses need further review.',citations=cite))
+    example['people'][0]['events'].append(dict(tag='OCCU',value='Illustrator',date='1938'))
     sample=root/'tour.json'
     sample.write_text(json.dumps(example))
     build_atlas.refresh(sample,root,'off')
@@ -55,7 +60,7 @@ with tempfile.TemporaryDirectory() as d:
     before,tail=page.split('id="records" type="application/json">')
     payload,after=tail.split('</script>',1)
     data=json.loads(payload)
-    data['updated']='2026-12-23T12:00:00+00:00'
+    data['updated']='2026-12-25T12:00:00+00:00'
     # Synthetic coordinates are restricted to the fictional tour.
     data['people'][0]['events'][0].update(lat=45.5,lon=-73.57)
     data['families'][3]['events'][0].update(place='Burlington, Vermont',lat=44.48,lon=-73.21)

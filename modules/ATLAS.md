@@ -58,3 +58,7 @@ Open FamilyTree.html in a browser with JavaScript enabled. The traditional view 
 ## Progress on the research desk
 
 The optional person fields stage, hold and placeholder support [branch work](WORKFLOW.md). The research desk shows audited counts and individual progress by branch. Open a branch to reach profiles and gap plans. A person may appear in multiple branches. Each branch counts a repeated ancestor once. Holds and stages are visible in the atlas. The private stageHistory and dependsOn fields stay in the source snapshot. Review the atlas and its audience before distribution.
+
+## Stories and web editions
+
+For personal booklets, migration playback, contemporaries, family figures, place history, weather, photo review, overlays and public or private static exports use [the edition guide](EDITIONS.md). Private atlas refresh and public edition creation are separate operations.

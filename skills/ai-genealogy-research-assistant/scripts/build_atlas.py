@@ -74,12 +74,29 @@ def prepare(data, root):
                         'Invalid or incomplete coordinates')
         inspect(location)
 
+    def climate(row):
+        if 'weather' not in row:
+            return
+        w = row['weather']
+        require(isinstance(w,dict) and w.get('kind') in ('Observation','Reconstruction','Season'),
+                'Use a labeled weather source')
+        require(all(isinstance(w.get(k),str) and w[k].strip() for k in ('summary','station')),
+                'Supply weather context and station or region')
+        require(row.get('place') and row.get('date') and w.get('citations'), 'Weather needs place, date and citation')
+        inspect(w)
+        require(all(c.get('page') for c in w['citations']), 'Locate weather evidence')
+        if w['kind'] != 'Season':
+            from datetime import date
+            match = re.fullmatch(r'(\d{1,2}) ([A-Z]{3}) (\d{4})',row['date'])
+            require(match and w.get('date') == row['date'], 'Weather must match an exact day')
+            date(int(match[3]),'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split().index(match[2])+1,int(match[1]))
     for p in data['people']:
         require(p.get('stage','unworked') in ('unworked','extended','enriched','exhausted','audited','distilled')
                 and p.get('hold','') in ('','blocked','unresolved'), 'Invalid progress fields')
         require(all(isinstance(n, str) for n in array(p, 'names')), 'Expected text names')
         for location in array(p, 'residences'):
             location_fields(location)
+            climate(location)
     for fam in data['families']:
         members = []
         for slot in ('husband','wife'):
@@ -95,6 +112,7 @@ def prepare(data, root):
             inspect(row)
             for event in array(row, 'events'):
                 inspect(event)
+                climate(event)
                 if event.get('tag') == 'RESI' or 'lat' in event or 'lon' in event:
                     location_fields(event)
     for item in data['media']:

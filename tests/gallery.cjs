@@ -30,6 +30,21 @@ const assert=require('node:assert/strict');
     await page.screenshot({path:'gallery/'+name+'.png',animations:'disabled'});
    }
   }
+  await page.goto(base+'#booklet/P1');
+  await page.locator('#leaf0').waitFor({state:'visible'});
+  assert.match(await page.locator('#leaf0').innerText(),/Illustrative local climate/);
+  await page.locator('[data-leaf="1"]').click();
+  await page.locator('#leaf1').waitFor({state:'visible'});
+  assert.match(await page.locator('#leaf1').innerText(),/Local history/i);
+  await page.screenshot({path:'gallery/booklet.png'});
+  await page.goto(base+'#figures/P1');
+  await page.locator('.folio-stat').first().waitFor({state:'visible'});
+  assert.match(await page.locator('main').innerText(),/Illustrator/);
+  await page.screenshot({path:'gallery/figures.png'});
+  await page.goto(base+'#migration/P1');
+  await page.locator('#backStop').click();
+  assert.match(await page.locator('#stopName').innerText(),/Boston/);
+  await page.screenshot({path:'gallery/migration.png'});
   await page.goto(base+'#person/P1');
   await page.locator('[data-photo="D2"]').first().click();
   await page.screenshot({path:'gallery/reader.png',animations:'disabled'});
