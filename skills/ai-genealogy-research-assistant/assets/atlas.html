@@ -303,7 +303,8 @@ header :focus-visible{outline-color:#ffd08c}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 44px;margin:0}
 .facts>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
 .facts dt{color:var(--muted)}.facts dd{margin:0;overflow-wrap:anywhere}
-.cite{font-size:12px;vertical-align:super;line-height:0;margin-left:3px}.uncited{font-size:13px;color:var(--muted);font-style:italic;white-space:nowrap}
+.cite{font-size:12px;vertical-align:super;line-height:0;margin-left:3px}.cite+.cite{margin-left:6px}.footnotes{margin:0 0 22px;padding-left:28px;font-size:14px;line-height:1.5}.footnotes li{margin-bottom:6px;padding-left:4px}.footnotes li::marker{color:var(--muted)}.story h3{font-size:18px;margin:26px 0 10px}.approx{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}.more-rows summary{cursor:pointer;padding:8px 0}
+.uncited{font-size:13px;color:var(--muted);font-style:italic;white-space:nowrap}
 .linked-facts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;font-size:14px;color:var(--muted)}.linked-facts meter{width:130px;accent-color:var(--link)}
 .strip{position:relative;height:56px;margin:20px 10px 14px}.strip:before{content:'';position:absolute;left:0;right:0;top:18px;height:8px;border-radius:4px;background:var(--side-n);opacity:.45}
 .strip button{position:absolute;top:8px;width:28px;height:28px;margin-left:-14px;padding:0;min-height:0;border:0;background:none;display:grid;place-items:center}
@@ -383,7 +384,7 @@ for(const f of data.families){
  for(const p of kids(f))origins.get(p.id).push(f);
 }
 const unique=a=>[...new Set(a.filter(Boolean))];
-const eventNames={BIRT:'Birth',DEAT:'Death',MARR:'Marriage',RESI:'Residence',BURI:'Burial',BAPM:'Baptism',CENS:'Census',DIV:'Divorce',OCCU:'Occupation',MILI:'Military service',LAND:'Property',EMIG:'Emigration',IMMI:'Immigration'};
+const eventNames={BIRT:'Birth',DEAT:'Death',MARR:'Marriage',RESI:'Residence',BURI:'Burial',BAPM:'Baptism',CENS:'Census',DIV:'Divorce',OCCU:'Occupation',MILI:'Military service',LAND:'Property',GRAD:'Graduation',EMIG:'Emigration',IMMI:'Immigration'};
 // Spell out GEDCOM months and qualifiers for readers. The stored date is unchanged.
 const dateWords={ABT:'about',EST:'estimated',CAL:'calculated',BEF:'before',AFT:'after',BET:'between',AND:'and',FROM:'from',TO:'to',INT:'interpreted'};
 const showDate=d=>String(d??'').replace(/\b(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b(?=\.? \d)/g,m=>m[0]+m.slice(1).toLowerCase()).replace(/\b(?:ABT|EST|CAL|BEF|AFT|BET|AND|FROM|TO|INT)\b/g,m=>dateWords[m]);
@@ -392,6 +393,11 @@ function years(p){
  return birth&&death?birth+' – '+death:birth?'b. '+birth:death?'d. '+death:'';
 }
 const places=p=>[...(p.residences||[]),...(p.events||[]).filter(e=>e.tag==='RESI'&&e.place),...family.get(p.id).flatMap(f=>(f.events||[]).filter(e=>e.tag==='RESI'))];
+// One recorded home and a count keep a card to a line or two. The profile lists them all.
+function homeSummary(p){
+ const homes=unique(places(p).map(e=>placeName(e.place)));
+ return homes.length?homes[0]+(homes.length>1?' and '+(homes.length-1)+' more':''):'';
+}
 const reverseFiles=new Map(data.people.map(p=>[p.id,[]]));
 for(const a of data.media)for(const id of a.people||[])reverseFiles.get(id).push(a);
 const chosen=new Map();
@@ -465,7 +471,7 @@ function home(){
  const month=datedEvents().filter(r=>r.on.m===now).sort(calendarOrder).slice(0,4);
  main.innerHTML='<section class="welcome"><div><h1>'+esc(data.title||'Our family archive')+'</h1><p class="welcome-copy">Start with '+esc(name(start))+', follow a family branch, or choose a year and see who was living.</p><div class="actions"><a class="btn primary" href="'+url(start,'tree')+'">Explore the family tree</a><a class="btn" href="#people">Find a person</a></div></div><div class="welcome-person">'+avatar(start,true)+'<div><span class="sub">A place to begin</span><h2>'+linkPerson(start)+'</h2><p>'+esc(years(start))+'</p><a href="'+url(start)+'">Read '+esc(name(start).split(' ')[0])+"’s story</a></div></div></section>"+
  '<section class="home-section"><h2>Lives side by side</h2><p class="sub">Drag across the chart to move through time.</p>'+lifelineChart(start,'near',true)+'</section>'+
- '<section class="home-section"><div class="row"><h2>A few lives to explore</h2><a href="#people">Browse everyone</a></div>'+grid(featured.map(p=>personTile(p,unique(places(p).map(e=>e.place)).slice(0,2).join(' / '))))+'</section>'+
+ '<section class="home-section"><div class="row"><h2>A few lives to explore</h2><a href="#people">Browse everyone</a></div>'+grid(featured.map(p=>personTile(p,p===start?'Start here':related(start).find(([q])=>q===p)[1].split(' · ')[0]+' of '+name(start).split(' ')[0])))+'</section>'+
  (month.length?'<section class="home-section"><div class="row"><h2>'+monthNames[now-1]+' in the family</h2><a href="#calendar">See the whole year</a></div><ul class="day-list">'+month.map(dayRow).join('')+'</ul></section>':'')+
  '<section class="home-section"><h2>Choose a family branch</h2><p>Follow the recorded ancestors and descendants of a relative.</p><div class="actions">'+unique(origins.get(start.id).flatMap(parents)).map(p=>'<a class="btn" data-start-branch="'+p.id+'" href="#people/'+p.id+'">'+esc(name(p))+"’s line</a>").join('')+'<a class="btn" data-start-branch="" href="#people">All family lines</a></div></section>'+
  (photographs.length?'<section class="home-section"><div class="row"><h2>From the family archive</h2><a href="#sources">Browse photos and documents</a></div>'+grid(photographs.map(a=>fileTile(a)))+'</section>':'')+
@@ -721,11 +727,11 @@ records.sort((a,b)=>yearOf(a.e)-yearOf(b.e));
 const personalRows=new Map(data.people.map(p=>[p,[]]));
 for(const row of records)for(const p of row.who)personalRows.get(p).push(row);
 const life=p=>personalRows.get(p)||[];
-const metrics=()=>'<div class="metrics">'+[[people.size,'People','people'],[data.families.length,'Families','families'],[records.length,'Events','timeline'],[unique(records.map(r=>r.e.place)).length,'Places','places'],[sources.size,sources.size===1?'Source':'Sources','sources']].map(([n,s,v])=>'<a href="#'+v+'"><b>'+n+'</b> '+s+'</a>').join('')+'</div>';
+const metrics=()=>'<div class="metrics">'+[[people.size,'People','people'],[data.families.length,'Families','families'],[records.length,'Events','timeline'],[unique(records.map(r=>placeName(r.e.place))).length,'Places','places'],[sources.size,sources.size===1?'Source':'Sources','sources']].map(([n,s,v])=>'<a href="#'+v+'"><b>'+n+'</b> '+s+'</a>').join('')+'</div>';
 function chronology(rows,compact=false,p=null,here=''){
  return '<div class="chron">'+(rows.map(({e,who,label},i)=>{
   const age=p?ageAt(p,e):'';
-  return '<div class="moment"'+(p?' data-row="'+i+'" tabindex="-1"':'')+'><time>'+esc(showDate(e.date)||'Undated')+'</time><div><strong>'+esc(label)+'</strong>'+(age?'<span class="age">'+age+'</span>':'')+(e.place&&e.place!==here?'<div>'+(compact?esc(e.place):linkPlace(e.place))+'</div>':'')+(compact?'':(who.some(q=>q!==p)?'<div>'+(p?'with ':'')+who.filter(q=>q!==p).map(linkPerson).join(' &amp; ')+'</div>':'')+'<div class="notes">'+esc((e.notes||[]).join('\n'))+'</div>'+citations(e)+weatherCard(e))+'</div></div>';
+  return '<div class="moment"'+(p?' data-row="'+i+'" tabindex="-1"':'')+'><time>'+esc(showDate(e.date)||'Undated')+'</time><div><strong>'+esc(label)+'</strong>'+(age?'<span class="age">'+age+'</span>':'')+(e.place&&placeName(e.place)!==here?'<div>'+(compact?esc(placeName(e.place)):linkPlace(e.place))+'</div>':'')+(compact?'':(who.some(q=>q!==p)?'<div>'+(p?'with ':'')+who.filter(q=>q!==p).map(linkPerson).join(' &amp; ')+'</div>':'')+'<div class="notes">'+esc((e.notes||[]).join('\n'))+'</div>'+citations(e)+weatherCard(e))+'</div></div>';
  }).join('')||'<p>No recorded events.</p>')+'</div>';
 }
 let timelineMode='stories';
@@ -777,11 +783,25 @@ function fileTile(a,who=[]){
  return '<article class="media">'+preview+(a.href?'<a href="'+esc(a.href)+'" target="_blank" rel="noopener"><strong>'+title+' ↗</strong></a>':'<strong>'+title+'</strong><div class="label">File unavailable</div>')+control+'<div class="notes">'+desc+'</div>'+(!a.image&&!pdf&&!a.transcript&&a.href?'<p class="sub">Open the original to view this file format. Add a PDF, image or transcript for an on-page preview.</p>':'')+[a.transcript,a.translation].map((t,i)=>t?'<details><summary>'+(i?'Translation':'Transcript')+'</summary><p class="notes">'+esc(t)+'</p></details>':'').join('')+citations(a)+who.map(linkPerson).join(', ')+'</article>';
 }
 
-function narrative(p){
+// Number each source once so the story and the facts beside it share the same notes.
+function noteBook(){
+ const list=[];
+ const add=c=>{
+  const text=[sources.get(c.source).title||c.source,c.page].filter(Boolean).join(', ');
+  let n=list.findIndex(a=>a.source===c.source&&a.text===text)+1;if(!n)n=list.push({source:c.source,text});
+  return n;
+ };
+ const marks=rows=>unique(rows.flatMap(row=>row.citations||[]).map(add)).map(n=>{
+  const {source,text}=list[n-1];
+  return '<a class="cite" href="#sources/'+source+'" title="'+esc(text)+'" aria-label="Source '+n+': '+esc(text)+'">'+n+'</a>';
+ }).join('');
+ return {list,marks};
+}
+function narrative(p,notes=noteBook()){
  const full=esc(name(p)),first=esc(name(p).split(' ')[0]),rows=life(p);
  const birth=rows.find(r=>r.e.tag==='BIRT'),death=rows.find(r=>r.e.tag==='DEAT');
- const detail=e=>(e.place?' in '+esc(e.place):'')+(e.date?(/^\d{4}$/.test(e.date)?' in '+esc(e.date):' ('+esc(showDate(e.date))+')'):'');
- const paragraph=(text,items=[])=>'<p>'+text+'</p>'+items.map(citations).join('');
+ const detail=e=>(e.place?' in '+placeLink(e.place):'')+(e.date?(/^\d{4}$/.test(e.date)?' in '+esc(e.date):' ('+esc(showDate(e.date))+')'):'');
+ const paragraph=(text,items=[])=>'<p>'+text+notes.marks(items)+'</p>';
  let story='';
  story+=birth?paragraph(full+' was born'+detail(birth.e)+'.',[birth.e]):paragraph('The surviving records introduce us to '+full+', although a birth date has not yet been recorded here.');
  const groups=origins.get(p.id);
@@ -811,7 +831,10 @@ function narrative(p){
  for(const {e} of rows.filter(r=>r.e.tag==='BURI'))story+=paragraph('The burial record places '+first+detail(e)+'.',[e]);
  story+=(p.notes||[]).map(n=>paragraph(esc(n))).join('');
  if(rows.length<3)story+=paragraph('This is a small glimpse of '+first+"’s life. The family connections below offer a starting point for learning more.");
- return '<article class="story" id="life-story"><h2>Life story</h2>'+story+citations(p)+'<p class="sub">Drawn from the recorded family history. Approximate dates and recorded relationship types are kept as supplied.</p></article>';
+ const used=new Set(notes.list.map(a=>a.source)),more=unique((p.citations||[]).map(c=>c.source)).filter(id=>!used.has(id));
+ const list=notes.list.map(a=>'<li><a href="#sources/'+a.source+'">'+esc(a.text)+'</a></li>').join('');
+ const others=(p.citations||[]).filter(c=>more.includes(c.source));
+ return '<article class="story" id="life-story"><h2>Life story</h2>'+story+(list?'<h3>Sources for this story</h3><ol class="footnotes">'+list+'</ol>':'')+(others.length?'<h3>'+(list?'Other linked sources':'Linked sources')+'</h3>'+citations({citations:others}):'')+'<p class="sub">Drawn from the recorded family history. Approximate dates and recorded relationship types are kept as supplied.</p></article>';
 }
 
 function book(){
@@ -960,7 +983,7 @@ function weatherCard(e){
  return '<aside class="climate"><div class="label">'+esc(w.kind)+' · '+esc(e.date)+'</div><strong>'+esc(w.summary)+'</strong><p>'+esc(w.station)+'</p>'+citations(w)+'</aside>';
 }
 function placeContext(place){
- return (data.research?.places||[]).filter(a=>a.title===place).map(a=>
+ return (data.research?.places||[]).filter(a=>placeName(a.title)===placeName(place)).map(a=>
  '<section class="climate"><div class="label">Local history · '+esc(a.period||place)+'</div><p>'+esc(a.text)+'</p>'+citations(a)+
  (a.media||[]).map(id=>media.get(id)).filter(a=>a?.image&&a.href).map(a=>'<img loading="lazy" alt="'+esc(a.title)+'" src="'+esc(a.href)+'">').join('')+'</section>').join('');
 }
@@ -983,10 +1006,10 @@ function overlaps(p){
  return '<h2>Who lived at the same time?</h2><p>Calendar years overlap. This does not establish that people met. Only lives with usable birth and death years are compared.</p>'+
  (list.length?'<div class="era-list">'+list.map(({q,from,to})=>'<div>'+linkPerson(q)+' <strong>'+from+(from===to?'':' to '+to)+'</strong></div>').join('')+'</div>':'<p>No comparable lifespans for this person.</p>');
 }
-function km(a,b){
+function miles(a,b){
  const rad=Math.PI/180;
  const h=Math.sin((a.lat-b.lat)*rad/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin((a.lon-b.lon)*rad/2)**2;
- return 12742*Math.asin(Math.sqrt(Math.min(1,h)));
+ return 7917.5*Math.asin(Math.sqrt(Math.min(1,h)));
 }
 function migrationStops(person){
  const events=life(person).map(a=>a.e).filter(e=>['BIRT','RESI','CENS','EMIG','IMMI','DEAT'].includes(e.tag)&&e.place&&boundaryDay(e.date));
@@ -997,7 +1020,7 @@ function migrationStops(person){
  return events.filter(e=>Number.isFinite(e.lat)&&Number.isFinite(e.lon)&&!events.some(q=>q!==e&&bounds(q)[0]<=bounds(e)[1]&&bounds(e)[0]<=bounds(q)[1])).sort((a,b)=>boundaryDay(a.date)-boundaryDay(b.date));
 }
 function distance(stops){
- return stops.slice(1).reduce((sum,e,i)=>sum+km(stops[i],e),0);
+ return stops.slice(1).reduce((sum,e,i)=>sum+miles(stops[i],e),0);
 }
 function reviewRoom(){
  const unassigned=data.media.filter(m=>!(m.people||[]).length&&!data.people.some(p=>assets(p).includes(m)));
@@ -1016,13 +1039,15 @@ function reviewRoom(){
  '<p>Compare the original, notes and source before saving a media correction with the assistant. Include the document and person IDs.</p>'+
  (cards.join('')||'<p>No unassigned documents.</p>');
 }
+const topTen=rows=>rows.slice(0,10).join('')+(rows.length>10?'<details class="more-rows"><summary>Show '+(rows.length-10)+' more</summary>'+rows.slice(10).join('')+'</details>':'');
 function figures(p){
+ const far=n=>n.toLocaleString('en-US')+(n===1?' mile':' miles');
  const ages=[],trades=new Map(),moves=[],marriages=[];
  for(const q of data.people){
   const range=lifespan(q);
   if(range)ages.push(range[1]-range[0]);
   const route=migrationStops(q);
-  if(route.length>1)moves.push([q,Math.round(distance(route))]);
+  const travelled=route.length>1?Math.round(distance(route)):0;if(travelled)moves.push([q,travelled]);
   const jobs=unique((q.events||[]).filter(e=>e.tag==='OCCU').map(e=>e.value||e.type));
   for(const job of jobs)trades.set(job,(trades.get(job)||0)+1);
  }
@@ -1030,24 +1055,25 @@ function figures(p){
   const pair=parents(f).filter(Boolean);
   if(pair.length!==2||!f.events?.some(e=>e.tag==='MARR'))continue;
   const birth=pair.map(q=>q.events?.filter(e=>e.tag==='BIRT'&&Number.isFinite(e.lat)&&Number.isFinite(e.lon))||[]);
-  if(birth.every(x=>x.length===1))marriages.push([pair,Math.round(km(birth[0][0],birth[1][0]))]);
+  if(birth.every(x=>x.length===1))marriages.push([pair,Math.round(miles(birth[0][0],birth[1][0]))]);
  }
  const total=ages.reduce((a,b)=>a+b,0);
  const metric=(n,title)=>'<article class="folio-stat"><strong>'+n+'</strong><span>'+title+'</span></article>';
  main.innerHTML=heading('Family figures','Figures describe recorded lives in this edition. Missing information is excluded from each calculation.')+
  '<div class="folio-grid">'+metric(ages.length?(total/ages.length).toFixed(1):'N/A','Mean year span · '+ages.length+' lives')+
- metric(trades.size,'Distinct occupation labels')+metric(moves.length,'People with mapped journeys')+metric(marriages.length,'Marriages with two mapped birthplaces')+'</div>'+lifeCharts()+
- '<div class="desk"><section><h2>Occupations</h2>'+([...trades].sort((a,b)=>b[1]-a[1]).map(([v,n])=>'<p>'+esc(v)+' · '+plural(n,'person','people')+'</p>').join('')||'<p>No occupations recorded.</p>')+
- '</section><section><h2>Distance between spouses’ birthplaces</h2><p>Straight-line distance, independent of the wedding location.</p>'+
- (marriages.map(([pair,n])=>'<p>'+pair.map(linkPerson).join(' &amp; ')+' · '+n+' km</p>').join('')||'<p>No comparable pairs.</p>')+'</section></div>'+
- '<h2>Mapped journeys</h2><p>Sum of straight lines between distinct dated locations. Unmapped and ambiguously ordered stops are skipped. Year spans subtract birth year from death year.</p>'+
- (moves.sort((a,b)=>b[1]-a[1]).map(([q,n])=>'<p><a href="'+url(q,'migration')+'">'+esc(name(q))+'</a> · '+n+' km</p>').join('')||'<p>Two dated locations are needed.</p>')+
- '<h2>Compare a life</h2><div class="actions">'+data.people.map(q=>'<a class="btn" href="'+url(q,'figures')+'">'+esc(name(q))+'</a>').join('')+'</div><h3>'+esc(name(p))+'</h3>'+overlaps(p);
+ (trades.size?metric(trades.size,'Distinct occupation labels'):'')+(moves.length?metric(moves.length,'People with mapped journeys'):'')+(marriages.length?metric(marriages.length,'Marriages with two mapped birthplaces'):'')+'</div>'+lifeCharts()+
+ '<div class="desk">'+(trades.size?'<section><h2>Occupations</h2>'+topTen([...trades].sort((a,b)=>b[1]-a[1]).map(([v,n])=>'<p>'+esc(v)+' · '+plural(n,'person','people')+'</p>'))+'</section>':'')+
+ (marriages.length?'<section><h2>Distance between spouses’ birthplaces</h2><p>Straight-line distance, independent of the wedding location.</p>'+
+ topTen(marriages.sort((a,b)=>b[1]-a[1]).map(([pair,n])=>'<p>'+pair.map(linkPerson).join(' &amp; ')+' · '+far(n)+'</p>'))+'</section>':'')+'</div>'+
+ (moves.length?'<h2>Mapped journeys</h2><p>Sum of straight lines between distinct dated locations. Unmapped and ambiguously ordered stops are skipped.</p>'+
+ topTen(moves.sort((a,b)=>b[1]-a[1]).map(([q,n])=>'<p><a href="'+url(q,'migration')+'">'+esc(name(q))+'</a> · '+far(n)+'</p>')):'')+
+ '<h2>Compare a life</h2><p>Lifespans subtract the birth year from the death year.</p><label>Choose a person <select id="compareLife">'+data.people.slice().sort((a,b)=>name(a).localeCompare(name(b))).map(q=>'<option value="'+q.id+'" '+(q===p?'selected':'')+'>'+esc([name(q),years(q)].filter(Boolean).join(' · '))+'</option>').join('')+'</select></label><h3>'+esc(name(p))+'</h3>'+overlaps(p);
+ $('#compareLife').onchange=e=>{location.hash=url(people.get(e.target.value),'figures')};
 }
 function placeBook(p){
- const locations=unique(life(p).map(r=>r.e.place));
+ const locations=unique(life(p).map(r=>placeName(r.e.place)));
  return locations.map(loc=>{
-  const rows=records.filter(a=>a.e.place===loc);
+  const rows=records.filter(a=>placeName(a.e.place)===loc);
   return '<article class="entry"><h3>'+esc(loc)+'</h3>'+placeContext(loc)+
   '<p>'+unique(rows.flatMap(a=>a.who)).map(linkPerson).join(' · ')+'</p>'+chronology(rows,true)+'</article>';
  }).join('')||'<p>No recorded places.</p>';
@@ -1071,15 +1097,15 @@ function booklet(p){
 }
 
 function profile(p){
- const homes=places(p),files=assets(p),rows=life(p),documents=!isPublic||files.length;
+ const notes=noteBook(),told=narrative(p,notes),homes=places(p),files=assets(p),rows=life(p),documents=!isPublic||files.length;
  const sections=[['story','Story'],['facts','Facts'],['family','Family'],['timeline','Timeline'],...(homes.length||!isPublic?[['homes','Residences']]:[]),...(documents?[['records','Photos & documents']]:[])];
  const section=(id,title,body)=>'<section class="section" id="section-'+id+'" tabindex="-1"><h2>'+title+'</h2>'+body+'</section>';
  main.innerHTML='<div class="person-head">'+avatar(p,true)+'<div><p class="eyebrow">Person · '+p.id+'</p><h1>'+esc(name(p))+'</h1><p class="sub">'+esc(years(p)||'Dates not recorded')+'</p>'+relationshipBadge(p)+placeTrail(p)+'</div></div>'+lifeStrip(p)+
  '<div class="actions"><a class="btn primary" href="'+url(p,'tree')+'">Center tree here</a>'+favoriteButton(p)+'<a class="btn" href="'+url(p,'lifelines')+'">Lifelines</a><a class="btn" href="'+url(p,'booklet')+'">Personal booklet</a><button id="shareLife">Copy page link</button><span id="shareStatus" role="status"></span></div>'+
  '<details class="more-tools"><summary>More views of this life</summary><div class="actions"><a class="btn" href="'+url(p,'fan')+'">Fan</a><a class="btn" href="'+url(p,'map')+'">Map residences</a><a class="btn" href="'+url(p,'migration')+'">Migration</a><a class="btn" href="'+url(p,'figures')+'">Family figures</a><a class="btn" href="#connections/'+p.id+'">Kinship chart</a>'+(isPublic?'':'<a class="btn" href="#gaps/'+p.id+'">Generation gaps</a>')+'<a class="btn" href="#book">Family book</a><button id="printLife">Print profile</button></div></details>'+
  '<div class="jump" role="group" aria-label="Sections on this page">'+sections.map(([id,title])=>'<button data-jump="'+id+'">'+esc(title)+'</button>').join('')+'</div>'+
- '<div class="life-columns"><div id="section-story" tabindex="-1" class="section">'+narrative(p)+chapters(p.stories)+'</div>'+
- section('facts','Facts',factSheet(p)+(isPublic?'':'<p>Research stage '+progressBadge(p)+'</p>'+coverage(p)))+'</div>'+
+ '<div class="life-columns"><div id="section-story" tabindex="-1" class="section">'+told+chapters(p.stories)+'</div>'+
+ section('facts','Facts',factSheet(p,notes)+(isPublic?'':'<p>Research stage '+progressBadge(p)+'</p>'+coverage(p)))+'</div>'+
  section('family','Family',kinGroups(p))+
  section('timeline','Life timeline',chronology(rows,false,p))+
  (homes.length||!isPublic?section('homes','Residences',homes.map(e=>'<div class="entry">'+linkPlace(e.place)+' '+esc(showDate(e.date))+citations(e)+'</div>').join('')||'<p>No documented residences yet.</p>'):'')+
@@ -1123,7 +1149,7 @@ function directory(branch){
    return norm([p.id,...(p.names||[]),years(p),...places(p).flatMap(e=>[e.place,e.date]),...(p.notes||[]),...life(p).flatMap(({e})=>[e.value,e.conflict,e.tag,...(e.notes||[])]),...assets(p).flatMap(a=>[a.title,a.description,a.transcript,a.translation]),...(p.events||[]).flatMap(e=>[e.place,e.date]),...family.get(p.id).flatMap(f=>(f.events||[]).flatMap(e=>[e.place,e.date]))].join(' ').replaceAll('/','')).includes(q);
   });
   $('#directoryStatus').textContent=invalid?'Enter whole years from 1 to 9999, with the starting year no later than the ending year.':matching.length+' of '+list.length+' people';
-  $('main .grid').innerHTML=matching.map(p=>personTile(p,unique(places(p).map(e=>e.place)).join(' / '))).join('')||'<p>No matches. Clear a filter or try a shorter name.</p>';
+  $('main .grid').innerHTML=matching.map(p=>personTile(p,homeSummary(p))).join('')||'<p>No matches. Clear a filter or try a shorter name.</p>';
  }
  for(const id of ['search','bornFrom','bornThrough'])$('#'+id).oninput=update;
  for(const id of ['branchFilter','includeUndated','onlyFavorites'])$('#'+id).onchange=update;
@@ -1213,7 +1239,7 @@ function atlas(person,layer='RESI',branch='',year=0,playing=false,heat=false,dua
  const familyCount=unique(rows.flatMap(a=>a.who)).length;
  const typeNames=unique(['RESI',...(person?['MIGR']:[]),...scope.map(a=>a.e.tag)]);
  function details(g){
-  return g.items.map(({e,who,label})=>'<div class="entry"><strong>'+esc(label)+' · '+esc(e.date||'Undated')+'</strong><div>'+who.map(linkPerson).join(', ')+'</div><small>'+esc(e.place)+' · '+esc(e.precision||'Precision unknown')+(e._border?' · '+esc(e._border):'')+'</small><p>'+esc([e.value,e.plot,e.ship,e.conflict].filter(Boolean).join(' · '))+'</p>'+citations(e)+(e.media||[]).map(k=>fileTile(media.get(k))).join('')+'<div class="notes">'+esc((e.notes||[]).join('\n'))+'</div></div>').join('');
+  return g.items.map(({e,who,label})=>'<div class="entry"><strong>'+esc(label)+' · '+esc(e.date||'Undated')+'</strong><div>'+who.map(linkPerson).join(', ')+'</div><small>'+esc(placeName(e.place))+' · '+esc([e.precision,placeParts(e.place).note].filter(Boolean).join(' · ')||'Precision unknown')+(e._border?' · '+esc(e._border):'')+'</small><p>'+esc([e.value,e.plot,e.ship,e.conflict].filter(Boolean).join(' · '))+'</p>'+citations(e)+(e.media||[]).map(k=>fileTile(media.get(k))).join('')+'<div class="notes">'+esc((e.notes||[]).join('\n'))+'</div></div>').join('');
  }
  function caption(g){
   const years=unique(g.items.map(a=>yearOf(a.e)).filter(Number.isFinite)).sort((a,b)=>a-b);
@@ -1221,14 +1247,14 @@ function atlas(person,layer='RESI',branch='',year=0,playing=false,heat=false,dua
   const n=unique(g.items.flatMap(a=>a.who)).length;
   return dates+' · '+n+(n===1?' person':' people');
  }
- function title(g){return unique(g.items.map(a=>a.e.place)).join(' / ')}
+ function title(g){return unique(g.items.map(a=>placeName(a.e.place))).join(' / ')}
  function placeList(g,i){
-  return '<article class="media" id="place'+i+'">'+(g.located?'<button data-pin="'+i+'">Locate '+(i+1)+'</button>':'<small>Coordinates pending</small>')+'<h3>'+esc(title(g))+'</h3>'+unique(g.items.map(a=>a.e.place)).map(placeContext).join('')+details(g)+'</article>';
+  return '<article class="media" id="place'+i+'">'+(g.located?'<button data-pin="'+i+'">Locate '+(i+1)+'</button>':'<small>Coordinates pending</small>')+'<h3>'+esc(title(g))+'</h3>'+unique(g.items.map(a=>placeName(a.e.place))).map(placeContext).join('')+details(g)+'</article>';
  }
  const controls='<div class="actions map-actions"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit places</button><button id="world">World</button></div>';
  main.innerHTML='<div class="row"><div><div class="label">Geography · '+esc(person?name(person):'All people')+'</div><h1>'+(migrating?'Migration through time':layer==='RESI'?'Where they lived':'Family places')+'</h1></div><div class="actions">'+(person?'<a class="btn" href="'+url(person)+'">Profile</a><a class="btn" href="#map">All people</a>':'<a class="btn" href="'+url(focus,'map')+'">Residence history · '+esc(name(focus))+'</a>')+'</div></div>'+
  '<div class="row map-filter"><label>Show <select id="layer"><option value="*" '+(layer==='*'?'selected':'')+'>All events with places</option>'+typeNames.map(t=>'<option value="'+esc(t)+'" '+(layer===t?'selected':'')+'>'+esc(t==='MIGR'?'Migration':t==='RESI'?'Residences':eventNames[t]||t)+'</option>').join('')+'</select></label><span class="sub">'+pins.length+' mapped '+(pins.length===1?'place':'places')+' · '+familyCount+(familyCount===1?' person':' people')+' · '+rows.length+(rows.length===1?' event':' events')+' · '+(all.length-pins.length)+' awaiting coordinates</span></div>'+
- (migrating?'<p>Birth, residence, census, emigration, immigration and death records. Lines connect dated places. Overlapping dates are omitted from playback. '+(stops.length?Math.round(distance(stops))+' km between stops.':'Select all years with two unambiguous mapped dates to play.')+'</p>':'')+
+ (migrating?'<p>Birth, residence, census, emigration, immigration and death records. Lines connect dated places. Overlapping dates are omitted from playback. '+(stops.length?Math.round(distance(stops))+' miles between stops.':'Select all years with two unambiguous mapped dates to play.')+'</p>':'')+
  (stops.length?routeView(person,stops,migrating?events:places(person)).replace('Play residences',migrating?'Play migration':'Play residences'):'')+
  navigatorBar+'<div class="geo-board"><div class="map-pane"><div class="row map-tools">'+controls+'<label><input type="checkbox" checked id="names"> Labels</label><label><input type="checkbox" checked id="lines"> Borders</label><label><input type="checkbox" checked id="counties"> Counties</label></div>'+
  '<div class="era-panel"><label>Boundaries<select id="era"><option value="auto">Follow event</option><option value="manual">Compare year</option><option value="modern">Modern · 2024 counties</option></select></label><input hidden type="number" min="1" max="2100" required value="1900" id="asOf" aria-label="Compare year, December 31"><label>Event at selected place<select id="eventPick"></select></label><div id="eraNote" role="status"></div></div>'+
@@ -1274,7 +1300,7 @@ function atlas(person,layer='RESI',branch='',year=0,playing=false,heat=false,dua
  const showDetails=()=>{
   syncEvent();
   const g=pins[active];
-  $('#inspector').innerHTML=g?'<div class="label">Place '+(active+1)+' of '+pins.length+'</div><h2>'+esc(title(g))+'</h2><div class="sub">'+esc(caption(g))+'</div><button id="nearby">Zoom to place</button>'+chapters((data.research?.places||[]).filter(a=>g.items.some(r=>r.e.place===a.title)))+details(g):'<h2>No mapped places</h2><p>Use the index for records awaiting coordinates.</p>';
+  $('#inspector').innerHTML=g?'<div class="label">Place '+(active+1)+' of '+pins.length+'</div><h2>'+esc(title(g))+'</h2><div class="sub">'+esc(caption(g))+'</div><button id="nearby">Zoom to place</button>'+chapters((data.research?.places||[]).filter(a=>g.items.some(r=>placeName(r.e.place)===placeName(a.title))))+details(g):'<h2>No mapped places</h2><p>Use the index for records awaiting coordinates.</p>';
   if(g)$('#nearby').onclick=()=>{show(active);box.scrollIntoView({block:'center'})};
  };
  function show(mode){
@@ -1654,7 +1680,7 @@ function dashboard(p){
  chart('Discovery log',panelRows(log))+chart('Contradictions · '+issuesList.length,panelRows(issuesList))+chart('Review flags · '+issues.length,panelRows(issues,'No automated flags. Manual review still applies.'))+
  chart('Evidence &amp; relationships',panelRows(facts))+chart('Branch coverage',panelRows(branches)+lines+'<p>Repeated ancestors or cycles · '+([...repeated].map(linkPerson).join(', ')||'none detected')+'</p><small>Selected parent groups, up to eight generations. Lifespans use calendar years only.</small>')+
  chart('Family milestones',(first?'<p>Earliest recorded birth · '+linkPerson(first)+' · '+vital(first,'BIRT')+'</p>':'')+(span.length?'<p>Shortest / longest year spans · '+[span[0],span[span.length-1]].map(([a,n])=>linkPerson(a)+' ('+n+')').join(' / ')+'</p>':'')+(large?'<p>Largest recorded group · '+esc(large.id)+' · '+kids(large).length+' children</p>':'')+panelRows((r.milestones||[]).map(a=>esc(a.text)+citations(a))))+
- chart('Explore the records',group('Surnames',all.map(surname))+group('First names',all.map(a=>name(a).split(' ')[0]))+group('Occupations',ev('OCCU'))+group('Places',records.map(a=>a.e.place))+group('Countries',records.map(a=>a.e.country))+group('States or provinces',records.map(a=>a.e.region))+group('Immigration years',records.filter(a=>a.e.tag==='IMMI').map(a=>a.e.date))+group('Service by conflict',records.map(a=>a.e.conflict)))+'</div>';
+ chart('Explore the records',group('Surnames',all.map(surname))+group('First names',all.map(a=>name(a).split(' ')[0]))+group('Occupations',ev('OCCU'))+group('Places',records.map(a=>placeName(a.e.place)))+group('Countries',records.map(a=>a.e.country))+group('States or provinces',records.map(a=>a.e.region))+group('Immigration years',records.filter(a=>a.e.tag==='IMMI').map(a=>a.e.date))+group('Service by conflict',records.map(a=>a.e.conflict)))+'</div>';
  $('#printDesk').onclick=()=>window.print();
 }
 function chapters(items){
@@ -1667,8 +1693,24 @@ const isPublic=data.edition==='public';
 const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('/','').toLocaleLowerCase();
 const plural=(n,one,many=one+'s')=>n+' '+(n===1?one:many);
 const finite=n=>Number.isFinite(n)?n:null;
-const placeUrl=place=>'#place/'+encodeURIComponent(place);
-const linkPlace=place=>'<a href="'+esc(placeUrl(place))+'">'+esc(place)+'</a>';
+const placeUrl=place=>'#place/'+encodeURIComponent(placeName(place));
+// A closing note such as "(pin approximate, Hollis)" describes the map pin, not the place. Keep any other remark with the name.
+function placeParts(raw){
+ const text=String(raw??''),end=text.match(/^(.*\S)\s*\(([^()]*)\)\s*$/);
+ if(!end)return {label:text,note:''};
+ let note='';
+ const kept=end[2].split(';').map(part=>{
+  const pin=part.trim().match(/^(?:(.*\S)\s*,\s*)?(?:map )?pin (?:is )?approximate(?:\s*,\s*(.+))?$/i);
+  if(!pin)return part.trim();
+  note='Map pin is approximate'+(pin[2]?' ('+pin[2]+')':'');
+  return pin[1]||'';
+ }).filter(Boolean);
+ return note?{label:end[1]+(kept.length?' ('+kept.join('; ')+')':''),note}:{label:text,note:''};
+}
+const placeName=place=>placeParts(place).label;
+const pinMark=place=>{const {note}=placeParts(place);return note?' <span class="approx" title="'+esc(note)+'">approx. pin</span>':''};
+const placeLink=place=>'<a href="'+esc(placeUrl(place))+'">'+esc(placeName(place))+'</a>';
+const linkPlace=place=>placeLink(place)+pinMark(place);
 const monthNames='January February March April May June July August September October November December'.split(' ');
 function fullDate(e){
  const day=/^\d{1,2} [A-Z]{3} \d{4}$/i.test(String(e?.date||'').trim())?boundaryDay(e.date):0;
@@ -1801,10 +1843,10 @@ function lifelines(p,year){
 }
 function placeIndex(){
  const index=new Map();
- for(const row of records)if(row.e.place){if(!index.has(row.e.place))index.set(row.e.place,[]);index.get(row.e.place).push(row)}
+ for(const row of records)if(row.e.place){const key=placeName(row.e.place);if(!index.has(key))index.set(key,[]);index.get(key).push(row)}
  return [...index].map(([place,rows])=>{
   const dates=rows.map(r=>yearOf(r.e)).filter(Number.isFinite),spot=rows.map(r=>r.e).find(e=>Number.isFinite(e.lat)&&Number.isFinite(e.lon));
-  return {place,rows,spot,who:unique(rows.flatMap(r=>r.who)),from:dates.length?Math.min(...dates):null,to:dates.length?Math.max(...dates):null,area:place.split(',').at(-1).trim()};
+  return {place,rows,spot,notes:unique(rows.map(r=>placeParts(r.e.place).note)),who:unique(rows.flatMap(r=>r.who)),from:dates.length?Math.min(...dates):null,to:dates.length?Math.max(...dates):null,area:place.replace(/\s*\([^()]*\)$/,'').split(',').at(-1).trim()};
  });
 }
 const yearSpan=(from,to)=>from===null?'Undated':from===to?String(from):from+' to '+to;
@@ -1814,19 +1856,19 @@ function placesView(){
  (areas.map(([area,items])=>'<section class="section"><h2>'+esc(area)+'</h2>'+items.map(a=>'<div class="index-row"><a href="'+esc(placeUrl(a.place))+'"><strong>'+esc(a.place)+'</strong><span>'+yearSpan(a.from,a.to)+'</span><span>'+plural(a.who.length,'person','people')+', '+plural(a.rows.length,'event')+'</span></a></div>').join('')+'</section>').join('')||'<p>No places have been recorded yet.</p>');
 }
 function placePage(raw){
- let place;try{place=decodeURIComponent(raw||'')}catch{place=''}
+ let place;try{place=placeName(decodeURIComponent(raw||''))}catch{place=''}
  const list=placeIndex(),here=list.find(a=>a.place===place);
  if(!here){main.innerHTML=heading('Place not found','This place is not in the current records.')+'<a href="#places">Browse all places</a>';return}
- const near=here.spot?list.filter(a=>a!==here&&a.spot).map(a=>[a,km(here.spot,a.spot)]).filter(([a,n])=>n>=1).sort((a,b)=>a[1]-b[1]).slice(0,4):[];
- main.innerHTML='<p class="eyebrow"><a href="#places">Places</a></p><h1>'+esc(place)+'</h1><p class="sub">'+[yearSpan(here.from,here.to),plural(here.who.length,'person','people'),plural(here.rows.length,'event')].join(' · ')+'</p>'+
+ const near=here.spot?list.filter(a=>a!==here&&a.spot).map(a=>[a,miles(here.spot,a.spot)]).filter(([a,n])=>n>=1).sort((a,b)=>a[1]-b[1]).slice(0,4):[];
+ main.innerHTML='<p class="eyebrow"><a href="#places">Places</a></p><h1>'+esc(place)+'</h1><p class="sub">'+[yearSpan(here.from,here.to),plural(here.who.length,'person','people'),plural(here.rows.length,'event')].join(' · ')+'</p>'+(here.notes.length?'<p class="sub">'+esc(here.notes.join('. '))+'.</p>':'')+
  (here.spot?'<div class="actions"><a class="btn" href="#map-at/'+esc(encodeURIComponent(place))+'">Show on the map</a></div>':'')+placeContext(place)+
  '<section class="section"><h2>People recorded here</h2>'+grid(here.who.map(p=>chip(p,'Here '+yearSpan(...(()=>{const ys=here.rows.filter(r=>r.who.includes(p)).map(r=>yearOf(r.e)).filter(Number.isFinite);return ys.length?[Math.min(...ys),Math.max(...ys)]:[null,null]})()))))+'</section>'+
  '<section class="section"><h2>What happened here</h2>'+chronology(here.rows,false,null,place)+'</section>'+
- (near.length?'<section class="section"><h2>Nearest family places</h2>'+near.map(([a,n])=>'<div class="index-row"><a href="'+esc(placeUrl(a.place))+'"><strong>'+esc(a.place)+'</strong><span>'+Math.round(n).toLocaleString()+' km in a straight line</span><span>'+yearSpan(a.from,a.to)+'</span></a></div>').join('')+'</section>':'');
+ (near.length?'<section class="section"><h2>Nearest family places</h2>'+near.map(([a,n])=>'<div class="index-row"><a href="'+esc(placeUrl(a.place))+'"><strong>'+esc(a.place)+'</strong><span>'+Math.round(n).toLocaleString()+' miles in a straight line</span><span>'+yearSpan(a.from,a.to)+'</span></a></div>').join('')+'</section>':'');
 }
 function mapAt(raw){
  atlas(null,'*');
- let place;try{place=decodeURIComponent(raw||'')}catch{return}
+ let place;try{place=placeName(decodeURIComponent(raw||''))}catch{return}
  for(const card of document.querySelectorAll('[id^="place"]'))if(card.querySelector('h3')?.textContent.split(' / ').includes(place)){card.querySelector('[data-pin]')?.click();return}
 }
 function nameGroups(){
@@ -1837,7 +1879,7 @@ function nameGroups(){
  }
  const rows=map=>[...map].map(([key,set])=>{
   const who=[...set].sort((a,b)=>vital(a,'BIRT')-vital(b,'BIRT')||0),dates=who.map(lifeRange).filter(Boolean),spots=new Map();
-  for(const p of who)for(const place of unique(life(p).map(r=>r.e.place)))spots.set(place,(spots.get(place)||0)+1);
+  for(const p of who)for(const place of unique(life(p).map(r=>placeName(r.e.place))))spots.set(place,(spots.get(place)||0)+1);
   return {key,who,from:dates.length?Math.min(...dates.map(r=>r.start)):null,to:dates.length?Math.max(...dates.map(r=>r.end)):null,spots:[...spots].sort((a,b)=>b[1]-a[1]).slice(0,2).map(([s])=>s)};
  }).sort((a,b)=>b.who.length-a.who.length||a.key.localeCompare(b.key));
  return {surnames:rows(surnames),given:rows(given).filter(r=>r.who.length>1)};
@@ -1907,8 +1949,8 @@ function lifeCharts(){
 }
 function placeTrail(p){
  const stops=[];
- for(const {e} of life(p))if(e.place&&Number.isFinite(yearOf(e))&&stops.at(-1)?.place!==e.place)stops.push(e);
- return stops.length?'<ol class="trail" aria-label="Places in date order">'+stops.map(e=>'<li><a href="'+esc(placeUrl(e.place))+'">'+esc(e.place)+' <small style="display:inline">'+yearOf(e)+'</small></a></li>').join('')+'</ol>':'';
+ for(const {e} of life(p))if(e.place&&Number.isFinite(yearOf(e))&&(!stops.length||placeName(stops.at(-1).place)!==placeName(e.place)))stops.push(e);
+ return stops.length?'<ol class="trail" aria-label="Places in date order">'+stops.map(e=>'<li><a href="'+esc(placeUrl(e.place))+'">'+esc(placeName(e.place))+' <small style="display:inline">'+yearOf(e)+'</small></a></li>').join('')+'</ol>':'';
 }
 function lifeStrip(p){
  const range=lifeRange(p);
@@ -1918,15 +1960,11 @@ function lifeStrip(p){
   return '<button data-moment="'+i+'" style="left:'+((yearOf(e)-range.start)/(range.end-range.start)*100).toFixed(2)+'%" title="'+esc(text)+'" aria-label="'+esc(text)+'"></button>';
  }).join('')+'<span>'+(range.born??'First recorded '+range.start)+'</span><span>'+(range.died??'Last recorded '+range.end)+'</span></div>';
 }
-function factSheet(p){
- const notes=[],showLinks=!isPublic&&sources.size>0;
+function factSheet(p,notes=noteBook()){
+ const showLinks=!isPublic&&sources.size>0;
  const marks=e=>{
   if(!showLinks)return '';
-  return (e.citations||[]).map(c=>{
-   const text=[sources.get(c.source).title||c.source,c.page].filter(Boolean).join(', ');
-   let n=notes.indexOf(text)+1;if(!n)n=notes.push(text);
-   return '<a class="cite" href="#sources/'+c.source+'" title="'+esc(text)+'" aria-label="Source '+n+': '+esc(text)+'">'+n+'</a>';
-  }).join('')||' <span class="uncited">no source linked</span>';
+  return notes.marks([e])||' <span class="uncited">no source linked</span>';
  };
  const rows=life(p),labels={BIRT:'Born',BAPM:'Baptized',MARR:'Married',DIV:'Divorced',IMMI:'Immigrated',EMIG:'Emigrated',OCCU:'Occupation',MILI:'Service',DEAT:'Died',BURI:'Buried'};
  const facts=rows.filter(r=>labels[r.e.tag]).map(({e,who})=>{
@@ -1954,7 +1992,7 @@ function showPeek(link){
  const p=people.get((link.getAttribute('href')||'').split('/')[1]),box=$('#peek');
  if(!p||!link.isConnected)return;
  const at=lastPlace(p,Infinity),n=assets(p).length;
- box.innerHTML='<div class="row">'+avatar(p)+'<div><strong>'+esc(name(p))+'</strong><div class="sub">'+esc(years(p)||'Dates not recorded')+'</div></div></div><p>'+esc(relationship(p))+(p.id===data.focus?'':' relative to '+esc(name(people.get(data.focus))))+'</p>'+(at?'<p>Last recorded in '+esc(at.place)+'</p>':'')+'<p class="sub">'+plural(life(p).length,'event')+(n?', '+plural(n,'photo or document','photos and documents'):'')+'</p>';
+ box.innerHTML='<div class="row">'+avatar(p)+'<div><strong>'+esc(name(p))+'</strong><div class="sub">'+esc(years(p)||'Dates not recorded')+'</div></div></div><p>'+esc(relationship(p))+(p.id===data.focus?'':' relative to '+esc(name(people.get(data.focus))))+'</p>'+(at?'<p>Last recorded in '+esc(placeName(at.place))+'</p>':'')+'<p class="sub">'+plural(life(p).length,'event')+(n?', '+plural(n,'photo or document','photos and documents'):'')+'</p>';
  box.hidden=false;
  const a=link.getBoundingClientRect(),b=box.getBoundingClientRect();
  box.style.left=Math.max(8,Math.min(innerWidth-b.width-8,a.left))+'px';

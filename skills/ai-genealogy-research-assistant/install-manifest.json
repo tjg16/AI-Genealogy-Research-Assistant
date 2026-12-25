@@ -1,13 +1,13 @@
 {
   "files": {
     "LICENSE": "a03b148dae4225a06b4165fd00c38b7dc7997739cf26f820c7d04a98e64e217b",
-    "SKILL.md": "7f90bf9a2ad0f7b850901020bf8d7f0ae20e2ca3788455b9caf93fd8c15cb7fa",
+    "SKILL.md": "6427f19248afbc0604dd72ebf3ed4685de175ad81f207c8b04a205549c9f2f7e",
     "agents/openai.yaml": "4b98625ff13373b4d86f72fa7f5b8ef66e1e66bf9d053cb0307a4968cda3a41a",
     "assets/MAP-NOTICE.md": "fd1bd806a1423c6482a398189c52a99a9679d1af0378d3befb0380bf56fea8a5",
     "assets/atlas-example.json": "43eed8834066a9798845d4e59805fb879164056a7ddfe94798e7dd04d73676a3",
-    "assets/atlas.html": "d11ace5242da76f53b9731fba0e73c34d07a4c063d5cfebeffd08ba51d25001a",
+    "assets/atlas.html": "58b3589cdfcbff6ddcce45631dc9ea2a1e3de6317f33d61357fc7888c52b52c7",
     "assets/example.json": "58e084970897a1e70c02cd982016d72d60f207374370a70b017c0fdd14326eed",
-    "assets/guides/ATLAS.md": "d030d0cc046680628be28ae86b72e82bd2e4e5b301983aaed50f02c2a585ebfb",
+    "assets/guides/ATLAS.md": "f699a5f4158a40378c63edf5b6a5d2e1218de34b388e9086ca1f78ef1c88c6f7",
     "assets/guides/ATTENTION.md": "41610ddd96301344329fd9ea52e2a6111778ec145fb0f7fa9af9a484a17540d1",
     "assets/guides/AUTOMATION.md": "5b0564734e0d79f595844907b75825e28cc974206e8361664cbd621c4746b87c",
     "assets/guides/CASEWORK.md": "0e40073d33fe38c91f12838198cc4a8d2f3c3967df57e8bae9a45df412c2ee0b",
@@ -16,7 +16,7 @@
     "assets/guides/DATA_MODEL.md": "77cce53d4e69568cf8070c63e7209c555efd3f55735037328a9b844f55b2429e",
     "assets/guides/DIGITAL_ARCHIVE.md": "a86570ab2bfe19a1dee1458887d982ed08c648123046c304715938bd99a7f7fa",
     "assets/guides/DNA_GENEALOGY.md": "3fdd77f50a6f626c10c25f8ea247ab782ff434d5f11f80396b9af524da7f4ddf",
-    "assets/guides/EDITIONS.md": "98163e07c8ad9728c96b31db8749dd4e4b156a99c2915f8588f43a3b95e59976",
+    "assets/guides/EDITIONS.md": "c41e564310a15fd4b0be8d28328e2ab8baa83747355398ec7d102bb0df69efce",
     "assets/guides/EXPORTS.md": "4d1dd0557d3424610aa2f3b34b71f85dc50eee65b385e4fd3a3de922bd9e224a",
     "assets/guides/FIELD_GUIDE.md": "a8dc5632a60411d249852467a3dcbf65f466db727c7d3fdf04e0cd1f40154b51",
     "assets/guides/MILITARY_RESEARCH.md": "fc49325621b47fef4c15d6fc3c38ad252d21ab090bf58acf198dc237abe10a56",
@@ -52,5 +52,5 @@
   },
   "schema": 1,
   "skill": "ai-genealogy-research-assistant",
-  "version": "4.13.1"
+  "version": "4.14.0"
 }

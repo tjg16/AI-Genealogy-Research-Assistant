@@ -14,6 +14,10 @@ Every chart mark that opens something must also be reachable as a link or contro
 
 Keep images and PDFs alongside an accessible context panel with metadata, summary, supported facts, source links, linked people, transcripts and translations. Preserve uncertainty markers and never fill missing metadata with guesses. On phones, stack the preview above the context. Offer Stories and All events timeline views. The story cards use supplied narratives and recorded event summaries with source thumbnails when linked. Relationship labels always reference the archive's original starting person. Generation gaps separate recorded slots from distinct ancestors, stop cycles and attach next-record plans only to named children with missing parents.
 
+## Reading a life
+
+Keep the life story uninterrupted. Number its sources, list them once at the end and use the same numbers in the facts beside it. A note about a map pin is not part of a place name, so mark it only beside places and pins, never in a sentence. Cards say one thing about a person. Long lists show ten rows and offer the rest.
+
 ## Release verification
 
 The offline builder derives README labels from VERSION, module order and the template manifest. Network checks run separately in release automation. The gallery workflow captures the core views and exercises readers and research navigation from the fictional demo. Review screenshots for legibility and use descriptive alternative text.

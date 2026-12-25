@@ -1,4 +1,4 @@
-# AI Genealogy Research Assistant · v4.13.1
+# AI Genealogy Research Assistant · v4.14.0
 
 Trace family lines, compare cited records, preserve documents and explore historical maps. Analyze authorized DNA matches or export FamilySearch GEDCOM 7 on request. Prefer public, free and no-cost government sources. Use paid access only when needed. At startup, check for published skill updates using section 1, then follow its interview and the research rules in section 2. Use only the relevant sections. All instructions are included. Keep project data outside the distribution. Never claim unavailable capabilities.
 
@@ -1028,6 +1028,8 @@ The optional person fields stage, hold and placeholder support branch work (sect
 
 ## Stories and web editions
 
+When a coordinate stands in for a wider area, end the place with a note such as `(pin approximate, Hollis)`. The page shows the plain place name, marks the pin and keeps the full note on the place page. Places that differ only by this note share one page.
+
 For personal booklets, migration playback, contemporaries, family figures, place history, weather, photo review, overlays and public or private static exports use the edition guide (section 24). Private atlas refresh and public edition creation are separate operations.
 
 # 21. Research modes and field tools
@@ -1197,7 +1199,7 @@ Use the atlas (section 20) as a private research view. Work from a reviewed Atla
 * **Lifelines.** Open Explore, then Lifelines, or select Lifelines on a profile. Every person with a usable year gets a line on a shared scale, grouped by generation around the chosen person. Drag, use the slider or play the years. Living in a year means the year falls between recorded birth and death years. A faded end means that year is not recorded. Never read it as a birth, a death or proof that someone was still alive. People without a usable date are listed separately. A year has its own link, such as `FamilyTree.html#lifelines/P1/1912`.
 * **Migration.** Open a person and select Migration. Play, step, zoom or use the year controls. The sequence uses mapped birth, residence, census, immigration, emigration and death events. It excludes uncertain dates, overlapping date intervals and missing coordinates from playback. Keep those records in the chronology. Lines show straight-line connections, not proof of a route or travel date. Never join different people's tracks into one trip.
 * **Personal booklet.** Open a profile and select Personal booklet. Turn between Life, Places, Family and Documents. Print or save PDF includes all four leaves. Review page breaks, photos, citations, relationship labels and living people before sharing. The Places leaf includes other people recorded there. A personal booklet is not a privacy filter.
-* **Family figures.** Show the number of comparable lives alongside year spans. Occupations count distinct people per recorded label. Spousal distances use the two mapped birthplaces of couples with a recorded marriage. Journey kilometers sum great-circle distances between successive eligible records. Flag small samples, partial coverage, historical place ambiguity and rounding. Avoid claims about actual distances traveled or precise ages.
+* **Family figures.** Show the ten largest entries first and leave out empty sections and journeys under half a mile. Show the number of comparable lives alongside year spans. Occupations count distinct people per recorded label. Spousal distances use the two mapped birthplaces of couples with a recorded marriage. Journey miles sum great-circle distances between successive eligible records. Flag small samples, partial coverage, historical place ambiguity and rounding. Avoid claims about actual distances traveled or precise ages.
 * **Contemporaries.** Choose a person in Family figures or see the Family leaf. Display intersecting birth and death year intervals, including single shared calendar years. Missing or conflicting years remain unknown. Shared years do not establish acquaintance or presence on the same day.
 
 ## Explore the whole family
@@ -1210,13 +1212,13 @@ Use the atlas (section 20) as a private research view. Work from a reviewed Atla
 
 ## Add historical context
 
-1. Research the exact historic locality, calendar and event date. Prefer station registers, historical weather services and local archives. Record the station or grid, distance, units, time basis, period, source ID and page or persistent locator. Keep this evidence separate from the vital event. Never invent weather. For live access follow browser rules (section 6). Work from saved sources when offline.
+1. Research the exact historic locality, calendar and event date. Prefer station registers, historical weather services and local archives. Record the station or grid, distance, units, time basis, period, source ID and page or persistent locator. Keep this evidence separate from the vital event. Never invent weather. Write summaries in American units such as °F, inches and miles. When the source used another unit, convert it and give the original figure in parentheses. For live access follow browser rules (section 6). Work from saved sources when offline.
 2. On a reviewed event or residence with date and place, add an optional weather object. Observation means a measured station record. Reconstruction means a modeled estimate. Both require an identical exact event date in day, uppercase English month abbreviation and four-digit year form. Season means broad regional context and must never assert conditions on the day. Use the appropriate hemisphere. Leave weather absent when evidence is unavailable.
 3. For place history add entries to research.places with title exactly matching the event place, text, optional period, media IDs and citations. Include a period-appropriate map, photograph or local historical account when permitted. Distinguish a jurisdiction change from a household move. A general account does not prove a person's involvement. The place index and booklet show matching context. Use the original source's exact wording for disputed place identifications.
 4. Review the facts, use the authorized working-copy workflow and refresh the atlas. Check that each citation resolves and keep rights and credits with the assets. For example, this fictional observation belongs inside a matching dated event. It requires source S4 in the snapshot.
 
 ```json
-{"kind":"Observation","date":"8 JAN 1912","station":"Fictional harbor station, 5 km east","summary":"Snow reported at the station. Conditions at the house are unknown.","citations":[{"source":"S4","page":"Daily log, sheet 8"}]}
+{"kind":"Observation","date":"8 JAN 1912","station":"Fictional harbor station, 3 miles east","summary":"Snow reported at the station. Conditions at the house are unknown.","citations":[{"source":"S4","page":"Daily log, sheet 8"}]}
 ```
 
 ## Photo workshop and correction overlay
