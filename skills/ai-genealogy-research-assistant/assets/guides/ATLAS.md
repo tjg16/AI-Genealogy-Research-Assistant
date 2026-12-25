@@ -61,4 +61,6 @@ The optional person fields stage, hold and placeholder support [branch work](WOR
 
 ## Stories and web editions
 
+When a coordinate stands in for a wider area, end the place with a note such as `(pin approximate, Hollis)`. The page shows the plain place name, marks the pin and keeps the full note on the place page. Places that differ only by this note share one page.
+
 For personal booklets, migration playback, contemporaries, family figures, place history, weather, photo review, overlays and public or private static exports use [the edition guide](EDITIONS.md). Private atlas refresh and public edition creation are separate operations.

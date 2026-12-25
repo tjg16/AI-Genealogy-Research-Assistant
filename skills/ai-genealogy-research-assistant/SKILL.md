@@ -3,7 +3,7 @@ name: ai-genealogy-research-assistant
 description: Research family history using free sources first, verify cited records, preserve documents and images, explore family stories and generation gaps, map historical borders, analyze authorized DNA matches and export GEDCOM 7. Use for new or returning genealogy projects.
 license: MIT
 metadata:
-  version: "4.13.1"
+  version: "4.14.0"
 ---
 
 # AI Genealogy Research Assistant

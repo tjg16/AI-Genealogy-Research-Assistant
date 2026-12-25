@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.14.0 · 2026-12-25
+
+- Read life stories without interruption. Sources are numbered, listed once at the end and share their numbers with the facts beside the story.
+- Show plain place names. Notes about approximate map pins become a small marker, with the full note on the place page. Places that differ only by that note share one page and are grouped under the right state or country.
+- Shorten people cards to one relationship or home. Family figures show the ten largest entries, hide empty sections and use a menu to compare lives.
+- Show distances in miles in family figures, migration and place pages. Weather guidance now asks for American units and keeps the source's own figure when it used another unit.
+- Label graduation events in words. Existing Atlas.json files remain compatible.
+
 ## 4.13.1 · 2026-12-25
 
 - Leave quoted or bracketed nicknames out when the ancestor fan shortens a long name, and keep suffixes such as Jr. with the surname.

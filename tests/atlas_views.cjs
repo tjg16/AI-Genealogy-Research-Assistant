@@ -30,9 +30,10 @@ assert.match(open('#booklet/P1'),/Print or save PDF/);
 get('[data-leaf="1"]').onclick();
 assert.equal(get('#leaf0').hidden,true);
 assert.equal(get('#leaf1').hidden,false);
+assert.doesNotMatch(open('#person/P1').split('id="life-story"')[1].split('</article>')[0].split('<h3>')[0],/<div class="sub"/);
 assert.match(open('#workshop'),/Photo workshop/);
 assert.match(open('#migration/P1'),/Play migration/);
-assert.match(get('main').innerHTML,/km between stops/);
+assert.match(get('main').innerHTML,/miles between stops/);
 const measures=vm.runInNewContext(`(()=>{
  const p=people.get('P1');
  const a=life(p);
@@ -40,9 +41,9 @@ const measures=vm.runInNewContext(`(()=>{
  a.push({e});
  const ambiguous=migrationStops(p).some(q=>q.date==='1931');
  a.pop();
- return [ambiguous,Math.round(km({lat:0,lon:179},{lat:0,lon:-179})),peers(people.get('P9')).length]
+ return [ambiguous,Math.round(miles({lat:0,lon:179},{lat:0,lon:-179})),peers(people.get('P9')).length]
 })()`,context);
-assert.deepEqual([...measures],[false,222,0]);
+assert.deepEqual([...measures],[false,138,0]);
 
 assert.match(open('#desk'), /Research progress/);
 assert.match(open('#desk'), /People audited/);
@@ -327,3 +328,10 @@ const fanText=JSON.parse(vm.runInNewContext(`(()=>{
 assert.deepEqual([fanText.both,fanText.born,fanText.none],['bef. 1850–1901','b. c. 1850','']);
 assert.deepEqual(fanText.short,['Ann Vale']);assert.deepEqual(fanText.two,['Ann Louise','de la Croix']);
 assert.deepEqual(fanText.initial,['William H. Vale']);assert.deepEqual([fanText.nickname,fanText.curly,fanText.suffix],[['Edwin A. Vale'],['Edwin A. Vale'],['Edwin Arthur','Vale Jr.']]);assert.ok(fanText.clipped.endsWith('…'));
+
+// Pin notes leave the place name, while other remarks stay with it.
+const placeCases=JSON.parse(vm.runInContext(`JSON.stringify(['Oak Township, Vale County (pin approximate, Hollis)',"Route 5, Milton (mother's address, pin approximate)",'Molino (pin approximate; obituary spells it Molina)','Owen precinct (Foshee), Vale County (pin approximate)','Leeds (Yorkshire)','Main St. [as printed]'].map(a=>[placeParts(a).label,placeParts(a).note]))`,context));
+assert.deepEqual(placeCases,[['Oak Township, Vale County','Map pin is approximate (Hollis)'],["Route 5, Milton (mother's address)",'Map pin is approximate'],['Molino (obituary spells it Molina)','Map pin is approximate'],['Owen precinct (Foshee), Vale County','Map pin is approximate'],['Leeds (Yorkshire)',''],['Main St. [as printed]','']]);
+// The story and the facts share one set of source numbers.
+const shared=JSON.parse(vm.runInContext(`JSON.stringify((()=>{const n=noteBook(),c={source:data.sources[0].id,page:'1'};return [n.marks([{citations:[c,c]}]).match(/>1</g).length,n.marks([{citations:[{...c,page:'2'}]}]).includes('>2<'),n.marks([{citations:[c]}]).includes('>1<'),n.list.length]})())`,context));
+assert.deepEqual(shared,[1,true,true,2]);
