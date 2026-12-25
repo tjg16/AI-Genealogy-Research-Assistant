@@ -67,6 +67,8 @@ const assert=require('node:assert/strict');
   await page.locator('main aside').getByRole('link',{name:'Read story'}).click();
   await page.waitForURL(/#person\/P7$/);
   assert.match(await page.locator('.story').innerText(),/Iris Ward was born/);
+  const gap=await page.evaluate(()=>{const head=document.querySelector('.person-head'),row=document.querySelector('.person-head ~ .actions');document.querySelector('.strip')?.closest('.person-head + *')?.remove();return row.getBoundingClientRect().top-head.getBoundingClientRect().bottom});
+  assert.ok(gap>=16,'Place trail touches the buttons: '+gap);
   // One year is shared by the slider, chart pointer, quick find and page address.
   await page.goto(base+'#lifelines/P1/1931');
   assert.equal(await page.locator('#lifeNow').innerText(),'1931');

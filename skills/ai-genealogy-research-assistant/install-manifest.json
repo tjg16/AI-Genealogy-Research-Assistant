@@ -1,11 +1,11 @@
 {
   "files": {
     "LICENSE": "a03b148dae4225a06b4165fd00c38b7dc7997739cf26f820c7d04a98e64e217b",
-    "SKILL.md": "07f9a413827d83f51b8f2c873c763a54b7baa9cbdd5d8797c303d88a56a9bb05",
+    "SKILL.md": "7f90bf9a2ad0f7b850901020bf8d7f0ae20e2ca3788455b9caf93fd8c15cb7fa",
     "agents/openai.yaml": "4b98625ff13373b4d86f72fa7f5b8ef66e1e66bf9d053cb0307a4968cda3a41a",
     "assets/MAP-NOTICE.md": "fd1bd806a1423c6482a398189c52a99a9679d1af0378d3befb0380bf56fea8a5",
     "assets/atlas-example.json": "43eed8834066a9798845d4e59805fb879164056a7ddfe94798e7dd04d73676a3",
-    "assets/atlas.html": "f5b1ce3804850ea2f9ed42c494bfac5fab42dfa9603581dae51fbd59d3a3e1df",
+    "assets/atlas.html": "d11ace5242da76f53b9731fba0e73c34d07a4c063d5cfebeffd08ba51d25001a",
     "assets/example.json": "58e084970897a1e70c02cd982016d72d60f207374370a70b017c0fdd14326eed",
     "assets/guides/ATLAS.md": "d030d0cc046680628be28ae86b72e82bd2e4e5b301983aaed50f02c2a585ebfb",
     "assets/guides/ATTENTION.md": "41610ddd96301344329fd9ea52e2a6111778ec145fb0f7fa9af9a484a17540d1",
@@ -52,5 +52,5 @@
   },
   "schema": 1,
   "skill": "ai-genealogy-research-assistant",
-  "version": "4.13.0"
+  "version": "4.13.1"
 }
