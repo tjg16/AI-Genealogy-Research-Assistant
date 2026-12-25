@@ -72,7 +72,8 @@ metadata:
 ---
 
 """
-    skill = header + guide
+    routes = '\n'.join(f"- {key} · {modules[key].splitlines()[0][2:]}" for key in order)
+    skill = header + read("tools/entry.md").replace("{{ROUTES}}", routes)
     ui = f"""interface:
   display_name: "{NAME}"
   short_description: "Research ancestry, preserve records and explore family stories"
@@ -82,9 +83,13 @@ metadata:
     outputs = {"GENEALOGY.md": guide, folder + "SKILL.md": skill, folder + "agents/openai.yaml": ui}
     outputs = {p: s.encode("utf-8") for p, s in outputs.items()}
     install = {p.removeprefix("skills/"): data for p, data in outputs.items() if p.startswith(folder)}
+    for key in order:
+        name = f"assets/guides/{key}.md"
+        outputs[folder + name] = modules[key].encode()
+        install[f"{ID}/{name}"] = outputs[folder + name]
     for asset in ("check_access.py", "check_update.py", "scripts/export_gedcom.py", "assets/example.json",
                   "scripts/build_atlas.py", "assets/atlas.html", "assets/land.path",
-                  "assets/atlas-example.json", "assets/MAP-NOTICE.md", "research.py", "scripts/casework.py", *(f"boundaries-{i:02}.txt" for i in range(8))):
+                  "assets/atlas-example.json", "assets/MAP-NOTICE.md", "research.py", "scripts/casework.py", "scripts/workflow.py", "scripts/publication.py", *(f"boundaries-{i:02}.txt" for i in range(8))):
         install[ID + "/" + asset] = read(folder + asset).encode("utf-8")
     install[ID + "/LICENSE"] = license_text.encode()
     manifest = {"schema": 1, "skill": ID, "version": version,
@@ -131,6 +136,7 @@ def main():
         if current != data:
             changes.append(rel)
             if not args.check:
+                path.parent.mkdir(parents=True, exist_ok=True)
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)
     if changes and args.check:

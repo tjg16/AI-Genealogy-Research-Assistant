@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 4.9.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 4.10.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Build a family tree you can explain, one record at a time.**
 
@@ -13,6 +13,12 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 **[Download the skill](downloads/ai-genealogy-research-assistant.zip?raw=true) · [Use the standalone guide](GENEALOGY.md) · [Get 26 research templates](downloads/research-templates.zip?raw=true)**
 
 [Export GEDCOM](#export-your-tree-as-gedcom) · [Explore the atlas](#explore-your-family-atlas) · [Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
+
+**New in 4.10.0** · [Branch research and quality checks](modules/WORKFLOW.md) · [Context measurements](docs/CONTEXT.md)
+
+Ask “Which branch should we work on next?”, “Check every claim that depends on this record” or “Work offline and draft a cited biography.” The research desk shows progress separately from evidence strength. A branch can return to an earlier research stage without discarding discoveries. Screen a publication copy before sharing it.
+
+The installed skill reads task-specific guides as needed. Keep the ZIP contents together. Use the standalone guide for a single-file host. Existing Atlas.json and Casework.json files remain compatible. No migration is required.
 
 **New in 4.9.0** · [Research memory and safe tree updates](modules/CASEWORK.md)
 
@@ -224,7 +230,7 @@ On ChatGPT or Claude, look for a skill importer and upload the **skill ZIP** if 
 | Folder-based Agent Skills | [Skill directory](skills/ai-genealogy-research-assistant/) | Copy the entire `ai-genealogy-research-assistant` directory into the host’s configured skills location. Keep the folder name intact. |
 | File attachments or project knowledge | [Standalone Markdown](GENEALOGY.md) | Attach the file, ask the assistant to follow it and confirm the version it can see. |
 | Text-only chat or small context | [Core](modules/CORE.md), [interview](modules/ONBOARDING.md) and [SSN handling](modules/PRIVACY.md) | Paste these sections into chat. Add the relevant [specialist modules](modules/) when needed. |
-| Only one skill file is retained | [SKILL.md](skills/ai-genealogy-research-assistant/SKILL.md) | Supply the whole file, including its opening metadata. All 22 sections are embedded. |
+| Only one file is retained | [GENEALOGY.md](GENEALOGY.md) | All 23 sections are embedded. The compact skill entry point requires its packaged guides. |
 
 For ChatGPT, Claude, Gemini, Microsoft Copilot, Grok and other assistants, choose the route your current account and app actually offer. Native skill support, context limits, browser access and file permissions vary. If a ZIP is rejected, extract it and use the Markdown route. GitHub’s **Download ZIP** contains the entire source project and is intended for contributors.
 

@@ -260,6 +260,9 @@ if __name__=='__main__':
             require(args.action!='restore' or args.revision,'Supply a revision hash')
             result=checkpoint(p,args.revision if args.action=='restore' else None)
         else:result={'variants':variants,'overlay':overlay,'queue':queue,'dna':dna,'jurisdiction':jurisdiction,'evidence':evidence}[args.action](load(p))
-        print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
+        if args.action == 'case':
+            print(json.dumps(result,ensure_ascii=False,separators=(',',':'),allow_nan=False))
+        else:
+            print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
     except (KeyError,ValueError,TypeError,IndexError,AttributeError,OSError,subprocess.SubprocessError) as exc:
         parser.error(str(exc) if args.action!='dna' else 'Check consent, purpose, retention and pseudonymous match data.')

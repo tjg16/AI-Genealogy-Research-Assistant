@@ -22,4 +22,5 @@ class ReleaseTests(TestCase):
             self.assertIn(f'version: "{version}"', data)
             guide = (ROOT / 'GENEALOGY.md').read_text()
             self.assertTrue(guide.splitlines()[0].endswith('v' + version))
-            self.assertTrue(data.endswith(guide))
+            self.assertIn('assets/guides/',data)
+            self.assertEqual(sections,sum('/assets/guides/' in name for name in skill.namelist()))

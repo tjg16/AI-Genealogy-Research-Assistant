@@ -1,5 +1,7 @@
 # Research loop, coverage and stalled cases
 
+For a structured project, consult the [branch planner](WORKFLOW.md). Begin with a compact person packet and the most useful question. After each batch run the relevant guards. Report new evidence and changes. Preserve the complete research log outside the conversation.
+
 ## Work in bounded batches
 
 1. Read current evidence, permissions, attention list and plan. Select the unblocked question most likely to resolve a disputed identity or unlock a generation. Record why it matters and what result would change the answer.

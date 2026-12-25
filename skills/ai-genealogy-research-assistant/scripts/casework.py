@@ -12,6 +12,7 @@ import re
 import secrets
 import tempfile
 
+from . import workflow
 from .build_atlas import prepare, require, unique, valid_id, SSN
 
 
@@ -296,9 +297,16 @@ def patch(root, request, checkpoint):
     base = hashlib.sha256(before).hexdigest()
     data = read(target)
     missing = audit(data, root)
+    project = workflow.Project(data)
     if request['action'] == 'audit':
-        return dict(base=base, missingMedia=missing)
+        return dict(base=base, missingMedia=missing, review=workflow.page(project.issues,request))
     require(base == request['base'], 'Stale tree revision')
+    if request['action'] in ('advance','rewind'):
+        required(request,'reason revision')
+        proposal = workflow.dispatch(project, request)
+        if not proposal['changes']:
+            return dict(base=base,changed=[],skipped=proposal['skipped'])
+        request = dict(request, changes=proposal['changes'], action='apply' if request.get('approved') else 'preview')
     required(request, 'reason')
     require(isinstance(request['changes'], list) and request['changes'], 'Empty patch')
     touched = set()
@@ -322,7 +330,13 @@ def patch(root, request, checkpoint):
     payload = encode(data)
     missing = audit(data, root)
     after = hashlib.sha256(payload).hexdigest()
-    result = dict(base=base, proposed=after, changed=sorted(touched), missingMedia=missing)
+    reviewed = workflow.Project(data)
+    prior = {tuple(i.items()) for i in project.issues}
+    issues = [i for i in reviewed.issues if tuple(i.items()) not in prior]
+    affected = {link['owner'] for key in touched if key in project.records
+                for link in project.impact(key)['links']}
+    result = dict(base=base, proposed=after, changed=sorted(touched), missingMedia=missing,
+                  newFindings=workflow.page(issues,request),reviewRelated=sorted(affected-touched))
     if request['action'] == 'apply':
         require(request.get('approved') == after, 'Review the exact preview digest first')
         require(checkpoint(target)['saved'] == base, 'Snapshot changed before backup')
@@ -345,7 +359,17 @@ def run(path, rank, checkpoint):
     action = req['action']
     journal = root / 'Casework.json'
     require(path.resolve() not in (journal, root / 'Atlas.json'), 'Use a separate request')
-    if action in ('audit','preview','apply'):
+    if action=='publication':
+        from .publication import scan
+        private = req.get('excludeNames', [])
+        require(isinstance(private,list) and all(isinstance(n,str) and n.strip() for n in private),
+                'Check exclusion list')
+        return scan(root/'Publication',private)
+    if action in ('frontier','plan','guards','impact','packet','upgrades','distill'):
+        data = read(root/'Atlas.json')
+        audit(data,root)
+        return workflow.dispatch(workflow.Project(data),req)
+    if action in ('audit','preview','apply','advance','rewind'):
         with writer(root):
             return patch(root, req, checkpoint)
     with writer(root):

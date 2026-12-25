@@ -45,6 +45,9 @@ with tempfile.TemporaryDirectory() as d:
         for e in a.get('residences',[]):
             e['precision']='Town estimate'
             e['country']={'Boston, USA':'United States','Montréal, Canada':'Canada','York, England':'United Kingdom','Lyon, France':'France','Crestview area, Florida':'United States'}.get(e['place'],'')
+    for person,stage in zip(example['people'],('audited','enriched','distilled','extended','exhausted')):
+        person['stage']=stage
+    example['people'][4]['hold']='unresolved'
     sample=root/'tour.json'
     sample.write_text(json.dumps(example))
     build_atlas.refresh(sample,root,'off')

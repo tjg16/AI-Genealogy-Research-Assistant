@@ -75,6 +75,8 @@ def prepare(data, root):
         inspect(location)
 
     for p in data['people']:
+        require(p.get('stage','unworked') in ('unworked','extended','enriched','exhausted','audited','distilled')
+                and p.get('hold','') in ('','blocked','unresolved'), 'Invalid progress fields')
         require(all(isinstance(n, str) for n in array(p, 'names')), 'Expected text names')
         for location in array(p, 'residences'):
             location_fields(location)
@@ -387,7 +389,7 @@ PUBLIC_NOTE_LABEL = re.compile(
     r'^\s*(?:[-*#>]\s*)?(?:\*\*)?(?:(?:fact|edge|path|identity|relationship|evidence)\s+)?'
     r'(?:grades?|paths?|informants?)(?:\s+notes?)?(?:\*\*)?\s*[:=|]', re.I)
 PUBLIC_METADATA = {
-    'grade', 'grades', 'rating', 'factgrade', 'edgegrade', 'pathgrade', 'identitygrade',
+    'stagehistory', 'dependson', 'grade', 'grades', 'rating', 'factgrade', 'edgegrade', 'pathgrade', 'identitygrade',
     'relationshipgrade', 'evidencegrade', 'path', 'paths', 'pathnotes',
     'informant', 'informants', 'informantnotes', 'gradenotes',
 }

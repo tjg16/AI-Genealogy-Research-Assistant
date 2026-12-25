@@ -9,6 +9,11 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Notify me about updates without installing | Save notify mode, retaining automatic startup checks. |
 | Disable skill update checks | Save off mode; check again only on explicit request or after the user enables checks. |
 | Start new research | Run the short starting interview and open a project card. |
+| /frontier, /extend 6, /enrich, /exhaust | Select gaps or a specific research stage using the [branch planner](WORKFLOW.md). |
+| /autopilot, /cleanup, /offline | Process bounded family groups, restrict work to review or use local evidence only. |
+| /audit, /impact, /upgrade-citations | Check findings, dependent statements and original-source opportunities. |
+| /rewind, /distill | Preview a branch review or draft a cited biography. |
+| Check before sharing | Screen a separate publication copy and manually review private content. |
 | /brief person P1 or /brief question Q1 | Compile a [reviewed brief](CASEWORK.md) by person, question, location or surname. |
 | Check previous searches | Review journal coverage, exclusions, access holds and strategy totals before queuing another attempt. |
 | Locate a year on a film | Use dated landmarks and verify the estimated page visually. |

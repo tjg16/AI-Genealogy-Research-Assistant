@@ -42,3 +42,7 @@ In a disposable installed skill, simulate a newer stable release with an origina
 ## Local research memory
 
 A fictional Vale surname index returns zero hits. Reject a negative conclusion from index screening alone. A repeat should point to the original entry. A visual pass remains eligible. A second worker cannot claim the same active task. A namesake exclusion in Q1 must leave Q2 open. Rival predictions for the same will should appear together. Only reviewed entries appear in a brief. The 1810 and 1820 anchors at images 200 and 300 suggest image 230 for 1813. A request for 1801 must fail. A stale preview or a failed verification leaves the last good tree intact.
+
+## Branch review and efficient context
+
+In the fictional Vale atlas, one parent is blocked and a shared ancestor appears twice. Return each distinct ancestor once. Rewind only eligible people after preview. Flag a derivative paired with an original without deleting it. Identify the story affected by a corrected residence. Refuse a stale approval. In offline mode return only local work. A brief packet should omit unrelated notes and preserve links to further evidence. Check the release scanner with a private name inside a ZIP and neutral coordinates inside a map.

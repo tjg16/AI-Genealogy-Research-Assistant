@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.10.0 · 2026-12-24
+
+- Introduce a compact skill entry point with on-demand guides, paged results and focused research packets. Retain the standalone guide and prior case files.
+- Add branch planning, five research stages, gap prioritization, household batches, local-only work and reversible stage review.
+- Check citations, age conflicts, relationships, dependencies and derivative sources. Draft cited biographies and inspect progress in the atlas.
+- Screen staged publication files locally and check the release downloads in CI. Include fictional regression tests and a reproducible token analysis.
+
 ## 4.9.0 · 2026-12-24
 
 - Add an optional local research journal, repeat detection, namesake exclusions, rival predictions, coverage checks and search efficiency summaries.

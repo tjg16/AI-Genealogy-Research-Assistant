@@ -221,6 +221,7 @@ details>summary{cursor:pointer;padding:6px 0}
 @media(max-width:600px){.timeline-story{grid-template-columns:65px minmax(0,1fr);gap:12px}.timeline-story time{font-size:21px}.timeline-story>div{padding-left:14px}.timeline-story h2{font-size:23px}.artifact-info{padding:18px}.gap-generation{padding:12px}.artifact-meta{grid-template-columns:85px 1fr}}
 @media print{.timeline-story{break-inside:avoid}.gap-table{min-width:0;font-size:10pt}.gap-generation{break-inside:auto}.gap-generation>summary{display:block}.gap-generation:not([open])>*{display:block}#printGaps{display:none}}
 #lightbox.wide .artifact-layout{grid-template-columns:minmax(0,1fr)}#lightbox.wide .artifact-info{display:none}#lightbox.wide .slides{padding-right:16px}
+.progress-tag{display:inline-block;padding:.2em .65em;border-radius:1em;background:#e0efec;color:#104b46;font-size:.9em;font-weight:600;text-transform:capitalize}
 </style></head><body><a class="skip" href="#main" onclick="event.preventDefault();document.querySelector('main').focus()">Skip to content</a><dialog id="lightbox" aria-label="Archive image viewer"></dialog>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" width="33" height="33" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 36V10M20 29Q5 27 5 15Q17 15 20 29M20 23Q35 21 35 9Q23 9 20 23M20 15Q12 9 20 2Q28 9 20 15M11 36H29"/></svg>Family Atlas</div><nav aria-label="Main"></nav><select id="theme" aria-label="Color mode"><option value="system">System</option><option value="day">Light</option><option value="night">Dark</option></select></div></header>
 <main id="main" tabindex="-1"></main><div id="favoriteStatus" class="save-feedback" role="status"></div><footer></footer>
@@ -718,7 +719,7 @@ function profile(p){
  
  main.innerHTML='<div class="row"><div class="actions">'+avatar(p,true)+'<div><div class="label">Person · '+p.id+'</div><h1>'+esc(name(p))+'</h1><div class="sub">'+esc([years(p),...(p.names||[]).slice(1)].filter(Boolean).join(' · '))+'</div></div></div>'+
  '<div class="actions"><a class="btn primary" href="'+url(p,'tree')+'">Center tree here</a><a class="btn" href="'+url(p,'fan')+'">Fan</a><a class="btn" href="'+url(p,'map')+'">Map residences</a></div></div>'+
- relationshipBadge(p)+'<div class="actions">'+favoriteButton(p)+'<button id="shareLife">Copy page link</button><span id="shareStatus" role="status"></span><button id="printLife">Print profile</button><a href="#book">Family book</a><a href="#connections/'+p.id+'">Kinship chart</a><a href="#gaps/'+p.id+'">Generation gaps</a></div>'+narrative(p)+chapters(p.stories)+coverage(p)+
+ progressBadge(p)+relationshipBadge(p)+'<div class="actions">'+favoriteButton(p)+'<button id="shareLife">Copy page link</button><span id="shareStatus" role="status"></span><button id="printLife">Print profile</button><a href="#book">Family book</a><a href="#connections/'+p.id+'">Kinship chart</a><a href="#gaps/'+p.id+'">Generation gaps</a></div>'+narrative(p)+chapters(p.stories)+coverage(p)+
  '<h2>Family</h2>'+(related(p).length?grid(related(p).map(([a,r])=>chip(a,r))):'<p>No linked relatives yet.</p>')+
  '<h2>Life timeline</h2>'+chronology(life(p))+
  '<h2>Residences</h2>'+(homes.map(e=>'<div class="entry"><a href="'+url(p,'map')+'">'+esc(e.place)+'</a> '+esc(e.date)+citations(e)+'</div>').join('')||'<p>No documented residences yet.</p>')+
@@ -1236,6 +1237,26 @@ function panelRows(rows,empty='None recorded'){
 function coverage(p){
  return '<h3>Document checklist</h3>'+panelRows((p.checklist||[]).map(a=>esc(a.record)+' · <strong>'+esc(a.status)+'</strong> '+esc(a.note)+citations(a)),'No checklist supplied. A missing checklist does not mean a missing record.');
 }
+const phases=['unworked','extended','enriched','exhausted','audited','distilled'];
+function progressBadge(p){
+ const phase=phases.includes(p.stage)?p.stage:'unworked';
+ return '<span class="progress-tag">'+esc(phase)+(p.hold?' · '+esc(p.hold):'')+'</span>';
+}
+function branchProgress(root){
+ const list=[root],seen=new Set(list);
+ for(const p of list){
+  for(const f of origins.get(p.id)||[]){
+   const child=(f.children||[]).find(c=>c.person===p.id);
+   if(child?.pedigree&&child.pedigree!=='BIRTH')continue;
+   for(const a of parents(f))if(a&&!seen.has(a)){seen.add(a);list.push(a)}
+  }
+ }
+ const audited=list.filter(q=>phases.indexOf(q.stage)>=4).length;
+ const held=list.filter(q=>q.hold).length;
+ return '<details class="entry"><summary>'+esc(name(root))+' · '+audited+' of '+list.length+' audited · '+held+' on hold</summary>'+
+ '<meter aria-label="People audited" min="0" max="'+list.length+'" value="'+audited+'"></meter>'+
+ list.map(q=>'<p>'+linkPerson(q)+' '+progressBadge(q)+' <a href="#gaps/'+q.id+'">Next records</a></p>').join('')+'</details>';
+}
 function dashboard(p){
  const r=data.research||{},issues=findings(),all=data.people;
  const ages=ps=>ps.map(a=>[a,vital(a,'DEAT')-vital(a,'BIRT')]).filter(([,n])=>isFinite(n)&&n>=0&&n<=120).sort((a,b)=>a[1]-b[1]);
@@ -1265,6 +1286,7 @@ function dashboard(p){
  const ev=t=>records.filter(a=>a.e.tag===t).map(a=>a.e.value||a.e.place);
  main.innerHTML=heading('Research desk','Review the latest work and decide which evidence to pursue next.')+metrics()+
  '<div class="actions"><a class="btn" href="#gaps/'+p.id+'">Generation gaps</a><a class="btn" href="#connections/'+p.id+'">Compare relatives</a><a class="btn" href="#book">Family book</a><a class="btn" href="#families">Family groups</a><button id="printDesk">Print report</button></div><div class="desk">'+
+ chart('Research progress','<p>Each branch counts distinct people. Research stage and evidence strength are separate.</p>'+unique([p,...upOf(p)]).map(branchProgress).join(''))+
  chart('Next searches',panelRows((r.queue||[]).map(a=>esc([a.question,a.collection,a.access,a.reason].filter(Boolean).join(' · ')))))+
  chart('Discovery log',panelRows(log))+chart('Contradictions · '+issuesList.length,panelRows(issuesList))+chart('Review flags · '+issues.length,panelRows(issues,'No automated flags. Manual review still applies.'))+
  chart('Evidence &amp; relationships',panelRows(facts))+chart('Branch coverage',panelRows(branches)+lines+'<p>Repeated ancestors or cycles · '+([...repeated].map(linkPerson).join(', ')||'none detected')+'</p><small>Selected parent groups, up to eight generations. Lifespans use calendar years only.</small>')+

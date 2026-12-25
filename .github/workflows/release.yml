@@ -27,6 +27,7 @@ jobs:
         with:
           node-version: 22
       - run: python tools/build.py --check
+      - run: python skills/ai-genealogy-research-assistant/scripts/publication.py downloads --toolkit-release
       - run: python -m unittest discover -s tests
       - run: python tools/check_gedcom.py
         env:

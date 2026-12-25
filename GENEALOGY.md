@@ -1,4 +1,4 @@
-# AI Genealogy Research Assistant · v4.9.0
+# AI Genealogy Research Assistant · v4.10.0
 
 Trace family lines, compare cited records, preserve documents and explore historical maps. Analyze authorized DNA matches or export FamilySearch GEDCOM 7 on request. Prefer public, free and no-cost government sources. Use paid access only when needed. At startup, check for published skill updates using section 1, then follow its interview and the research rules in section 2. Use only the relevant sections. All instructions are included. Keep project data outside the distribution. Never claim unavailable capabilities.
 
@@ -24,6 +24,7 @@ Trace family lines, compare cited records, preserve documents and explore histor
 20. Refresh the family atlas after every research run
 21. Research modes and field tools
 22. Research memory, briefs and safe tree changes
+23. Branch research, checks and publication
 
 # 1. Starting interview and returning sessions
 
@@ -220,6 +221,8 @@ A folder name provides no access control. If protected storage is unavailable, d
 If write access is unavailable, return proposed changes and handoff text. Do not claim persistence.
 
 # 5. Research loop, coverage and stalled cases
+
+For a structured project, consult the branch planner (section 23). Begin with a compact person packet and the most useful question. After each batch run the relevant guards. Report new evidence and changes. Preserve the complete research log outside the conversation.
 
 ## Work in bounded batches
 
@@ -924,6 +927,11 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Notify me about updates without installing | Save notify mode, retaining automatic startup checks. |
 | Disable skill update checks | Save off mode; check again only on explicit request or after the user enables checks. |
 | Start new research | Run the short starting interview and open a project card. |
+| /frontier, /extend 6, /enrich, /exhaust | Select gaps or a specific research stage using the branch planner (section 23). |
+| /autopilot, /cleanup, /offline | Process bounded family groups, restrict work to review or use local evidence only. |
+| /audit, /impact, /upgrade-citations | Check findings, dependent statements and original-source opportunities. |
+| /rewind, /distill | Preview a branch review or draft a cited biography. |
+| Check before sharing | Screen a separate publication copy and manually review private content. |
 | /brief person P1 or /brief question Q1 | Compile a reviewed brief (section 22) by person, question, location or surname. |
 | Check previous searches | Review journal coverage, exclusions, access holds and strategy totals before queuing another attempt. |
 | Locate a year on a film | Use dated landmarks and verify the estimated page visually. |
@@ -1006,6 +1014,10 @@ Start with residences. Use All events with places to explore the broader record 
 ## Reading the atlas
 
 Open FamilyTree.html in a browser with JavaScript enabled. The traditional view shows a focused family, its parents and grandparents, partners and children. Select a relative and choose Center tree here to move through generations. The fan offers two to eight ancestor generations with zoom, previews and recentering. The welcome page is the default entry point. The People index combines text search, family-line and birth-year filters and a favorites-only view. A family line includes its selected person, recorded ancestors and descendants; qualified birth dates retain their qualifiers and ranges match by overlap. Visitors can save favorites on their profiles and directory entries. Favorites are private to the current browser and device, separated by archive title and starting person, with a session fallback if storage is unavailable. Each person profile and preview labels its nearest recorded relationship to the fixed starting person, not whichever person is currently centered. Other connections may exist, including social parentage. The Generation gaps page shows up to eight ancestor generations with recorded slots, distinct people, unresolved slots and cyclic blocks, then lists missing parents of named people with next-record plans. Reach it from the homepage, person profile or Research desk. Use the People index for every branch. Each person has a bookmarkable page such as `FamilyTree.html#person/P1`. The Map tab shows all households. Map residences filters to one person. Repeated coordinates share a marker. Use the location list for close or overlapping pins. Keep the HTML beside the project folders to retain relative file links.
+
+## Progress on the research desk
+
+The optional person fields stage, hold and placeholder support branch work (section 23). The research desk shows audited counts and individual progress by branch. Open a branch to reach profiles and gap plans. A person may appear in multiple branches. Each branch counts a repeated ancestor once. Holds and stages are visible in the atlas. The private stageHistory and dependsOn fields stay in the source snapshot. Review the atlas and its audience before distribution.
 
 # 21. Research modes and field tools
 
@@ -1127,6 +1139,43 @@ Work on a reviewed Atlas.json copy only. The original GEDCOM, scanned sources an
 Use add or replace on people, families, sources or media. A replacement is the entire record. Compare all fields, retaining existing evidence and unresolved alternatives. Inspect the preview digest, affected IDs and missing media. Apply the normal permission rules. To commit the reviewed version, change action to apply and include approved equal to the proposed digest. A different base or proposed result stops the write. Keep the reason and returned hashes in the change log.
 
 The tool checks references, duplicate IDs, birth-parent cycles and simple dated birth/death contradictions. It cannot resolve disputed identities or interpret uncertain dates. It stages one snapshot, verifies a checkpoint, replaces the file atomically and restores the prior bytes if postchecks fail without another edit. For later recovery, run `python3 research.py restore /path/to/Atlas.json BASE_DIGEST` with the saved base. Recheck citations, run audit again and rebuild the atlas after acceptance. Use the existing export checks for GEDCOM. This operation does not update external trees.
+
+# 23. Branch research, checks and publication
+
+## Choose the smallest useful scope
+
+Use the case request format (section 22). Place a single request beside the reviewed Atlas.json and run `python3 research.py case request.json`. Each example below is an independent request. Replace fictional IDs with stable project IDs. If a host cannot execute Python, apply the same checks manually and disclose that limitation.
+
+Start with `{"action":"packet","person":"P1","limit":5}`. Inspect only the sources and relatives needed for the question. Load the prior handoff and the relevant part of the journal once. Reuse verified locators. Fetch a whole register, tree, transcript or report only when the question requires it. Avoid repeated descriptions, duplicated family groups and large tool output. An incomplete page is never a complete audit. Follow nextOffset using offset until null for exhaustive work. Lists default to ten rows, maximum 100. Before ending, preserve new evidence, unresolved alternatives, coverage, exclusions, the next step and any required permission. Summarize changes instead of replaying the whole session.
+
+## Stages and branch planning
+
+Stage records completed work, independent of evidence grade. Preserve a separate optional hold of blocked or unresolved and the reason in the case log. Older snapshots start unworked. The stages are cumulative.
+
+| Action | Completion label | Required review |
+|---|---|---|
+| extend | extended | Check recorded parents, competing families, missing links and likely next records. Document any depth limit. |
+| enrich | enriched | Check relevant vital, residence, work, service, family and local evidence. |
+| exhaust | exhausted | Define surviving coverage, gaps, limits and reopening triggers for this scope and date. |
+| audit | audited | Check chronology, relationship evidence, citations, competing explanations and source dependence. |
+| distill | distilled | Review the biography and source list. Preserve conflicts and unknowns. |
+
+* `/frontier` uses `{"action":"frontier","person":"P1","depth":6}`. Start with unblocked gaps in nearer generations. Count repeated people once. Use birth-family records for this search, preserving separate social relationships. Flag unresolved alternatives. Set placeholder true only on a reviewed unknown placeholder. Slot names husband and wife are schema keys. They cannot alone prove parentage.
+* `/autopilot` uses `{"action":"plan","person":"P1","depth":6,"limit":3}`. Process one bounded unit at a time within the requested scope, budget and permissions. Combine overlapping household searches once, then attribute findings separately. Check the journal queue before browser work. Log outcomes and replan. Stop on a required decision, lack of productive work or the agreed limit. No background service runs.
+* `/extend 6`, `/enrich` and `/exhaust` select plan mode extend, enrich or exhaust. Depth counts parent steps from the selected person, with a maximum of 32. At the target generation, defer new parent searches. If no extension is needed, document that review before advancement.
+* `/cleanup` sets mode cleanup for audit and writing only. `/offline` sets mode offline. In offline mode skip online checks, downloads and live map updates. Use saved sources, local audit and drafts. For the atlas use maps off. Record deferred work. A hold excludes a person from scheduled work, while reports still show gaps.
+* `/rewind` proposes a return to the start of a named stage for a branch. It leaves holds, underlying facts, attachments, citations and previous work intact. Example: `{"action":"rewind","person":"P1","depth":3,"stage":"enrich","base":"audit digest","revision":"r3","reason":"New register available"}`. Review affected IDs before approval. Advance one person with action advance and depth 0 using the same fields. Complete the next stage only. A normal advance cannot skip stages.
+* For either operation, obtain base from audit. Review the proposed change list and digest. After authorization repeat the request with approved set to the proposed digest. A stale base stops the operation. Use the snapshot recovery procedure (section 22) if necessary. Keep the previous revision. Rebuild the atlas after acceptance.
+
+## Check and correct
+
+1. After each batch, before accepting an edit and before export, run `{"action":"audit"}`. Review missing media and paged findings. Broken graph structure, references and impossible simple birth/death order block the operation. Read `{"action":"guards","person":"P1","depth":2}` for branch findings. Compare possible duplicate names, competing parent sets, reciprocal lists, missing story citations, weak proof labels, locators and parent ages with originals. Resolve or record exceptions using the severity rules (section 16). Alerts do not authorize a merge. A structurally valid file still needs historical review.
+2. `/impact` uses `{"action":"impact","id":"S1"}` for a source, person, family or media ID. Follow structured links through dependent records and review relatives. Add dependsOn arrays of stable IDs to stories or conclusions that rely on other records. Check free text, exports and saved briefs separately. Run impact before and after a disputed correction. Update affected statements only when supported. Reopen downstream decisions when needed.
+3. `/upgrade-citations` uses `{"action":"upgrades"}`. Classify sources using originality of original, derivative or unknown. Compare locators on the same claim. A derivative may support a detail missing from the original. Preserve both and their shared origin where appropriate. Never remove evidence automatically.
+4. `/distill` uses `{"action":"distill","person":"P1"}`. Use the cited draft and numbered reference list as a starting point. Review each sentence against the original. Describe unresolved alternatives and cite the source of each detail. Add context cautiously and remove repetitive wording. Review uncited events and stories separately. Never invent dialogue, motivations or precise dates. Grades belong in private review notes. Publish only the reviewed narrative.
+5. Run `{"action":"publication","excludeNames":["Fictional Example"]}` on a separate Publication directory beside the request. The optional exclusion list follows the intended audience. Keep the original private project intact. The scanner flags identifiers, credentials, emails, home paths, internal working files, merge markers, selected names and unreadable content. Item numbers follow sorted directory entries starting at 1, dots mark subdirectories and # marks ZIP member order. Inspect flagged items locally. Treat an empty directory, unreadable or oversized file, or reviewRequired true as a stop. Review images, binary metadata, links, name variants and intended audience manually before any release. No scanner proves all private information is absent. Never publish on the strength of a scan alone.
+
+A concise report shows scope, totals, serious issues, material changes and next steps. Expand evidence on demand. Keep complete citations and the untouched working files even when reducing conversation length.
 
 ## Distribution license
 

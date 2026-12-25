@@ -22,6 +22,9 @@ const context = {clearInterval(){},
 };
 vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],context);
 const open=hash=>{context.location.hash=hash;render();return get('main').innerHTML};
+assert.match(open('#desk'), /Research progress/);
+assert.match(open('#desk'), /People audited/);
+assert.match(open('#person/P1'), /progress-tag/);
 assert.match(open('#tree/P1'), /href="#person\/P4"/);
 assert.match(open('#tree/P1'), /href="#person\/P9"/);
 assert.match(open('#fan/P1'), /href="#person\/P7"/);
