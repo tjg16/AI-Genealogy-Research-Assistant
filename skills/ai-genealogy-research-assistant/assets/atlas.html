@@ -294,6 +294,7 @@ header :focus-visible{outline-color:#ffd08c}
 .person-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
 .person-head .avatar{width:104px;height:104px;font-size:34px}.person-head h1{margin:0}
 .trail{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.person-head+.actions{margin-top:22px}
 .trail li+li:before{content:'→';color:var(--muted);margin-right:8px}
 .trail a{background:var(--tint);border-radius:6px;padding:4px 9px;text-decoration:none;display:inline-block}.trail a:hover{text-decoration:underline}
 .jump{position:sticky;top:0;z-index:3;display:flex;gap:4px;overflow-x:auto;background:var(--paper);border-bottom:1px solid var(--line);margin:22px 0 8px;padding:6px 0}
@@ -570,12 +571,13 @@ function fanYears(p){
  return birth&&death?birth+'–'+death:birth?'b. '+birth:death?'d. '+death:'';
 }
 const textWidth=(t,size)=>[...t].reduce((n,c)=>n+(/[\u2e80-\u9fff\uac00-\ud7ff\uff00-\uffef]/.test(c)?1:/[A-ZÀ-ÞmwMW]/.test(c)?.68:/[iljtf.,' ]/.test(c)?.3:.5),0)*size;
-// Fit a name by using two lines, then middle initials, then slightly smaller type. Shorten it only as a last resort.
+// Fit a name by using two lines, then middle initials without a nickname, then slightly smaller type. Shorten it only as a last resort.
 function fanName(p,room,size,rows){
- const full=name(p),raw=p.names?.[0]||'',cut=raw.indexOf('/')>0?raw.indexOf('/'):full.lastIndexOf(' ');
+ const full=name(p),raw=p.names?.[0]||'',cut=raw.indexOf('/')>0?raw.indexOf('/'):full.replace(/,? (?:Jr|Sr|II|III|IV)\.?$/i,'').lastIndexOf(' ');
  if(textWidth(full,size)<=room)return {lines:[full],size};
  const given=(cut>0?(raw.indexOf('/')>0?raw:full).slice(0,cut):full).trim(),last=cut>0?full.slice(given.length).trim():'';
- const brief=given.split(/\s+/).map((w,n)=>n&&w.length>2?w[0]+'.':w).join(' ');
+ const plain=given.replace(/\s*(?:["“„«][^"”“»]*["”“»]|\([^)]*\))/g,'').trim()||given;
+ const brief=plain.split(/\s+/).map((w,n)=>n&&w.length>2?w[0]+'.':w).join(' ');
  const options=[...(rows>1&&last?[[given,last]]:[]),[(brief+' '+last).trim()],...(rows>1&&last?[[brief,last]]:[])];
  for(const scale of [1,.9,.8])for(const lines of options)if(lines.every(t=>textWidth(t,size*scale)<=room))return {lines,size:size*scale};
  const small=size*.8,clip=t=>{let a=[...t];if(textWidth(t,small)<=room)return t;while(a.length>1&&textWidth(a.join('')+'…',small)>room)a.pop();return a.join('').trim()+'…'};

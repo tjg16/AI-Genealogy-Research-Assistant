@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 4.13.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 4.13.1** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Build a family tree you can explain, one record at a time.**
 

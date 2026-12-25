@@ -322,8 +322,8 @@ assert.match(deepFan,/data-n="256"/);
 const fanText=JSON.parse(vm.runInNewContext(`(()=>{
  const p=(n,birth,death)=>({id:'F',names:[n],events:[...(birth?[{tag:'BIRT',date:birth}]:[]),...(death?[{tag:'DEAT',date:death}]:[])]});
  return JSON.stringify({both:fanYears(p('A','BEF 1850','12 MAR 1901')),born:fanYears(p('A','BET 1850 AND 1855')),none:fanYears(p('A')),
-  short:fanName(p('Ann /Vale/'),200,15,2).lines,two:fanName(p('Ann Louise /de la Croix/'),75,15,2).lines,initial:fanName(p('William Henry /Vale/'),90,15,1).lines,clipped:fanName(p('Maximiliana /Featherstonehaugh/'),40,15,1).lines[0]});
+  short:fanName(p('Ann /Vale/'),200,15,2).lines,two:fanName(p('Ann Louise /de la Croix/'),75,15,2).lines,initial:fanName(p('William Henry /Vale/'),90,15,1).lines,nickname:fanName(p('Edwin Arthur "Ned" /Vale/'),90,15,1).lines,curly:fanName(p('Edwin (Ned) Arthur /Vale/'),90,15,1).lines,suffix:fanName(p('Edwin Arthur Vale Jr.'),95,15,2).lines,clipped:fanName(p('Maximiliana /Featherstonehaugh/'),40,15,1).lines[0]});
 })()`,context));
 assert.deepEqual([fanText.both,fanText.born,fanText.none],['bef. 1850–1901','b. c. 1850','']);
 assert.deepEqual(fanText.short,['Ann Vale']);assert.deepEqual(fanText.two,['Ann Louise','de la Croix']);
-assert.deepEqual(fanText.initial,['William H. Vale']);assert.ok(fanText.clipped.endsWith('…'));
+assert.deepEqual(fanText.initial,['William H. Vale']);assert.deepEqual([fanText.nickname,fanText.curly,fanText.suffix],[['Edwin A. Vale'],['Edwin A. Vale'],['Edwin Arthur','Vale Jr.']]);assert.ok(fanText.clipped.endsWith('…'));

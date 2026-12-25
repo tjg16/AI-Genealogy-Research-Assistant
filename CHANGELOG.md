@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.13.1 · 2026-12-25
+
+- Leave quoted or bracketed nicknames out when the ancestor fan shortens a long name, and keep suffixes such as Jr. with the surname.
+- Keep space between the place trail and the buttons on profiles with a single dated event. Existing Atlas.json files remain compatible.
+
 ## 4.13.0 · 2026-12-25
 
 - Redraw the ancestor fan. Names and years curve along the inner rings and read outward beyond them, long names wrap or shorten to fit, and each grandparent's line has its own shade.
