@@ -1,6 +1,8 @@
 """Public and private editions use only synthetic records in a fresh project."""
 from pathlib import Path
 import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -50,6 +52,27 @@ class Editions(unittest.TestCase):
                 self.assertNotIn(private,html)
         with self.assertRaises(ValueError):
             self.run_case('website',edition='private',output='Example')
+
+    def test_public_presentation(self):
+        result=self.run_case('website',edition='public',output='Example',people=['P1'],title='The Vale <Family>')
+        html=(self.root/result['folder']/'index.html').read_text()
+        self.assertIn('<title>The Vale &lt;Family&gt;</title>',html)
+        payload=json.loads(html.split('id="records" type="application/json">')[1].split('</script>')[0])
+        self.assertEqual(payload['edition'],'public')
+        for title in ('',' ','x'*81,'two\nlines',5):
+            with self.assertRaises(ValueError):
+                self.run_case('website',edition='public',output='Bad',people=['P1'],title=title)
+        with self.assertRaises(ValueError):
+            self.run_case('website',edition='public',output='Bad',people=['P1'],title='From Noah Lake')
+        self.assertFalse((self.root/'Bad').exists())
+
+    @unittest.skipUnless(shutil.which('node'),'Optional Node.js renderer test')
+    def test_public_navigation(self):
+        self.data['people'][3]['events'][1]['citations']=self.cite
+        self.save()
+        result=self.run_case('website',edition='public',output='Example',people=['P1','P4'])
+        subprocess.run(['node',str(Path(__file__).with_name('public_views.cjs')),
+                        str(self.root/result['folder']/'index.html')],check=True)
 
     def test_private_package(self):
         result=self.run_case('website',edition='private',output='Family',media=['Z1'])

@@ -4,7 +4,12 @@ The atlas is a static website with no required server, database, remote fonts or
 
 ## What visitors can do
 
-- Start on a welcoming homepage with the starting person, family branches, featured relatives and image previews.
+- Start on a homepage with the starting person, a lifelines chart, relatives to explore, dates this month, family branches and image previews.
+- Drag through Lifelines, or play the years, to see who was living, their approximate age and where they were last recorded. Each year has its own link.
+- Browse a page for every recorded place, an index of family names, a calendar of birthdays and anniversaries, and charts of lifespans and births.
+- Press / or Command/Control-K for Quick find across people, places, years, names and sources.
+- Follow a person through a clickable life strip, a place trail, a facts sheet, grouped relatives and a timeline with ages. Section links stay in view on long profiles.
+- Read in a light or dark theme that follows the device or a chosen setting.
 - Combine full-text search, a family-line selection and birth-year bounds in the people directory. A family line includes the selected relative plus recorded ancestors and descendants. Date ranges match by overlap; unknown birth years can be included explicitly.
 - Save favorite people from profiles, homepage cards or the directory. Revisit them on the Favorites page or filter the directory to favorites only. Favorites stay in local browser storage on the current device, separated by archive title and starting-person ID. If storage is blocked, favorites work for the current visit.
 
@@ -24,6 +29,8 @@ The builder excludes structured grade, path and informant metadata and commentar
 
 ## Host the site
 
+For a site other people will visit, start from a private or public [website edition](../modules/EDITIONS.md). It selects the audience, copies approved media and screens the result. The steps below cover hosting the ordinary atlas file.
+
 1. Generate `FamilyTree.html` from the reviewed project snapshot as usual. Use `--maps off` if the publication requires omitting the noncommercial CShapes layers. See the map notice bundled with the atlas for reuse terms.
 2. Copy the generated HTML to the hosting output directory as `index.html`. Copy linked photos and documents with the same relative directory structure. File names are case sensitive on many hosts.
 3. Serve the directory over HTTPS. Profile URLs use fragments such as `/#person/P1`, so ordinary static hosting works without routing rewrites. Clipboard copying uses the browser clipboard API and provides instructions if unavailable.
@@ -41,12 +48,9 @@ The research instructions explicitly check Find a Grave individual memorials and
 
 | Priority | Improvement | Benefit |
 |---|---|---|
-| First | Profile section links and a dedicated place filter | Helps visitors navigate long profiles and narrow searches further |
 | First | Individually edited biographies with attributed recollections and photo captions | Adds a personal voice beyond what can be generated from dates and links |
 | Next | A guided family journey linking a person, timeline, map and documents | Turns exploration into a connected story |
-| Next | Remembered display preferences alongside saved favorites | Makes return visits easier without accounts |
 | Next | A reviewed contribution form for memories, corrections and photographs | Lets relatives help enrich the archive without changing records directly |
-| Next | A public/private publication selection step before export | Makes the intended audience explicit |
 | Later | Separate person URLs with generated page titles, previews and search indexing | Improves discoverability and link previews; fragment routes share one HTML document |
 | Later | Image thumbnails, responsive image sizes and separate data chunks for large archives | Keeps a growing collection quick on phones |
 | Later | Downloadable chart images and guided relationship comparisons | Makes sharing family connections easier |

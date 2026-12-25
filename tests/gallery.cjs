@@ -14,7 +14,7 @@ const assert=require('node:assert/strict');
   page.on('pageerror',err=>errors.push(err.message));
   const base=pathToFileURL(resolve('downloads/FamilyAtlas-Demo.html')).href;
   fs.mkdirSync('gallery',{recursive:true});
-  for(const [view,target] of [['home','.welcome'],['tree/P1','.canvas'],['fan/P1','a[href="#person/P7"]'],['desk/P1','.desk'],['timeline/P1','.story-timeline'],['gaps/P1','.gap-table'],['map','.geo-board']]){
+  for(const [view,target] of [['home','.welcome'],['lifelines/P1/1931','.lifelines'],['person/P1','.facts'],['explore','.explore-grid'],['tree/P1','.canvas'],['fan/P1','a[href="#person/P7"]'],['desk/P1','.desk'],['timeline/P1','.story-timeline'],['gaps/P1','.gap-table'],['map','.geo-board']]){
    await page.goto(base+'#'+view);
    await page.locator(target).first().waitFor({state:'attached',timeout:7000});
    const name=view.split('/')[0];
@@ -63,8 +63,31 @@ const assert=require('node:assert/strict');
   await page.locator('main aside').getByRole('link',{name:'Read story'}).click();
   await page.waitForURL(/#person\/P7$/);
   assert.match(await page.locator('.story').innerText(),/Iris Ward was born/);
+  // One year is shared by the slider, chart pointer, quick find and page address.
+  await page.goto(base+'#lifelines/P1/1931');
+  assert.equal(await page.locator('#lifeNow').innerText(),'1931');
+  await page.locator('#lifeRange').focus();await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('#lifeNow').innerText(),'1932');
+  assert.equal(await page.locator('[data-life="P4"]').getAttribute('data-state'),'past');
+  assert.equal(await page.locator('[data-life="P9"]').getAttribute('data-state'),'later');
+  assert.equal(await page.locator('[data-life="P1"] .life-age').innerText(),'18');
+  const lane=await page.locator('.life-track').first().boundingBox();
+  await page.mouse.click(lane.x+lane.width/2,lane.y+4);
+  assert.ok(Math.abs(Number(await page.locator('#lifeNow').innerText())-1925)<=1);
+  await page.keyboard.press('/');
+  await page.locator('#findInput').fill('emile');
+  await page.keyboard.press('Enter');
+  await page.waitForURL(/#person\/P6$/);
+  await page.keyboard.press('/');await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#finder').isVisible(),false);
+  await page.locator('[data-moment="0"]').click();
+  assert.equal(await page.locator('.moment.found').count(),1);
+  await page.locator('#theme').selectOption('night');
+  await page.goto(base+'#lifelines/P1/1931');
+  await page.screenshot({path:'gallery/lifelines-dark.png',animations:'disabled'});
+  await page.locator('#theme').selectOption('system');
   await page.setViewportSize({width:390,height:844});
-  for(const hash of ['#home','#fan/P1','#person/P1','#tree/P1','#people','#favorites','#timeline','#gaps/P1']){
+  for(const hash of ['#home','#fan/P1','#person/P1','#tree/P1','#people','#favorites','#timeline','#gaps/P1','#lifelines/P1','#explore','#places','#names','#calendar','#place/Boston%2C%20USA']){
    await page.goto(base+hash);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),hash+' fits a phone');
   }

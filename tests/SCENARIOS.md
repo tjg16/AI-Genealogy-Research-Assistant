@@ -50,3 +50,7 @@ In the fictional Vale atlas, one parent is blocked and a shared ancestor appears
 ## Static edition and import review
 
 Use only the fictional Vale records. Follow Clara's mapped stops and print every leaf. Show a season description without inventing daily observations. Check an unassigned portrait against same-surname candidates. Change the linked person's identity before replay and expect a skipped correction. Exclude the undated-death subject and all attachments from a public copy. Verify the public ZIP has no private notes, media references or excluded names. Check that approved private media open using relative links after extraction.
+
+## Exploring the redesigned site
+
+Use the fictional Vale atlas. Open Lifelines at 1931 and expect Jasper to be past, June to be later and Clara to be 17. Move the year with the arrow keys and by dragging. Give one person no death year and expect a faded end with no claim that they were living. Give another no dates and expect a listing outside the chart. Search emile and expect Émile Roy. Open a place recorded under two spellings and expect two pages. Confirm that an approximate birthday is absent from the calendar. Print a profile from the dark theme and expect dark text on white. In a public edition expect the chosen title and no research prompts, source notices, sources page or omitted names. An excluded name in the title must block the export.
