@@ -50,10 +50,19 @@ assert.match(open('#person/P1'), /progress-tag/);
 assert.match(open('#tree/P1'), /href="#person\/P4"/);
 assert.match(open('#tree/P1'), /href="#person\/P9"/);
 assert.match(open('#fan/P1'), /href="#person\/P7"/);
+const fanChart=()=>get('main').innerHTML.split('<svg class="fan"')[1].split('</svg>')[0],count=(text,re)=>(text.match(re)||[]).length;
+// Open at the deepest recorded generation, with a segment per person and no blank ring.
+assert.match(get('main').innerHTML,/<option selected>2<\/option>/);
+assert.match(get('main').innerHTML,/<h1>Ancestors of Clara Vale<\/h1>/);
+assert.equal(count(fanChart(),/class="seg"/g),7);
+assert.equal(count(fanChart(),/class="fan-gap"/g),0);
+assert.match(fanChart(),/1888–1971/);
 get('#depth').onchange({target:{value:4}});
-assert.ok((get('main').innerHTML.match(/<path /g)||[]).length >= 30);
+assert.equal(count(fanChart(),/class="fan-gap"/g),8);
+assert.match(fanChart(),/Not recorded/);
 get('#depth').onchange({target:{value:8}});
-assert.equal((get('main').innerHTML.split('<svg class="fan"')[1].split('</svg>')[0].match(/<path /g)||[]).length,511);
+// Only the first missing ancestor on each line is outlined, whatever the depth.
+assert.equal(count(fanChart(),/class="fan-gap"/g),8);assert.equal(count(fanChart(),/class="seg"/g),7);
 assert.doesNotMatch(get('main').innerHTML,/fill="undefined"/);
 assert.match(get('main').innerHTML,/Fit fan/);
 for(const p of JSON.parse(input).people){
@@ -309,3 +318,12 @@ const deepFan=vm.runInNewContext(`(()=>{
  return fan(people.get('P1'));
 })()`,context);
 assert.match(deepFan,/href="#person\/DEEP8"/);
+assert.match(deepFan,/data-n="256"/);
+const fanText=JSON.parse(vm.runInNewContext(`(()=>{
+ const p=(n,birth,death)=>({id:'F',names:[n],events:[...(birth?[{tag:'BIRT',date:birth}]:[]),...(death?[{tag:'DEAT',date:death}]:[])]});
+ return JSON.stringify({both:fanYears(p('A','BEF 1850','12 MAR 1901')),born:fanYears(p('A','BET 1850 AND 1855')),none:fanYears(p('A')),
+  short:fanName(p('Ann /Vale/'),200,15,2).lines,two:fanName(p('Ann Louise /de la Croix/'),75,15,2).lines,initial:fanName(p('William Henry /Vale/'),90,15,1).lines,clipped:fanName(p('Maximiliana /Featherstonehaugh/'),40,15,1).lines[0]});
+})()`,context));
+assert.deepEqual([fanText.both,fanText.born,fanText.none],['bef. 1850–1901','b. c. 1850','']);
+assert.deepEqual(fanText.short,['Ann Vale']);assert.deepEqual(fanText.two,['Ann Louise','de la Croix']);
+assert.deepEqual(fanText.initial,['William H. Vale']);assert.ok(fanText.clipped.endsWith('…'));

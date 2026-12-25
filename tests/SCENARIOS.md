@@ -54,3 +54,7 @@ Use only the fictional Vale records. Follow Clara's mapped stops and print every
 ## Exploring the redesigned site
 
 Use the fictional Vale atlas. Open Lifelines at 1931 and expect Jasper to be past, June to be later and Clara to be 17. Move the year with the arrow keys and by dragging. Give one person no death year and expect a faded end with no claim that they were living. Give another no dates and expect a listing outside the chart. Search emile and expect Émile Roy. Open a place recorded under two spellings and expect two pages. Confirm that an approximate birthday is absent from the calendar. Print a profile from the dark theme and expect dark text on white. In a public edition expect the chosen title and no research prompts, source notices, sources page or omitted names. An excluded name in the title must block the export.
+
+## Ancestor fan
+
+Open the fan from the tree page for Clara Vale. Expect two rings, not an empty third. Choose eight generations and expect eight dashed outlines beyond the grandparents and nothing past them. Point to Iris Ward and expect the line Iris Ward, Marion Roy, Clara Vale. Try a long double surname and expect two lines or initials without overlap. In a public edition expect missing ancestors to read Not included. Print from the dark theme and expect one landscape page.
