@@ -51,4 +51,6 @@ Files are in assets/guides/ with the indicated base name and .md extension.
 
 ## Work efficiently
 
+Use the installed guides directly. Skip GENEALOGY.md and generated HTML when the skill is available. Check `python3 records.py acquire PROJECT URL` before retrieving a page. Reuse a hit and request `--show` only if needed. Save permitted plain-text extracts with `--extract FILE`. See COMMANDS for details. Rebuild the local atlas only when needed. Research never publishes. Keep reports short and offer uncertainty review only when useful.
+
 Start a focused case with `python3 research.py case request.json` using a request beside the working Atlas.json such as `{"action":"packet","person":"P1"}`. Load the cited records needed for the question. Check hold status, evidence gaps and competing hypotheses before spending research time. Follow pagination for a full review. Run local checks after each batch. Report what changed, the evidence, remaining uncertainty, next action and saved locations. Never invent coverage or hide unresolved issues to reduce context.

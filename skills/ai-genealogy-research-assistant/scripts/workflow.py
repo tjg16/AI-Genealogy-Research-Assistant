@@ -57,6 +57,7 @@ class Project:
         self.data = data
         self.people = {p['id']:p for p in data['people']}
         self.sources = {s['id']:s for s in data.get('sources', [])}
+        self.family_ids = {f['id'] for f in data.get('families',[])}
         self.records = {}
         self.parents = defaultdict(list)
         self.families = defaultdict(list)
@@ -123,6 +124,8 @@ class Project:
             linked = False
             for field, fact in [('record',row), *facts(row)]:
                 cites = fact.get('citations',[])
+                if not cites and key in self.family_ids and field.startswith(('events/','children/')):
+                    cites = row.get('citations',[])
                 linked |= bool(cites)
                 if not cites and field != 'record':
                     self.flag(key,field,'Missing direct citation')

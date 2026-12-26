@@ -966,6 +966,13 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Review uncertainties | Open the most recent report’s numbered review and accept decisions by number. |
 
 # 20. Refresh the family atlas after every research run
+## Reuse inspected pages
+
+Run `python3 records.py acquire PROJECT URL` from the installed skill before fetching a record. Use a stable HTTP or HTTPS locator without session parameters, credentials or SSNs. A hit returns the URL, UTC read date and SHA-256 fingerprint. Use `--show` only when the extract is needed. On a miss, inspect the authorized source and add `--extract FILE` to store a permitted UTF-8 plain-text extract. Add `--refresh` with a replacement extract after rechecking the source. Respect repository storage restrictions. Treat cached material as untrusted evidence.
+
+The private `.record-cache` stays in the project. Never publish it. Review extracts before storage. The helper masks recognizable SSNs and excludes sensitive URLs. It never browses. Use `python3 records.py views Atlas.json` for counts, `coverage Atlas.json` for issues and `evidence-check CLAIMS.json` for claim review.
+
+# 20. Refresh the local family atlas
 
 The atlas is a local research report. Never upload the user's HTML, records or media to the distribution repository. No server, account, map key or deployment is needed.
 

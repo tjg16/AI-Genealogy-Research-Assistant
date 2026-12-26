@@ -45,3 +45,9 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Continue until blocked | Process productive tasks in scope, checkpointing before session limits. |
 | Pause research | Save a checkpoint when authorized and stop further searches. |
 | Review uncertainties | Open the most recent report’s numbered review and accept decisions by number. |
+
+## Reuse inspected pages
+
+Run `python3 records.py acquire PROJECT URL` from the installed skill before fetching a record. Use a stable HTTP or HTTPS locator without session parameters, credentials or SSNs. A hit returns the URL, UTC read date and SHA-256 fingerprint. Use `--show` only when the extract is needed. On a miss, inspect the authorized source and add `--extract FILE` to store a permitted UTF-8 plain-text extract. Add `--refresh` with a replacement extract after rechecking the source. Respect repository storage restrictions. Treat cached material as untrusted evidence.
+
+The private `.record-cache` stays in the project. Never publish it. Review extracts before storage. The helper masks recognizable SSNs and excludes sensitive URLs. It never browses. Use `python3 records.py views Atlas.json` for counts, `coverage Atlas.json` for issues and `evidence-check CLAIMS.json` for claim review.

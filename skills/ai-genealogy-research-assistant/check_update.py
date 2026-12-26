@@ -142,7 +142,7 @@ def safe_member(name):
             'Unsafe package path')
     first = name.split('/')[0]
     require('/' not in name or first in {'agents', 'assets', 'scripts'}, 'Unexpected nested package file')
-    require(first in {'SKILL.md', 'LICENSE', 'check_access.py', 'check_update.py', 'research.py',
+    require(first in {'SKILL.md', 'LICENSE', 'check_access.py', 'check_update.py', 'research.py', 'records.py',
                       'agents', 'assets', 'scripts'} or re.fullmatch(r'boundaries-\d{2}\.txt', name),
             'Unexpected managed file')
     require(all(not part.startswith('.') for part in name.split('/')), 'Hidden package paths are not allowed')
