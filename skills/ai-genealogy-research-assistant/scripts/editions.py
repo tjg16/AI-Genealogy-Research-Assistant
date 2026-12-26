@@ -10,6 +10,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 from .build_atlas import refresh, require, valid_id
 from .publication import scan
+from .locked import lock, password, redact
 from .workflow import folded, page, year
 
 
@@ -152,7 +153,7 @@ def public_copy(data, req):
 
 def website(data,root,req):
     """Create a fresh folder and ZIP locally. No uploads or remote map requests."""
-    edition = req['edition']
+    edition = req.get('edition','private')
     require(edition in ('public','private'), 'Choose public or private')
     name = valid_id(req['output'])
     destination = root/name
@@ -171,7 +172,14 @@ def website(data,root,req):
         staged = Path(temp)/'edition'
         site = staged/'site'
         site.mkdir(parents=True)
-        chosen = req.get('media',[])
+        chosen = req.get('media')
+        automatic = chosen is None
+        allowed = ('.jpg','.jpeg','.png','.webp','.gif','.pdf','.mp3','.mp4','.avif','.txt','.md')
+        if automatic:
+            chosen = [a['id'] for a in copy.get('media',[]) if a.get('file')
+                      and Path(a['file']).suffix.lower() in allowed
+                      and '13_ssn_originals' not in a['file'].lower().split('/')
+                      and a['id'] not in req.get('excludeMedia',[])]
         require(isinstance(chosen,list) and set(chosen)<=set(m['id'] for m in copy.get('media',[])),
                 'Choose known media IDs')
         count=0
@@ -182,21 +190,38 @@ def website(data,root,req):
             require(path and not Path(path).is_absolute(),'Missing relative file')
             base = root.parent if root.name=='10_StructuredData' else root
             source=base/path
+            if automatic and not source.exists():
+                continue
             require(source.is_file() and not source.is_symlink() and base in source.resolve().parents
                     and not any(d.casefold()=='13_ssn_originals' for d in source.resolve().parts),
                     'Missing or restricted media')
             suffix=source.suffix.lower()
-            require(suffix in ('.jpg','.jpeg','.png','.webp','.gif','.pdf','.mp3','.mp4'), 'Unsupported site media')
+            require(suffix in allowed, 'Unsupported site media')
             (site/'media').mkdir(exist_ok=True)
             count+=1
             item['file']=f'media/artifact-{count}{suffix}'
-            (site/item['file']).write_bytes(source.read_bytes())
+            raw = source.read_bytes()
+            if suffix in ('.txt','.md'):
+                raw = redact(raw.decode('utf8')).encode()
+            (site/item['file']).write_bytes(raw)
+        copy = redact(copy)
         snapshot = Path(temp)/'input.json'
         snapshot.write_text(json.dumps(copy), encoding='utf-8')
         refresh(snapshot,site,'off',edition)
         (site/'FamilyTree.html').rename(site/'index.html')
         report = scan(site,excluded+denied)
         require(not public or not report['reviewRequired'], 'Privacy check flagged the public copy. Review selection and labels.')
+        family=req.get('familyName')
+        if not family:
+            focus=next((p for p in copy['people'] if p['id']==copy.get('focus')),copy['people'][0])
+            parts=focus.get('names',[''])[0].split('/')
+            family=parts[1].strip() if len(parts)>2 else 'Family'
+        require(isinstance(family,str) and family.strip() and len(family)<=80,'Invalid family name')
+        site.rename(Path(temp)/'preview')
+        preview=Path(temp)/'preview'
+        site.mkdir()
+        lock((preview/'index.html').read_text(encoding='utf8'), site/'index.html',
+             family, password(), (preview/'media').glob('*'))
         package=staged/'site.zip'
         with ZipFile(package,'w',ZIP_DEFLATED) as z:
             for f in sorted(site.rglob('*')):
@@ -211,7 +236,11 @@ def website(data,root,req):
 
 def run(root,req,checkpoint):
     from .casework import read, audit, patch, encode, replace
-    data = read(root/'Atlas.json')
+    data = read(root/'Atlas.json', website=req['action']=='website')
+    if req['action']=='website':
+        for item in data.get('media',[]):
+            if '13_ssn_originals' in str(item.get('file','')).lower().split('/'):
+                item.pop('file',None)
     audit(data,root)
     action=req['action']
     if action=='workshop':

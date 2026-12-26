@@ -17,7 +17,7 @@ def notes():
 - **ai-genealogy-research-assistant.zip** includes the installable skill, version checker, installation manifest, local tools and fictional examples.
 - **GENEALOGY.md** works in assistants that accept long Markdown instructions.
 - **research-templates.zip** contains blank project forms.
-- **FamilyAtlas-Demo.html** opens offline with fictional records.
+- **FamilyAtlas-Demo.html** opens offline with fictional records. Save **boundaries.js** beside it for maps. The fictional demo password is `Vale-Demo-Test-2026`.
 - **SHA256SUMS** verifies both ZIPs.
 
 Keep research outside the installation. Back up customizations before updating. GitHub’s source archives are for contributors."""

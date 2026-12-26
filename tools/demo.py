@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT/'skills/ai-genealogy-research-assistant'
 sys.path.insert(0,str(SKILL/'scripts'))
 import build_atlas
+from locked import lock
 
 def specimen(place, year, tone, serial):
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="920" height="610" viewBox="0 0 920 610">
@@ -92,11 +93,11 @@ with tempfile.TemporaryDirectory() as d:
         data['media'].append(dict(id='D'+str(i),title=place+' · '+year,description='Fictional comparison card. Not historical evidence.',people=['P1'],image=True,transcript=place+" · "+year+" · Fictional comparison card",href=specimen(place,year,tone,i-1)))
     for i,year in enumerate(['1931','1950'],2):
         artifact=next(item for item in data['media'] if item['id']=='D'+str(i))
-        artifact.update(date=year,reference='Fictional Vale residence index',imageNumber=str(i-1),summary='A synthetic residence card used to demonstrate record reading and comparison. It is not historical evidence.',credit='Created for this fictional demonstration',keyFacts=['Name shown: Clara Vale','Recorded year: '+year],translation='Place names appear as supplied in the fictional record.',relatedMedia=['D'+str(5-i)],citations=cite)
+        artifact.update(transcript='Clara Vale, '+year+', '+('Montréal' if year=='1931' else 'Boston'),date=year,reference='Fictional Vale residence index',imageNumber=str(i-1),summary='A synthetic residence card used to demonstrate record reading and comparison. It is not historical evidence.',credit='Created for this fictional demonstration',keyFacts=['Name shown: Clara Vale','Recorded year: '+year],translation='Place names appear as supplied in the fictional record.',relatedMedia=['D'+str(5-i)],citations=cite)
     data['people'][0]['residences'][0]['media']=['D2']
     data['people'][0]['residences'][1]['media']=['D3']
     data['research']['timeline'][0]['media']=['D2']
     before=before.replace("img-src 'self' file:","img-src 'self' file: data:")
     payload=json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')
     result=before+'id="records" type="application/json">'+payload+'</script>'+after
-    (ROOT/'downloads/FamilyAtlas-Demo.html').write_text(result,encoding='utf8')
+    lock(result, ROOT/'downloads/FamilyAtlas-Demo.html', 'Vale', 'Vale-Demo-Test-2026')

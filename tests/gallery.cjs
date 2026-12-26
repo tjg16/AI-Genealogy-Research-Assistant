@@ -10,15 +10,29 @@ const assert=require('node:assert/strict');
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
   const page=await browser.newPage({viewport:{width:1360,height:930},deviceScaleFactor:1,colorScheme:'light',reducedMotion:'reduce',offline:true});
+  let boundaryLoads=0;
+  page.on('request',req=>{if(req.url().endsWith('/boundaries.js'))boundaryLoads++});
   const errors=[];
   page.on('pageerror',err=>errors.push(err.message));
   const base=pathToFileURL(resolve('downloads/FamilyAtlas-Demo.html')).href;
+  async function unlock(){
+   await page.locator('input[type=password]').fill('Vale-Demo-Test-2026');
+   await page.getByRole('button',{name:'Unlock'}).click();
+   await page.locator('#records').waitFor({state:'attached'});
+  }
+  await page.goto(base);
+  await page.locator('input[type=password]').fill('Incorrect fixture password');
+  await page.locator('button').click();
+  await page.getByText(/Unable to unlock/).waitFor();
+  assert.equal(await page.locator('#records').count(),0);
+  await unlock();
   fs.mkdirSync('gallery',{recursive:true});
   for(const [view,target] of [['home','.welcome'],['lifelines/P1/1931','.lifelines'],['person/P1','.facts'],['explore','.explore-grid'],['tree/P1','.canvas'],['fan/P1','a[href="#person/P7"]'],['desk/P1','.desk'],['timeline/P1','.story-timeline'],['gaps/P1','.gap-table'],['map','.geo-board']]){
    await page.goto(base+'#'+view);
    await page.locator(target).first().waitFor({state:'attached',timeout:7000});
    const name=view.split('/')[0];
    if(name==='tree')await page.locator('#fitTree').click();
+   assert.equal(boundaryLoads,name==='map'?1:0);
    if(name==='map'){
     const item=page.locator('article').filter({hasText:'Crestview area, Florida'});
     await item.getByRole('button',{name:/Locate/}).click();
@@ -120,7 +134,7 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('main .grid .person-tile').count(),1);
   await page.getByRole('link',{name:'More',exact:true}).click();
   await page.getByRole('link',{name:'Favorites',exact:true}).click();
-  await page.reload();
+  await page.reload();await unlock();
   assert.match(await page.locator('#favoritePeople').innerText(),/Iris Ward/);
   await page.getByRole('button',{name:'Remove Iris Ward from favorites',exact:true}).click();
   assert.match(await page.locator('#favoritePeople').innerText(),/Find someone to save/);

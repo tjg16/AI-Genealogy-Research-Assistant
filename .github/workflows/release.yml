@@ -28,6 +28,7 @@ jobs:
           node-version: 22
       - run: python tools/build.py --check
       - run: python skills/ai-genealogy-research-assistant/scripts/publication.py downloads --toolkit-release
+      - run: python -m pip install cryptography
       - run: python -m unittest discover -s tests
       - run: python tools/check_gedcom.py
         env:
@@ -70,12 +71,12 @@ jobs:
             gh release create "$tag" --target "$GITHUB_SHA" --draft \
               --title "AI Genealogy Research Assistant $tag" --notes-file "$RUNNER_TEMP/notes.md" \
               downloads/ai-genealogy-research-assistant.zip downloads/research-templates.zip \
-              downloads/SHA256SUMS downloads/FamilyAtlas-Demo.html GENEALOGY.md
+              downloads/SHA256SUMS downloads/FamilyAtlas-Demo.html downloads/boundaries.js GENEALOGY.md
           fi
           test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
           out="$RUNNER_TEMP/check"
           gh release download "$tag" --dir "$out"
-          for file in downloads/*.zip downloads/SHA256SUMS downloads/FamilyAtlas-Demo.html GENEALOGY.md; do
+          for file in downloads/*.zip downloads/SHA256SUMS downloads/FamilyAtlas-Demo.html downloads/boundaries.js GENEALOGY.md; do
             cmp "$file" "$out/$(basename "$file")"
           done
           (cd "$out" && sha256sum -c SHA256SUMS)

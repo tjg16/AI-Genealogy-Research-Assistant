@@ -24,10 +24,13 @@ def encode(value):
     return (text + '\n').encode()
 
 
-def read(path):
+def read(path, *, website=False):
     require(path.is_file() and not path.is_symlink(), 'Expected a regular JSON file')
     data = json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique)
     require(isinstance(data, dict), 'Expected JSON object')
+    if website:
+        from .locked import redact
+        data = redact(data)
     encode(data)
     return data
 

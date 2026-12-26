@@ -1,5 +1,6 @@
 """Release checks for the interactive archive."""
 import json
+from locked_fixture import unlock
 from pathlib import Path
 import unittest
 from zipfile import ZipFile
@@ -30,12 +31,18 @@ class Archive(unittest.TestCase):
 
     def test_demo_only(self):
         demo=(DIST/'FamilyAtlas-Demo.html').read_text(encoding='utf8')
+        self.assertNotIn('Clara',demo)
+        demo,assets=unlock(demo,'Vale-Demo-Test-2026')
+        self.assertIn('id="jurisdictions" type="application/json">[]',demo)
+        self.assertTrue((DIST/'boundaries.js').is_file())
         records=json.loads(demo.split('id="records" type="application/json">')[1].split('</script>')[0])
         self.assertEqual(records['revision'],'Fictional demonstration')
         self.assertEqual(len(records['people']),9)
         self.assertEqual(sum('href' in a for a in records['media']),2)
         self.assertNotIn('data:image/svg+xml',HTML)
-        self.assertEqual(demo.split('<script>')[1],HTML.split('<script>')[1])
+        prefix,tail=HTML.split('const geography=',1)
+        compact=prefix+'const geography={}; // end geography'+tail.split('; // end geography',1)[1]
+        self.assertEqual(demo.split('<script>')[1],compact.split('<script>')[1])
 
     def test_release_template(self):
         with ZipFile(DIST/(SLUG+'.zip')) as z:

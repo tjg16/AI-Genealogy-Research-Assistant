@@ -28,7 +28,7 @@ Website editions have the same design with a true dark theme and phone layout. P
 
 Open a profile to play **Migration**, print a **Personal booklet**, or compare overlapping lives and occupations in **Family figures**. Explore cited weather and local history when available. The **Photo workshop** suggests possible matches. Keep reviewed changes for later imports without changing the originals.
 
-Ask “Build an offline website for the family” or “Prepare a redacted public preview for these deceased ancestors.” The assistant creates a static folder and ZIP for review. Private copies can include living relatives and selected media. Public copies use a restricted selection and omit attachments and notes. Nothing is posted automatically.
+Ask “Build an offline website for the family” or “Prepare a redacted public preview for these deceased ancestors.” The assistant creates a static folder and ZIP for review. Website exports require Python’s `cryptography` package and a password. The default includes living relatives and eligible media. A separate restricted edition omits attachments and notes. Nothing is posted automatically.
 
 **New in 4.10.0** · [Branch research and quality checks](modules/WORKFLOW.md) · [Context measurements](docs/CONTEXT.md)
 
@@ -88,7 +88,7 @@ Use an authorized pseudonymous match list to explore shared cM ranges, Leeds-sty
 | **Choose the next research question** | **Explore places and changing borders** |
 | ![Research dashboard in the fictional atlas](docs/images/desk.png) | ![Atlas map with event locations](docs/images/map.png) |
 
-**Try it yourself.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. No installation or account is required to explore the demo.
+**Try it yourself.** [Download the interactive fictional demo](downloads/FamilyAtlas-Demo.html?raw=true) and open it in a modern browser with JavaScript enabled. Save [boundaries.js](downloads/boundaries.js?raw=true) in the same folder for maps. Unlock the fictional demo with `Vale-Demo-Test-2026`. Never use that password for real family data.
 
 Open **Map** to see where each branch lived. Numbered pins show place names, recorded years and how many relatives share a location. Choose a pin to read the dates and citations, then select **Zoom to place**. Try **All events with places** to compare births, marriages and other events with documented homes. The index retains records without coordinates. The map runs offline and sends no family details to a map service.
 

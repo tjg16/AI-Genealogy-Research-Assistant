@@ -444,7 +444,8 @@ def refresh(snapshot, directory, maps='auto', edition=None):
     data = json.loads(Path(snapshot).read_text(encoding='utf-8-sig'), object_pairs_hook=unique,
                       parse_constant=lambda _: None)
     missing = prepare(data, root)
-    data = publication_data(data)
+    if edition != "private":
+        data = publication_data(data)
     if edition:
         data['edition'] = edition
     data['updated'] = datetime.now(timezone.utc).isoformat(timespec='seconds')

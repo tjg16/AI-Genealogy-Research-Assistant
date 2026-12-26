@@ -1,6 +1,9 @@
 """Public and private editions use only synthetic records in a fresh project."""
 from pathlib import Path
 import json
+from locked_fixture import unlock
+from unittest.mock import patch
+from base64 import b64decode
 import shutil
 import subprocess
 import sys
@@ -17,6 +20,9 @@ from scripts import casework
 
 class Editions(unittest.TestCase):
     def setUp(self):
+        env=patch.dict('os.environ',ATLAS_SITE_PASSWORD='Fixture-Test-Only')
+        env.start()
+        self.addCleanup(env.stop)
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root=Path(tmp.name)
@@ -45,8 +51,10 @@ class Editions(unittest.TestCase):
         self.assertEqual(result['people'],1)
         self.assertEqual(before,self.path.read_bytes())
         with ZipFile(self.root/result['archive']) as z:
-            self.assertEqual(z.namelist(),['index.html'])
+            self.assertEqual(z.namelist(),['boundaries.js','index.html'])
             html=z.read('index.html').decode()
+            self.assertNotIn('Clara',html)
+            html,_=unlock(html)
             self.assertIn('Clara',html)
             for private in ('June /Lake/','Do not show','portrait.jpg','Sketchbook','Register 2'):
                 self.assertNotIn(private,html)
@@ -56,6 +64,7 @@ class Editions(unittest.TestCase):
     def test_public_presentation(self):
         result=self.run_case('website',edition='public',output='Example',people=['P1'],title='The Vale <Family>')
         html=(self.root/result['folder']/'index.html').read_text()
+        html,_=unlock(html)
         self.assertIn('<title>The Vale &lt;Family&gt;</title>',html)
         payload=json.loads(html.split('id="records" type="application/json">')[1].split('</script>')[0])
         self.assertEqual(payload['edition'],'public')
@@ -71,17 +80,35 @@ class Editions(unittest.TestCase):
         self.data['people'][3]['events'][1]['citations']=self.cite
         self.save()
         result=self.run_case('website',edition='public',output='Example',people=['P1','P4'])
+        preview=self.root/'preview.html'
+        preview.write_text(unlock((self.root/result['folder']/'index.html').read_text())[0])
         subprocess.run(['node',str(Path(__file__).with_name('public_views.cjs')),
-                        str(self.root/result['folder']/'index.html')],check=True)
+                        str(preview)],check=True)
 
     def test_private_package(self):
         result=self.run_case('website',edition='private',output='Family',media=['Z1'])
         with ZipFile(self.root/result['archive']) as z:
-            self.assertEqual(z.read('media/artifact-1.jpg'),b'fictional portrait')
+            self.assertEqual(z.namelist(),['boundaries.js','index.html'])
             html=z.read('index.html').decode()
+            self.assertNotIn('Do not show',html)
+            html,assets=unlock(html)
+            self.assertEqual(b64decode(assets['media/artifact-1.jpg'][1]),b'fictional portrait')
             self.assertIn('media/artifact-1.jpg',html)
             self.assertIn('Do not show',html)
         self.assertTrue(result['manualReview'])
+
+    def test_default_locked(self):
+        self.person['notes']=['Example '+'0'*9]
+        self.person['grade']='reviewed'
+        self.data['media'].append(dict(id='SKIP',file='13_SSN_Originals/a.jpg'))
+        self.save()
+        result=self.run_case('website',output='Full')
+        html,files=unlock((self.root/result['folder']/'index.html').read_text())
+        self.assertEqual(len(files),1)
+        self.assertIn('[SSN redacted]',html)
+        self.assertIn('June /Lake/',html)
+        self.assertIn('reviewed',html)
+        self.assertNotIn('13_SSN_Originals',html)
 
     def test_privacy_stops(self):
         for args in [dict(people=['P9']),dict(people=['P2']),dict(people=['P1'],media=['Z1']),

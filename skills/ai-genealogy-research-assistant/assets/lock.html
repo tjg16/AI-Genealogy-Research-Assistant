@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' file:; style-src 'unsafe-inline'; img-src blob: data:; frame-src blob:; base-uri 'none'; form-action 'none'">
+<title>%%FAMILY%%</title>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#faf8f3;color:#104b46;font:1rem system-ui}
+form{width:min(85vw,21rem);text-align:center}h1{font:2.6rem Georgia,serif}
+input,button{box-sizing:border-box;width:100%;padding:1rem;border:1px solid #527570;border-radius:.6rem;font:inherit}
+button{background:#104b46;color:white;margin-top:.8rem;cursor:pointer}
+@media(prefers-color-scheme:dark){body{background:#122b29;color:#faf8f3}}
+</style></head><body>
+<form><h1>%%FAMILY%%</h1>
+<input type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required>
+<button>Unlock</button><p role="alert"></p></form>
+<script id="package" type="application/json">%%PACKAGE%%</script>
+<script>
+document.querySelector('form').onsubmit=async event=>{
+ event.preventDefault();
+ const form=event.target,input=form.querySelector('input'),button=form.querySelector('button');
+ const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),encode=s=>new TextEncoder().encode(s);
+ button.disabled=true;
+ try{
+  const [iterations,salt,encrypted]=JSON.parse(document.getElementById('package').textContent);
+  const material=await crypto.subtle.importKey('raw',encode(input.value),'PBKDF2',false,['deriveKey']);
+  input.value='';
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(salt),iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+  async function openPackage(value,label){
+   const raw=bytes(value);
+   const result=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12),additionalData:encode(label)},key,raw.slice(12));
+   return JSON.parse(new TextDecoder().decode(result));
+  }
+  const [html,assets]=await openPackage(encrypted,'atlas');
+  document.open();
+  window.atlasFiles=new Map(Object.entries(assets).map(([path,[type,data]])=>
+   [path,URL.createObjectURL(new Blob([bytes(data)],{type}))]));
+  window.loadAtlasMap=()=>new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   window.receiveAtlasMap=value=>resolve(openPackage(value,'map'));
+   script.src='boundaries.js';
+   script.onerror=reject;
+   script.onload=()=>reject(new Error('Missing map'));
+   document.head.append(script);
+  });
+  document.write(html);
+  document.close();
+ }catch{
+  button.disabled=false;
+  form.querySelector('p').textContent=crypto.subtle?'Unable to unlock. Check your password and the file.':'Open this file locally or use HTTPS.';
+ }
+};
+</script></body></html>

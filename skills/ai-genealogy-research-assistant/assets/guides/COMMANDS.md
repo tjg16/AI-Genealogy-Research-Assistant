@@ -14,7 +14,7 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Compare lifetimes and occupations | Show Family figures with sample sizes and overlapping lives. |
 | Match photos and reuse corrections | Review workshop candidates and preview saved rules after reconciling IDs. |
 | Show who was living in a year | Refresh the atlas and open [Lifelines](EDITIONS.md) at that year. State which people lack dates. |
-| Export a website | Choose a separate private or public [edition](EDITIONS.md), inspect it locally and report the ZIP. |
+| Export a website | Prepare a password-protected private or restricted [edition](EDITIONS.md), inspect it locally and report the ZIP. |
 | /frontier, /extend 6, /enrich, /exhaust | Select gaps or a specific research stage using the [branch planner](WORKFLOW.md). |
 | /autopilot, /cleanup, /offline | Process bounded family groups, restrict work to review or use local evidence only. |
 | /audit, /impact, /upgrade-citations | Check findings, dependent statements and original-source opportunities. |
