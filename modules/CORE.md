@@ -55,6 +55,6 @@ Load [military research](MILITARY_RESEARCH.md) or [genetic genealogy](DNA_GENEAL
 
 Use the [research loop](RESEARCH_LOOP.md) for ongoing work and [commands](COMMANDS.md) for common requests. Maintain [user actions](ATTENTION.md) separately from ordinary research tasks. Keep historical record repositories distinct from software systems.
 
-## Required finish for every research run
+## Finish a research run
 
-Refresh [FamilyTree.html](ATLAS.md) after every research run in the selected project. Report the actual file link, time and any missing assets or generation limits. Include a section titled **What is still uncertain** in the report, including brief chat-only results. Finish by asking “Would you like to review the outstanding items in ‘What is still uncertain’?” Follow the [numbered review procedure](ATTENTION.md) if the user agrees. Apply the [date correction rule](VERIFICATION.md) before reporting changes. An answer to the review is a continuation of the same run, so do not repeat the prompt until the next research run.
+Report material findings, limitations and the next useful step briefly. Apply the [date correction rule](VERIFICATION.md). Offer a [numbered review](ATTENTION.md) when useful. Rebuild the [local atlas](ATLAS.md) on request or when needed for the deliverable. Research never publishes.

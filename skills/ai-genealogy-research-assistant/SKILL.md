@@ -43,7 +43,7 @@ Files are in assets/guides/ with the indicated base name and .md extension.
 - EXPORTS · Research export and interoperability
 - TEMPLATES · Reusable working forms
 - COMMANDS · Natural-language requests
-- ATLAS · Refresh the family atlas after every research run
+- ATLAS · Refresh the local family atlas
 - FIELD_GUIDE · Research modes and field tools
 - CASEWORK · Research memory, briefs and safe tree changes
 - WORKFLOW · Branch research, checks and publication

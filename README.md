@@ -138,7 +138,7 @@ Start with Clara Vale. Select her father Arthur to see his life alongside the tr
 
 **Accessible by design.** Use Tab to move through links, buttons and the chart. Arrow keys pan the focused chart. Labels, numbered map markers and selection outlines supplement color. The archive respects the device’s reduced-motion preference. Playback starts only when requested. Embedded previews may limit printing and access to local files.
 
-**Your archive travels with you.** At the end of each research run, a capable host refreshes `FamilyTree.html` from reviewed project data. The diagrams, profiles, indexes, map and book run offline. The downloadable fictional demo embeds two purpose-made comparison cards. Real projects retain local links to the research files.
+**Your archive travels with you.** On request, a capable host refreshes `FamilyTree.html` from reviewed project data. The diagrams, profiles, indexes, map and book run offline. The downloadable fictional demo embeds two purpose-made comparison cards. Real projects retain local links to the research files.
 
 **Try it with fictional data.** Extract the [skill ZIP](downloads/ai-genealogy-research-assistant.zip?raw=true). From the extracted skill folder run the following with Python 3.9+ and open the generated HTML in a browser with JavaScript enabled.
 
@@ -295,7 +295,7 @@ See [all example requests](modules/COMMANDS.md). These are conversational prompt
 
 In an editable working copy, two or more independently verified sources can justify correcting an entered date if they establish the same person, event and replacement at the stated precision and resolve material conflicts. A read-only audit only proposes the change. Originals remain intact. The report records old and new dates, citations and the reason. Identity merges and parent changes still require separate review.
 
-Every run ends with **What is still uncertain** and an invitation to review it. Reply “yes” for numbered options. You can answer “1A, 3B” and leave item 2 open. A saved handoff preserves the item mapping for the next session.
+Ask to review **What is still uncertain** for numbered options. You can answer “1A, 3B” and leave item 2 open. A saved handoff preserves the item mapping for the next session.
 
 ### Browser access and preservation
 

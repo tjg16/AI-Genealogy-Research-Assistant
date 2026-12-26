@@ -123,7 +123,7 @@ List proposed or reverted edits separately. Write “None” when no dates chang
 
 [Summarize unresolved items by stable ID, status, competing evidence and next step. If empty, say so.]
 
-Would you like to review the outstanding items in “What is still uncertain”?
+Optional invitation when useful: Would you like to review the outstanding items in “What is still uncertain”?
 
 If accepted, present each item in this form. Use the earlier-review prompt when the list is empty.
 

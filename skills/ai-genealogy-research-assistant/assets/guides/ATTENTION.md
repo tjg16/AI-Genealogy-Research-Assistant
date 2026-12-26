@@ -10,8 +10,8 @@ Deduplicate by question, provider and action. Update existing entries in place. 
 
 ## Optional numbered review
 
-1. At the close of every run, summarize unresolved items in **What is still uncertain**. Include evidence gaps even when the user need not intervene. Distinguish active, deferred and blocked questions. Exclude resolved items. Use stable IDs and keep a snapshot of this report. Ask the review question after the report. Do not require a response to finish the run.
-2. If there are no open items, write “No outstanding items identified in this run.” Ask “There are no outstanding items this run. Would you like to revisit any earlier uncertainties?” Never invent tasks.
+1. When a review is useful, summarize unresolved items in **What is still uncertain**. Include evidence gaps even when the user need not intervene. Distinguish active, deferred and blocked questions. Exclude resolved items. Use stable IDs and keep a snapshot of this report. Offer a review when useful. Do not require a response to finish the run.
+2. If there are no open items, write “No outstanding items identified in this run.” Never invent tasks.
 3. On yes, display a numbered list, one issue per number, in priority order. Give the stable ID, person and event, evidence for and against, why it matters, recommended next step and a short set of relevant choices. Accept natural-language replies, individual numbers or several decisions together. Keep the mapping fixed even if priorities change or the session resumes.
 4. Example review for a hypothetical case:
 

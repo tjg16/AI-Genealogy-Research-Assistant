@@ -21,7 +21,7 @@ Trace family lines, compare cited records, preserve documents and explore histor
 17. Research export and interoperability
 18. Reusable working forms
 19. Natural-language requests
-20. Refresh the family atlas after every research run
+20. Refresh the local family atlas
 21. Research modes and field tools
 22. Research memory, briefs and safe tree changes
 23. Branch research, checks and publication
@@ -153,9 +153,9 @@ Load military research (section 14) or genetic genealogy (section 15) when relev
 
 Use the research loop (section 5) for ongoing work and commands (section 19) for common requests. Maintain user actions (section 7) separately from ordinary research tasks. Keep historical record repositories distinct from software systems.
 
-## Required finish for every research run
+## Finish a research run
 
-Refresh FamilyTree.html (section 20) after every research run in the selected project. Report the actual file link, time and any missing assets or generation limits. Include a section titled **What is still uncertain** in the report, including brief chat-only results. Finish by asking “Would you like to review the outstanding items in ‘What is still uncertain’?” Follow the numbered review procedure (section 7) if the user agrees. Apply the date correction rule (section 11) before reporting changes. An answer to the review is a continuation of the same run, so do not repeat the prompt until the next research run.
+Report material findings, limitations and the next useful step briefly. Apply the date correction rule (section 11). Offer a numbered review (section 7) when useful. Rebuild the local atlas (section 20) on request or when needed for the deliverable. Research never publishes.
 
 # 3. Living people and Social Security numbers
 
@@ -264,7 +264,7 @@ Refresh ResearchDashboard.md from the underlying records after each material bat
 
 Configurable audit triggers start at 25 newly added people or 50 newly verified relationships since the last recorded audit, completion of a generation and the end of a substantial session. Always check before changing a working master or issuing a major research export. Combine simultaneous triggers. Record actual counts and reset counters only after completed checks. End with saved findings, review gaps, pending actions and the next best search.
 
-Before closing a batch that ends a run, perform the file inventory check (section 16), reconcile date corrections (section 11), refresh the local family atlas (section 20) from the complete current tree, write **What is still uncertain** and offer the numbered review (section 7). Do not interrupt ongoing research after each search.
+Before closing a batch that ends a run, perform the file inventory check (section 16), reconcile date corrections (section 11), refresh the local family atlas (section 20) if needed and summarize material uncertainties. Offer the numbered review (section 7) when useful. Do not interrupt ongoing research after each search.
 
 # 6. Research queue, browser access and session continuity
 
@@ -322,8 +322,8 @@ Deduplicate by question, provider and action. Update existing entries in place. 
 
 ## Optional numbered review
 
-1. At the close of every run, summarize unresolved items in **What is still uncertain**. Include evidence gaps even when the user need not intervene. Distinguish active, deferred and blocked questions. Exclude resolved items. Use stable IDs and keep a snapshot of this report. Ask the review question after the report. Do not require a response to finish the run.
-2. If there are no open items, write “No outstanding items identified in this run.” Ask “There are no outstanding items this run. Would you like to revisit any earlier uncertainties?” Never invent tasks.
+1. When a review is useful, summarize unresolved items in **What is still uncertain**. Include evidence gaps even when the user need not intervene. Distinguish active, deferred and blocked questions. Exclude resolved items. Use stable IDs and keep a snapshot of this report. Offer a review when useful. Do not require a response to finish the run.
+2. If there are no open items, write “No outstanding items identified in this run.” Never invent tasks.
 3. On yes, display a numbered list, one issue per number, in priority order. Give the stable ID, person and event, evidence for and against, why it matters, recommended next step and a short set of relevant choices. Accept natural-language replies, individual numbers or several decisions together. Keep the mapping fixed even if priorities change or the session resumes.
 4. Example review for a hypothetical case:
 
@@ -909,7 +909,7 @@ List proposed or reverted edits separately. Write “None” when no dates chang
 
 [Summarize unresolved items by stable ID, status, competing evidence and next step. If empty, say so.]
 
-Would you like to review the outstanding items in “What is still uncertain”?
+Optional invitation when useful: Would you like to review the outstanding items in “What is still uncertain”?
 
 If accepted, present each item in this form. Use the earlier-review prompt when the list is empty.
 
@@ -965,7 +965,6 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Pause research | Save a checkpoint when authorized and stop further searches. |
 | Review uncertainties | Open the most recent report’s numbered review and accept decisions by number. |
 
-# 20. Refresh the family atlas after every research run
 ## Reuse inspected pages
 
 Run `python3 records.py acquire PROJECT URL` from the installed skill before fetching a record. Use a stable HTTP or HTTPS locator without session parameters, credentials or SSNs. A hit returns the URL, UTC read date and SHA-256 fingerprint. Use `--show` only when the extract is needed. On a miss, inspect the authorized source and add `--extract FILE` to store a permitted UTF-8 plain-text extract. Add `--refresh` with a replacement extract after rechecking the source. Respect repository storage restrictions. Treat cached material as untrusted evidence.
@@ -976,13 +975,13 @@ The private `.record-cache` stays in the project. Never publish it. Review extra
 
 The atlas is a local research report. Never upload the user's HTML, records or media to the distribution repository. No server, account, map key or deployment is needed.
 
-## Required end-of-run action
+## Build on request
 
-1. After reconciling evidence and before the final report, create or refresh **FamilyTree.html** at the active research project root. Do this after every run, including runs without new people. Refresh again after review decisions that change data. Use the full current tree, including people outside the latest search, living people and disconnected branches. Keep stable IDs. Never use the demonstration as family data.
+1. When needed, create or refresh **FamilyTree.html** at the active research project root. Use the structured snapshot for research and avoid reading the generated HTML into context. Use the full current tree, including people outside the latest search, living people and disconnected branches. Keep stable IDs. Never use the demonstration as family data.
 2. Apply the dashboard and map schema (section 21). Reconcile current IDs, family links, event dates, residence evidence, profiles, descriptions, source references and the asset inventory. Include all identified people and supported relationships. Do not silently promote hypotheses. Keep uncertain identifications and disputed links in clearly qualified notes outside the confirmed graph. Check record counts against the prior snapshot and explain removals. Do not infer family membership from a shared address.
 3. Store a reviewed UTF-8 JSON snapshot as `10_StructuredData/Atlas.json`. This derived view is separate from the authoritative master. The HTML embeds supplied display data after removing labeled grade, path and informant commentary and structured assessment metadata. Transcriptions and translations are preserved. Include only intended display data. Remove SSNs, credentials, restricted paths and session links. Check linked files, OCR, image metadata and thumbnails. Never link an unredacted SSN original or a file outside the selected root. Do not publish the atlas.
 4. With Python 3.9+ run `python3 scripts/build_atlas.py "SNAPSHOT_PATH" "PROJECT_ROOT"` from the installed skill directory. Replace both arguments with the selected absolute paths. The generator reads its own templates and bundled map, verifies references, stages a complete file and replaces only an existing page bearing its generator marker. Back up the last good atlas and snapshot before a refresh. Preserve unrelated files.
-5. Check the resulting HTML, its reported build time, counts, missing media IDs and a selection of profile, media and map links. Test tree, fan and directory navigation in a browser when supported. Compare the current changes with the previous run. Confirm the map includes only documented residences. Save the atlas path, revision and exceptions in the report and handoff. Give the user a direct link to the saved HTML and invite the uncertainty review.
+5. Check the resulting HTML, its reported build time, counts, missing media IDs and a selection of profile, media and map links. Test tree, fan and directory navigation in a browser when supported. Compare the current changes with the previous run. Confirm the map includes only documented residences. Save the atlas path, revision and exceptions in the report and handoff. Give the user a direct link to the saved HTML.
 6. If there is no person yet, the host is read-only, or the user chose chat only, report that the atlas was not refreshed and why. If the bundled helper is unavailable, use an equivalent offline renderer when supported or provide the reviewed snapshot and local build instructions. If saving fails, preserve the previous atlas, mark it stale and give the next action in NeedsAttention.md. Never report an old file as freshly updated.
 
 Check the family timeline and its event filters, source citations, family groups and links to missing documents. Show dates as recorded. The first four-digit year sets the display order only. A citation means the record was referenced, not that it proves the claim.
