@@ -47,7 +47,7 @@ assert.deepEqual([...measures],[false,138,0]);
 
 assert.match(open('#desk'), /Research progress/);
 assert.match(open('#desk'), /People audited/);
-assert.match(open('#person/P1'), /progress-tag/);
+assert.doesNotMatch(open('#person/P1'), /progress-tag/);
 assert.match(open('#tree/P1'), /href="#person\/P4"/);
 assert.match(open('#tree/P1'), /href="#person\/P9"/);
 assert.match(open('#fan/P1'), /href="#person\/P7"/);
@@ -68,11 +68,18 @@ assert.doesNotMatch(get('main').innerHTML,/fill="undefined"/);
 assert.match(get('main').innerHTML,/Fit fan/);
 for(const p of JSON.parse(input).people){
  const page=open('#person/'+p.id);
- assert.ok(page.includes('Person · '+p.id));
+ assert.ok(!page.includes('Person · '+p.id));
  assert.match(page,/Life story/);
  assert.doesNotMatch(page,/No recorded events yet/);
 }
 const profile=open('#person/P1');
+assert.doesNotMatch(profile,/<img class="avatar/);
+vm.runInNewContext("media.get('M0').portrait='P1'",context);
+assert.match(open('#tree/P1'),/class="card [^"]*" href="#person\/P1"><img class="avatar"/);
+open('#people');
+assert.match(get('main .grid').innerHTML,/href="#person\/P1"><img class="avatar"/);
+assert.doesNotMatch(get('main .grid').innerHTML,/href="#person\/P2"><img class="avatar"/);
+
 assert.match(profile,/Sketchbook/);
 assert.match(profile,/File unavailable/);
 assert.match(profile,/Portrait%20One.jpg/);

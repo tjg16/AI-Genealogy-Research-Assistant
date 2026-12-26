@@ -362,9 +362,19 @@ meter::-webkit-meter-optimum-value{background:var(--link)}meter::-moz-meter-bar{
 @page fan{size:landscape;margin:10mm}
 @media print{main:has(.fan){page:fan}main:has(.fan) :is(.metrics,.layout>aside,.fan-trace,.chart>.row,.chart>.pad),main:has(.fan) .layout~*,body:has(.fan) footer{display:none!important}.fan .tiny{visibility:visible}.fan.tracing :is(a,.fan-gap,.fan-years){opacity:1!important}.fan a.chosen .seg{stroke:var(--tint)}.fan-canvas{background:none}}
 @media print{#peek,#finder,.jump,.more-tools,.life-scrub,.life-head .actions,.strip{display:none!important}.lifelines,.panel{border:0;padding:0}.life-row,.facts>div,.index-row{break-inside:avoid}.life-bar,.days button,.bars i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.largeText main :is(p,li,dd,dt,small,.notes,.sub,.chip,.story p){font-size:1.25rem;line-height:1.7}
+:root.contrast{--ink:#000;--link:#003e36;--sub:#222;--edge:#000;--card:white}
+:root.contrast.night{--ink:white;--link:#adfff0;--sub:#fff;--edge:white;--card:#000}
+.contrast a{text-decoration:underline}
+#crumbs:not(:empty){width:min(1200px,94%);margin:1rem auto 0;font-size:.9rem}
+.artifact-info details:first-child{margin:0 0 1rem;font-size:1.08rem}
+.artifact-info details:first-child summary{font-weight:700}
+@media(max-width:700px){.bar nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--pine);display:flex;justify-content:space-around;mask:none;padding-bottom:env(safe-area-inset-bottom)}
+.bar nav a{font-size:.85rem;padding:12px 5px}.bar nav a:nth-child(4),.bar nav a:nth-child(n+7){display:none}body{padding-bottom:65px}}
+@media print{#crumbs{display:none}}
 </style></head><body><a class="skip" href="#main" onclick="event.preventDefault();document.querySelector('main').focus()">Skip to content</a><dialog id="finder" aria-label="Quick find"></dialog><div id="peek" hidden aria-hidden="true"></div><dialog id="lightbox" aria-label="Archive image viewer"></dialog>
 <header><div class="bar"><a class="brand" href="#home"><svg viewBox="0 0 40 40" width="33" height="33" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 36V10M20 29Q5 27 5 15Q17 15 20 29M20 23Q35 21 35 9Q23 9 20 23M20 15Q12 9 20 2Q28 9 20 15M11 36H29"/></svg><span id="brandName">Family Atlas</span></a><nav aria-label="Main"></nav><div class="utility"><button id="findAnything" aria-label="Quick find" aria-keyshortcuts="/ Control+K Meta+K"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6"/></svg><span>Quick find</span><kbd>/</kbd></button><select id="theme" aria-label="Color mode"><option value="system">System</option><option value="day">Light</option><option value="night">Dark</option></select></div></div></header>
-<main id="main" tabindex="-1"></main><div id="favoriteStatus" class="save-feedback" role="status"></div><footer></footer>
+<div id="crumbs" aria-label="Breadcrumb"></div><main id="main" tabindex="-1"></main><div id="favoriteStatus" class="save-feedback" role="status"></div><footer></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="land" fill-rule="evenodd" d="%%LAND%%"/></defs></svg>
 <script id="worldHistory" type="application/json">%%WORLD%%</script>
 <script id="jurisdictions" type="application/json">%%JURIS%%</script>
@@ -423,14 +433,14 @@ function assets(p){
  const cited=rows.flatMap(row=>row.citations||[]).map(c=>sources.get(c.source));
  return unique([...reverseFiles.get(p.id),...[...rows,...cited].flatMap(row=>row.media||[]).map(id=>media.get(id))]);
 }
-const portrait=p=>[...reverseFiles.get(p.id),...(p.media||[]).map(id=>media.get(id))].find(a=>a?.href&&a.image&&a.kind==='photo');
+const portrait=p=>[media.get(p.portrait),...reverseFiles.get(p.id),...(p.media||[]).map(id=>media.get(id))].find(a=>a?.href&&a.image&&(a.kind==='portrait'||a.portrait===true||a.portrait===p.id||p.portrait===a.id));
 function avatar(p,big=false){
  const a=portrait(p),css='avatar'+(big?' large':'');
  return a?'<img class="'+css+'" src="'+esc(a.href)+'" alt="">':'<span class="'+css+'">'+esc(name(p).split(/\s+/).slice(0,2).map(s=>s[0]).join(''))+'</span>';
 }
 const url=(p,view='person')=>'#'+view+'/'+p.id;
-const chip=(p,role='')=>'<a class="chip" href="'+url(p)+'">'+avatar(p)+'<span><strong>'+esc(name(p))+'</strong><small>'+esc([role,years(p),p.id].filter(Boolean).join(' · '))+'</small></span></a>';
-const card=(p,root,role,side='')=>p?'<a class="card '+(root?'root':side)+'" href="'+url(p)+'">'+avatar(p)+'<span><small class="role">'+role+'</small><strong>'+esc(name(p))+'</strong><small>'+esc(years(p)||p.id)+'</small></span></a>':'<span class="card unknown">Unknown</span>';
+const chip=(p,role='')=>'<a class="chip" href="'+url(p)+'">'+avatar(p)+'<span><strong>'+esc(name(p))+'</strong><small>'+esc([role,years(p)].filter(Boolean).join(' · '))+'</small></span></a>';
+const card=(p,root,role,side='')=>p?'<a class="card '+(root?'root':side)+'" href="'+url(p)+'">'+avatar(p)+'<span><small class="role">'+role+'</small><strong>'+esc(name(p))+'</strong><small>'+esc(years(p))+'</small></span></a>':'<span class="card unknown">Unknown</span>';
 const grid=a=>'<div class="grid">'+a.join('')+'</div>';
 const favoriteKey='family-atlas:favorites:v1:'+JSON.stringify([data.title||'',data.focus]);
 let favoritesPersist=true;
@@ -465,11 +475,24 @@ function toggleFavorite(id,opener){
 function favoritesPage(){
  main.innerHTML=heading('Your favorites','Keep the people you want to revisit in one place.')+'<p class="sub">'+(favoritesPersist?'Favorites stay in this browser on this device. They are not shared with other visitors.':'Browser storage is unavailable. Favorites will last for this visit.')+'</p><a class="btn" href="#people">Find more people</a><div id="favoritePeople" class="favorite-section">'+favoriteList()+'</div>';
 }
+function recall(key){
+ try{return window.localStorage.getItem(favoriteKey+':'+key)}catch{return null}
+}
+function remember(key,value){
+ try{window.localStorage.setItem(favoriteKey+':'+key,value)}catch{}
+}
+const previousVisit=recall('visit');
+remember('visit',new Date().toISOString().slice(0,10));
 function home(){
+ const last=people.get(recall('person'));
+ const changes=(data.research?.changes||[]).filter(row=>previousVisit&&row.date>previousVisit);
  const start=people.get(data.focus),featured=unique([start,...related(start).map(([p])=>p)]).slice(0,4);
  const photographs=data.media.filter(a=>a.image&&a.href).slice(0,3),now=new Date().getMonth()+1;
  const month=datedEvents().filter(r=>r.on.m===now).sort(calendarOrder).slice(0,4);
  main.innerHTML='<section class="welcome"><div><h1>'+esc(data.title||'Our family archive')+'</h1><p class="welcome-copy">Start with '+esc(name(start))+', follow a family branch, or choose a year and see who was living.</p><div class="actions"><a class="btn primary" href="'+url(start,'tree')+'">Explore the family tree</a><a class="btn" href="#people">Find a person</a></div></div><div class="welcome-person">'+avatar(start,true)+'<div><span class="sub">A place to begin</span><h2>'+linkPerson(start)+'</h2><p>'+esc(years(start))+'</p><a href="'+url(start)+'">Read '+esc(name(start).split(' ')[0])+"’s story</a></div></div></section>"+
+ (last?'<p>Continue reading about '+linkPerson(last)+'</p>':'')+
+ '<details class="entry"><summary>Start here</summary><ol><li>Read '+linkPerson(start)+' and select a numbered citation to see the source.</li><li>Choose a relative in the <a href="'+url(start,'tree')+'">tree</a> to open their story.</li><li>Drag the year slider below to see who lived at the same time.</li></ol></details>'+
+ (changes.length?'<details class="entry"><summary>New since your last visit</summary>'+changes.map(row=>'<p>'+esc([row.date,row.person,row.field,row.after].filter(Boolean).join(' · '))+'</p>').join('')+'</details>':'')+
  '<section class="home-section"><h2>Lives side by side</h2><p class="sub">Drag across the chart to move through time.</p>'+lifelineChart(start,'near',true)+'</section>'+
  '<section class="home-section"><div class="row"><h2>A few lives to explore</h2><a href="#people">Browse everyone</a></div>'+grid(featured.map(p=>personTile(p,p===start?'Start here':related(start).find(([q])=>q===p)[1].split(' · ')[0]+' of '+name(start).split(' ')[0])))+'</section>'+
  (month.length?'<section class="home-section"><div class="row"><h2>'+monthNames[now-1]+' in the family</h2><a href="#calendar">See the whole year</a></div><ul class="day-list">'+month.map(dayRow).join('')+'</ul></section>':'')+
@@ -720,7 +743,7 @@ for(const plan of data.research?.gaps||[])indexRow(plan,[people.get(plan.person)
 for(const f of data.families){
  const pair=parents(f).filter(Boolean);
  indexRow(f,unique([...pair,...kids(f)]),'Family '+f.id);
- logEvents(f,pair.length?pair:kids(f));
+ logEvents({...f,events:(f.events||[]).map(e=>e.citations?.length?e:{...e,citations:f.citations})},pair.length?pair:kids(f));
 }
 for(const a of media.values())indexRow(a,(a.people||[]).map(id=>people.get(id)),a.title||a.id);
 records.sort((a,b)=>yearOf(a.e)-yearOf(b.e));
@@ -737,7 +760,7 @@ function chronology(rows,compact=false,p=null,here=''){
 let timelineMode='stories';
 function eventStory(row){
  const {e,who,label}=row,names=who.map(name).join(' and ');
- const action={BIRT:'was born',DEAT:'died',BURI:'was buried',BAPM:'was baptized',RESI:'was recorded living',CENS:'appears in a census',MARR:who.length>1?'were married':'has a recorded marriage'}[e.tag]||'has a recorded '+label.toLowerCase()+' event';
+ const action={BIRT:'was born',DEAT:'died',BURI:'was buried',BAPM:'was baptized',RESI:'lived',CENS:'appears in a census',MARR:who.length>1?'were married':'has a recorded marriage'}[e.tag]||'has a recorded '+label.toLowerCase()+' event';
  const text=names+' '+action+(e.place?' in '+e.place:'')+(e.date?' ('+showDate(e.date)+').':'.')+' '+((e.notes||[]).join(' ')||((e.citations||[]).length||(e.media||[]).length?'Explore the linked source to read this entry in context.':isPublic?'':'No source image or citation has been linked to this event yet.'));
  return {date:e.date,title:label+(e.place?' in '+e.place:''),text,people:who.map(p=>p.id),media:e.media||[],citations:e.citations||[],kind:label};
 }
@@ -767,11 +790,17 @@ function sourceLink(s){
 function library(id){
  const linked=new Map(data.media.map(a=>[a,[]]));if(!id)for(const p of people.values())for(const item of assets(p))linked.get(item).push(p);
  const list=id?[sources.get(id)].filter(Boolean):data.sources;
+ const groups=new Map();
+ for(const source of list){
+  const group=source.repository||source.collection||source.publisher||source.type||'Other sources';
+  if(!groups.has(group))groups.set(group,[]);
+  groups.get(group).push(source);
+ }
  main.innerHTML=heading('Sources & documents',sources.size+(sources.size===1?' source · ':' sources · ')+media.size+(media.size===1?' media record · ':' media records · ')+data.media.filter(m=>!m.href).length+' unavailable')+
  (id?'<a href="#sources">All sources</a>':'')+
- (list.map(s=>'<article class="entry"><div class="label">'+esc(s.id)+'</div><h2>'+esc(s.title||s.id)+'</h2><p>'+esc([s.author,s.publisher,s.publication,s.repository].filter(Boolean).join(' · '))+'</p>'+sourceLink(s)+'<div class="notes">'+esc((s.notes||[]).join('\n'))+'</div>'+
+ ([...groups].map(([group,items])=>'<details class="entry" '+(id?'open':'')+'><summary>'+esc(group)+' ('+items.length+')</summary>'+items.map(s=>'<article class="entry"><h2><a href="#sources/'+s.id+'">'+esc(s.title||s.id)+'</a></h2><p>'+esc([s.author,s.publisher,s.publication,s.repository].filter(Boolean).join(' · '))+'</p>'+sourceLink(s)+'<div class="notes">'+esc((s.notes||[]).join('\n'))+'</div>'+
  (refs.get(s.id).map(x=>'<p>'+x.who.map(linkPerson).join(', ')+' · '+esc([x.label,x.page].filter(Boolean).join(' · '))+'</p>').join('')||'<p>No indexed citations.</p>')+
- (s.media||[]).map(k=>fileTile(media.get(k))).join('')+'</article>').join('')||'<p>No matching sources.</p>')+
+ (s.media||[]).map(k=>fileTile(media.get(k))).join('')+'</article>').join('')+'</details>').join('')||'<p>No matching sources.</p>')+
  (!id?'<h2>Photos &amp; documents</h2>'+grid(data.media.map(a=>fileTile(a, linked.get(a) ))):'');
 }
 const isPDF=a=>/\.pdf(?:$|[?#])/i.test(a.href||'');
@@ -800,7 +829,7 @@ function noteBook(){
 function narrative(p,notes=noteBook()){
  const full=esc(name(p)),first=esc(name(p).split(' ')[0]),rows=life(p);
  const birth=rows.find(r=>r.e.tag==='BIRT'),death=rows.find(r=>r.e.tag==='DEAT');
- const detail=e=>(e.place?' in '+placeLink(e.place):'')+(e.date?(/^\d{4}$/.test(e.date)?' in '+esc(e.date):' ('+esc(showDate(e.date))+')'):'');
+ const detail=e=>(e.place?' in '+placeLink(e.place):'')+(e.date?(/^\d{4}$/.test(e.date)?' in '+esc(e.date):/^\d{1,2} [A-Z]{3} /.test(e.date)?' on '+esc(showDate(e.date)):' ('+esc(showDate(e.date))+')'):'');
  const paragraph=(text,items=[])=>'<p>'+text+notes.marks(items)+'</p>';
  let story='';
  story+=birth?paragraph(full+' was born'+detail(birth.e)+'.',[birth.e]):paragraph('The surviving records introduce us to '+full+', although a birth date has not yet been recorded here.');
@@ -818,7 +847,7 @@ function narrative(p,notes=noteBook()){
   const text=group.map(({e,who,label},j)=>{
    const others=who.filter(q=>q!==p).map(linkPerson).join(' and ');
    const subject=first;
-   const verb={RESI:'was recorded living',CENS:'was listed in a census',MARR:others?'married '+others:'had a recorded marriage',DIV:'had a recorded divorce',IMMI:'had a recorded immigration event',EMIG:'had a recorded emigration event',BAPM:'was baptized',OCCU:'was recorded with the occupation '+esc(e.value||'unspecified'),EDUC:'had a recorded education entry',MILI:'had a recorded military service entry'}[e.tag]||'appears in a record for '+esc(label.toLowerCase())+(e.value?' described as '+esc(e.value):'');
+   const verb={RESI:'was recorded living',CENS:'was listed in a census',MARR:others?'married '+others:'had a recorded marriage',DIV:'had a recorded divorce',IMMI:'had a recorded immigration event',EMIG:'had a recorded emigration event',BAPM:'was baptized',OCCU:e.value?'had a listed occupation of '+esc(e.value):'appears in an employment record',EDUC:'had a recorded education entry',MILI:'had a recorded military service entry'}[e.tag]||'appears in a record for '+esc(label.toLowerCase())+(e.value?' described as '+esc(e.value):'');
    return subject+' '+verb+detail(e)+'.';
   }).join(' ');
   story+=paragraph(text,group.map(r=>r.e));
@@ -856,15 +885,15 @@ function artifactCaption(a){
  const title=a.title||a.id;
  return [title,a.date&&!String(title).includes(a.date)?a.date:null,a.reference,a.imageNumber?'Image '+a.imageNumber:''].filter(Boolean).join(' · ');
 }
-function artifactInfo(a){
+function artifactInfo(a,showTranscript=true){
  const who=artifactPeople(a),personIds=new Set(who.map(p=>p.id)),sourceIds=new Set((a.citations||[]).map(c=>c.source));
  const related=unique([...(a.relatedMedia||[]).map(id=>media.get(id)),...data.media.filter(item=>item!==a&&(artifactPeople(item).some(p=>personIds.has(p.id))||(item.citations||[]).some(c=>sourceIds.has(c.source))))]).filter(item=>item!==a).slice(0,8);
  const fields=[['Date',a.date],['Archive reference',a.reference],['Image number',a.imageNumber],['Credit',a.credit]];
- return '<h2>About this record</h2><p class="notes">'+esc(a.summary||a.description||'No summary has been supplied for this record.')+'</p><dl class="artifact-meta">'+fields.map(([label,value])=>'<dt>'+label+'</dt><dd>'+esc(value||'Not recorded')+'</dd>').join('')+'</dl>'+
+ return (showTranscript?'<details open><summary>Transcription</summary><p class="notes">'+esc(a.transcript||'No transcription supplied.')+'</p><small>Uncertain readings retain markers such as [?] and [illegible].</small></details>':'')+'<h2>About this record</h2><p class="notes">'+esc(a.summary||a.description||'No summary has been supplied for this record.')+'</p><dl class="artifact-meta">'+fields.map(([label,value])=>'<dt>'+label+'</dt><dd>'+esc(value||'Not recorded')+'</dd>').join('')+'</dl>'+
  '<h3>Key facts</h3>'+((a.keyFacts||[]).length?'<ul>'+a.keyFacts.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>':'<p class="sub">No extracted facts supplied. Review the source before drawing a conclusion.</p>')+
  '<h3>People in this record</h3>'+(who.length?who.map(linkPerson).join(', '):'<p class="sub">No people have been linked yet.</p>')+
  '<h3>Sources</h3>'+((a.citations||[]).length?citations(a):'<p class="sub">No source citation supplied.</p>')+
- '<details open><summary>Transcription</summary><p class="notes">'+esc(a.transcript||'No transcription supplied.')+'</p><small>Uncertain readings retain markers such as [?] and [illegible].</small></details><details><summary>Translation</summary><p class="notes">'+esc(a.translation||'No translation supplied.')+'</p></details>'+
+ '<details><summary>Translation</summary><p class="notes">'+esc(a.translation||'No translation supplied.')+'</p></details>'+
  '<h3>Related documents</h3><p class="sub">Supplied links, shared people or shared citations connect these items. A connection does not establish independent evidence. Up to eight items shown.</p>'+(related.length?related.map(item=>'<button data-artifact="'+item.id+'">'+esc(item.title||item.id)+'</button>').join(''):'<p class="sub">No related documents linked.</p>');
 }
 let artifactOpener=null;
@@ -915,7 +944,7 @@ function viewer(id){
 function documentViewer(id){
  const a=media.get(id);if(!a)return;
  const pdf=isPDF(a)&&a.href,dlg=$('#lightbox');let zoom=100,page=1;dlg.classList.remove('wide');
- dlg.innerHTML='<div class="row pad"><strong>'+esc(artifactCaption(a))+'</strong><button id="closeDoc">Close</button></div><div class="actions pad"><button id="docLess" aria-label="Zoom out document">−</button><output id="docRatio" aria-live="polite">100%</output><button id="docMore" aria-label="Zoom in document">+</button><button id="docFit">Fit document</button>'+(pdf?'<label>Page <input id="docPage" type="number" min="1" step="1" value="1" inputmode="numeric"></label>':'')+(a.href?'<a href="'+esc(a.href)+'" target="_blank" rel="noopener">Open original</a>':'')+'</div><div class="artifact-layout"><div class="document-stage">'+(pdf?'<p class="pad sub">Use the PDF toolbar to browse all pages. If the embedded preview is unavailable, open the original in your browser’s PDF reader.</p><iframe class="document-reader" title="'+esc(a.title||a.id)+'"></iframe>':'<div class="document-text notes" tabindex="0">'+esc(a.transcript||'No transcript is available for this document.')+'</div>')+'</div><aside class="artifact-info">'+artifactInfo(a)+'</aside></div>';
+ dlg.innerHTML='<div class="row pad"><strong>'+esc(artifactCaption(a))+'</strong><button id="closeDoc">Close</button></div><div class="actions pad"><button id="docLess" aria-label="Zoom out document">−</button><output id="docRatio" aria-live="polite">100%</output><button id="docMore" aria-label="Zoom in document">+</button><button id="docFit">Fit document</button>'+(pdf?'<label>Page <input id="docPage" type="number" min="1" step="1" value="1" inputmode="numeric"></label>':'')+(a.href?'<a href="'+esc(a.href)+'" target="_blank" rel="noopener">Open original</a>':'')+'</div><div class="artifact-layout"><div class="document-stage">'+(pdf?'<p class="pad sub">Use the PDF toolbar to browse all pages. If the embedded preview is unavailable, open the original in your browser’s PDF reader.</p><iframe class="document-reader" title="'+esc(a.title||a.id)+'"></iframe>':'<div class="document-text notes" tabindex="0">'+esc(a.transcript||'No transcript is available for this document.')+'</div>')+'</div><aside class="artifact-info">'+artifactInfo(a,!!pdf)+'</aside></div>';
  dlg.onkeydown=null;
  function show(){
   $('#docRatio').textContent=zoom+'%';
@@ -1097,19 +1126,23 @@ function booklet(p){
 }
 
 function profile(p){
+ remember('person',p.id);
+ const index=data.people.indexOf(p);
+ const neighbor=(q,label)=>q?'<a href="'+url(q)+'">'+label+' · '+esc(name(q))+'</a>':'';
  const notes=noteBook(),told=narrative(p,notes),homes=places(p),files=assets(p),rows=life(p),documents=!isPublic||files.length;
  const sections=[['story','Story'],['facts','Facts'],['family','Family'],['timeline','Timeline'],...(homes.length||!isPublic?[['homes','Residences']]:[]),...(documents?[['records','Photos & documents']]:[])];
  const section=(id,title,body)=>'<section class="section" id="section-'+id+'" tabindex="-1"><h2>'+title+'</h2>'+body+'</section>';
- main.innerHTML='<div class="person-head">'+avatar(p,true)+'<div><p class="eyebrow">Person · '+p.id+'</p><h1>'+esc(name(p))+'</h1><p class="sub">'+esc(years(p)||'Dates not recorded')+'</p>'+relationshipBadge(p)+placeTrail(p)+'</div></div>'+lifeStrip(p)+
+ main.innerHTML='<div class="person-head">'+avatar(p,true)+'<div><h1>'+esc(name(p))+'</h1><p class="sub">'+esc(years(p)||'Dates not recorded')+'</p>'+relationshipBadge(p)+placeTrail(p)+'</div></div>'+lifeStrip(p)+
  '<div class="actions"><a class="btn primary" href="'+url(p,'tree')+'">Center tree here</a>'+favoriteButton(p)+'<a class="btn" href="'+url(p,'lifelines')+'">Lifelines</a><a class="btn" href="'+url(p,'booklet')+'">Personal booklet</a><button id="shareLife">Copy page link</button><span id="shareStatus" role="status"></span></div>'+
  '<details class="more-tools"><summary>More views of this life</summary><div class="actions"><a class="btn" href="'+url(p,'fan')+'">Fan</a><a class="btn" href="'+url(p,'map')+'">Map residences</a><a class="btn" href="'+url(p,'migration')+'">Migration</a><a class="btn" href="'+url(p,'figures')+'">Family figures</a><a class="btn" href="#connections/'+p.id+'">Kinship chart</a>'+(isPublic?'':'<a class="btn" href="#gaps/'+p.id+'">Generation gaps</a>')+'<a class="btn" href="#book">Family book</a><button id="printLife">Print profile</button></div></details>'+
  '<div class="jump" role="group" aria-label="Sections on this page">'+sections.map(([id,title])=>'<button data-jump="'+id+'">'+esc(title)+'</button>').join('')+'</div>'+
  '<div class="life-columns"><div id="section-story" tabindex="-1" class="section">'+told+chapters(p.stories)+'</div>'+
- section('facts','Facts',factSheet(p,notes)+(isPublic?'':'<p>Research stage '+progressBadge(p)+'</p>'+coverage(p)))+'</div>'+
+ section('facts','Facts',factSheet(p,notes)+(isPublic?'':coverage(p)))+'</div>'+
  section('family','Family',kinGroups(p))+
  section('timeline','Life timeline',chronology(rows,false,p))+
  (homes.length||!isPublic?section('homes','Residences',homes.map(e=>'<div class="entry">'+linkPlace(e.place)+' '+esc(showDate(e.date))+citations(e)+'</div>').join('')||'<p>No documented residences yet.</p>'):'')+
  (documents?section('records','Photos &amp; documents · '+files.length,files.length?grid(files.map(a=>fileTile(a))):'<p>No linked files yet.</p>'):'');
+ main.innerHTML+='<div class="row">'+neighbor(data.people[index-1],'Previous')+neighbor(data.people[index+1],'Next')+'</div>';
  $('#printLife').onclick=()=>window.print();
  $('#shareLife').onclick=async()=>{
   try{await navigator.clipboard.writeText(location.href);$('#shareStatus').textContent=location.protocol==='file:'?'Local file link copied. Publish the site to share with others.':'Page link copied.'}
@@ -1222,7 +1255,7 @@ function atlas(person,layer='RESI',branch='',year=0,playing=false,heat=false,dua
  const events=scope.filter(a=>migrating?['BIRT','RESI','CENS','EMIG','IMMI','DEAT'].includes(a.e.tag):layer==='*'||a.e.tag===layer);
  const times=unique(events.map(a=>boundaryDay(a.e.date)).filter(Boolean).map(d=>Math.floor(d/10000))).sort((a,b)=>a-b);
  const rows=year?events.filter(a=>Math.floor(boundaryDay(a.e.date)/10000)===year):events;
- const navigatorBar='<div class="era-panel"><label '+(person?'hidden':'')+'>Ancestor branch<select id="side"><option value="">All branches</option>'+options.map(q=>'<option value="'+q.id+'" '+(branch===q.id?'selected':'')+'>'+esc(name(q)+' · '+q.id)+'</option>').join('')+'</select></label><label>Record year · '+(year||'All')+'<input aria-label="Record year" id="yearTrack" type="range" min="0" max="'+times.length+'" value="'+(times.indexOf(year)+1)+'"></label><button id="runYears" '+(!times.length?'disabled':'')+'>'+(playing?'Pause years':'Play years')+'</button><button id="allYears">All years</button><label><input type="checkbox" id="density" '+(heat?'checked':'')+'> Record density</label><label><input type="checkbox" id="split" '+(dual?'checked':'')+'> Then &amp; now</label><small>Recorded events only. No residence inferred between dates.</small></div>';
+ const navigatorBar='<div class="era-panel"><label>Follow one person<select id="followPerson"><option value="">Everyone</option>'+data.people.map(q=>'<option value="'+q.id+'" '+(person===q?'selected':'')+'>'+esc(name(q))+'</option>').join('')+'</select></label><label '+(person?'hidden':'')+'>Ancestor branch<select id="side"><option value="">All branches</option>'+options.map(q=>'<option value="'+q.id+'" '+(branch===q.id?'selected':'')+'>'+esc(name(q)+' · '+q.id)+'</option>').join('')+'</select></label><label>Record year · '+(year||'All')+'<input aria-label="Record year" id="yearTrack" type="range" min="0" max="'+times.length+'" value="'+(times.indexOf(year)+1)+'"></label><button id="runYears" '+(!times.length?'disabled':'')+'>'+(playing?'Pause years':'Play years')+'</button><button id="allYears">All years</button><label><input type="checkbox" id="density" '+(heat?'checked':'')+'> Record density</label><label><input type="checkbox" id="split" '+(dual?'checked':'')+'> Then &amp; now</label><small>Recorded events only. No residence inferred between dates.</small></div>';
  const route=person&&!year&&!branch?(migrating?migrationStops(person):layer==='RESI'?stopsFor(person):[]):[];
  const stops=route.length>1?route:[];
  const travel=events.map(a=>a.e).filter(e=>['IMMI','EMIG','MILI','RESI'].includes(e.tag)&&boundaryDay(e.date)&&Number.isFinite(e.lat)).sort((a,b)=>boundaryDay(a.date)-boundaryDay(b.date));
@@ -1430,6 +1463,7 @@ function atlas(person,layer='RESI',branch='',year=0,playing=false,heat=false,dua
  function stepYear(y,play){
   atlas(person,layer,branch,y,play,heat,dual);
  }
+ $('#followPerson').onchange=e=>{location.hash='#map'+(e.target.value?'/'+e.target.value:'')};
  $('#side').onchange=e=>atlas(person,layer,e.target.value,0,false,heat,dual);
  $('#yearTrack').onchange=e=>{stepYear(times[+e.target.value-1]||0,false);$('#yearTrack').focus({preventScroll:true})};
  $('#allYears').onclick=()=>stepYear(0,false);
@@ -1528,7 +1562,8 @@ function relationship(p,root=people.get(data.focus)){
 }
 function relationshipBadge(p){
  const root=people.get(data.focus);
- return '<p class="relationship-label">'+esc(relationship(p))+(p===root?' in this archive':' relative to '+esc(name(root)))+'</p><small>Nearest recorded connection to the archive’s starting person. Other connections may exist; parentage types can be unspecified.</small>';
+ if(p===root)return '';
+ return '<p class="relationship-label">'+esc(relationship(p))+(p===root?' in this archive':' relative to '+esc(name(root)))+'</p>';
 }
 function kin(a,b){
  const left=paths(a),right=paths(b),shared=[...left.keys()].filter(q=>right.has(q)).sort((p,q)=>left.get(p).length+right.get(p).length-left.get(q).length-right.get(q).length);
@@ -1779,7 +1814,7 @@ function lifelineChart(root,scope,compact=false){
   return '<div class="life-row" data-life="'+p.id+'"><a class="life-name" href="'+url(p)+'">'+esc(name(p))+'</a><div class="life-track"><span class="life-bar side-'+side+(range.born===null?' from-open':'')+(range.died===null?' to-open':'')+'" style="left:'+left.toFixed(2)+'%;width:'+width.toFixed(2)+'%" title="'+esc(name(p)+' · '+spanText(range))+'"></span>'+dots.map(({e,label})=>'<span class="life-dot" style="left:'+scale.at(yearOf(e)).toFixed(2)+'%" title="'+esc([label,showDate(e.date),e.place].filter(Boolean).join(' · '))+'"></span>').join('')+'<span class="life-age" hidden></span></div></div>';
  };
  const parentsHere=['a','b'].map((side,i)=>used.has(side)?'<span><i class="side-'+side+'"></i>'+(i?'Second':'First')+' parent’s line'+(()=>{const q=rows.find(r=>r.gen===1&&r.side===side);return q?' ('+esc(name(q.p))+')':''})()+'</span>':'').join('');
- return '<section class="lifelines" data-root="'+root.id+'" data-scope="'+scope+'"><div class="life-head"><div><p class="life-now" id="lifeNow"></p><p id="lifeCount" role="status"></p></div><div class="actions"><button id="lifePlay">Play the years</button>'+(compact?'<a class="btn" href="'+url(root,'lifelines')+'">Open all lifelines</a>':'')+'</div></div>'+
+ return '<section class="lifelines" data-root="'+root.id+'" data-scope="'+scope+'"><div class="life-head"><div><p class="life-now" id="lifeNow"></p><p id="lifeCount" role="status"></p></div><div class="actions"><button id="lifePlay">Play the years</button><button id="copyYear">Copy year link</button><span id="yearStatus" role="status"></span>'+(compact?'<a class="btn" href="'+url(root,'lifelines')+'">Open all lifelines</a>':'')+'</div></div>'+
  '<div class="life-chart">'+groups.map(g=>'<p class="life-group">'+esc(g.title)+'</p>'+g.rows.map(row).join('')).join('')+'<div class="life-cursor"></div></div>'+
  '<div class="life-axis"><div aria-hidden="true">'+scale.ticks.map(y=>'<span style="left:'+scale.at(y)+'%">'+y+'</span>').join('')+'</div></div>'+
  '<div class="life-scrub"><label for="lifeRange">Choose a year</label><input id="lifeRange" type="range" min="'+scale.low+'" max="'+scale.high+'" step="1"></div>'+
@@ -1815,6 +1850,11 @@ function bindLifelines(){
   }
  }
  const stop=()=>{clearInterval(ticker);ticker=null;play.textContent='Play the years'};
+ $('#copyYear').onclick=async()=>{
+  const link=location.href.split('#')[0]+'#lifelines/'+box.dataset.root+'/'+lifeYear+'/'+box.dataset.scope;
+  try{await navigator.clipboard.writeText(link);$('#yearStatus').textContent='Year link copied.'}
+  catch{$('#yearStatus').textContent=link}
+ };
  slider.oninput=()=>{if(ticker)stop();set(+slider.value)};
  play.onclick=()=>{
   if(ticker){stop();return}
@@ -1832,9 +1872,11 @@ function bindLifelines(){
 }
 function lifelines(p,year){
  if(/^\d{1,4}$/.test(year||''))lifeYear=+year;
+ const requested=location.hash.split('/')[3];
+ if(year&&['all','line','near'].includes(requested))lifeScope=requested;
  const scope=lifeScope||(data.people.length<=80?'all':'line');
  main.innerHTML=heading('Lifelines','Every dated life on one line of time. Drag across the chart, or use the slider, to see who was living in a given year.')+
- '<div class="actions"><label>Center on <select id="lifeRoot">'+data.people.slice().sort((a,b)=>name(a).localeCompare(name(b))).map(q=>'<option value="'+q.id+'" '+(q===p?'selected':'')+'>'+esc(name(q))+'</option>').join('')+'</select></label><label>Show <select id="lifeScope"><option value="line">Ancestors and descendants</option><option value="all">Everyone</option></select></label></div>'+lifelineChart(p,scope)+
+ '<div class="actions"><label>Center on <select id="lifeRoot">'+data.people.slice().sort((a,b)=>name(a).localeCompare(name(b))).map(q=>'<option value="'+q.id+'" '+(q===p?'selected':'')+'>'+esc(name(q))+'</option>').join('')+'</select></label><label>Show <select id="lifeScope"><option value="near">Close family</option><option value="line">Ancestors and descendants</option><option value="all">Everyone</option></select></label></div>'+lifelineChart(p,scope)+
  '<p class="sub">Ages are the birthday reached in that year. Living means the year falls between recorded dates. An open end is not evidence that someone was alive or had died.</p>';
  $('#lifeScope').value=scope;
  $('#lifeScope').onchange=e=>{lifeScope=e.target.value;lifelines(p)};
@@ -1929,7 +1971,14 @@ function exploreCards(only){
  ].filter(c=>!only||only.includes(c[2]));
  return '<div class="explore-grid">'+cards.map(([ico,href,title,text,fact])=>'<a href="'+href+'">'+icon(ico)+'<strong>'+title+'</strong><span>'+text+'</span>'+(fact?'<em>'+esc(fact)+'</em>':'')+'</a>').join('')+'</div>';
 }
-function explore(){main.innerHTML=heading('Explore the family','Different ways into the same records.')+'<div class="section">'+exploreCards()+'</div>'}
+function explore(){main.innerHTML=heading('Explore the family','Different ways into the same records.')+
+ '<div class="actions"><a class="btn" href="#favorites">Favorites</a>'+(sources.size||media.size?'<a class="btn" href="#sources">Sources</a>':'')+(isPublic?'':'<a class="btn" href="#desk">Research</a>')+'</div>'+'<fieldset class="entry"><legend>Reading preferences</legend><label><input type="checkbox" id="largeText"> Larger text</label> <label><input type="checkbox" id="contrast"> High contrast</label></fieldset><div class="section">'+exploreCards()+'</div>';
+ for(const key of ['largeText','contrast']){
+  const box=$('#'+key);
+  box.checked=recall(key)==='yes';
+  box.onchange=()=>{remember(key,box.checked?'yes':'no');document.documentElement.classList.toggle(key,box.checked)};
+ }
+}
 function bars(rows){
  const top=Math.max(1,...rows.map(r=>r[1]));
  return '<div class="bars">'+rows.map(([label,n])=>'<span>'+esc(label)+'</span><div><i style="width:'+(n/top*100).toFixed(1)+'%"'+(n?'':' hidden')+'></i>'+n+'</div>').join('')+'</div>';
@@ -1950,7 +1999,7 @@ function lifeCharts(){
 function placeTrail(p){
  const stops=[];
  for(const {e} of life(p))if(e.place&&Number.isFinite(yearOf(e))&&(!stops.length||placeName(stops.at(-1).place)!==placeName(e.place)))stops.push(e);
- return stops.length?'<ol class="trail" aria-label="Places in date order">'+stops.map(e=>'<li><a href="'+esc(placeUrl(e.place))+'">'+esc(placeName(e.place))+' <small style="display:inline">'+yearOf(e)+'</small></a></li>').join('')+'</ol>':'';
+ return stops.length?'<ol class="trail" aria-label="Places in date order">'+stops.map(e=>'<li><a href="'+esc(placeUrl(e.place))+'">'+esc(placeName(e.place))+(['BIRT','DEAT'].includes(e.tag)?'':' <small style="display:inline">'+yearOf(e)+'</small>')+'</a></li>').join('')+'</ol>':'';
 }
 function lifeStrip(p){
  const range=lifeRange(p);
@@ -1958,7 +2007,7 @@ function lifeStrip(p){
  return '<div class="strip" role="group" aria-label="Events across this life">'+life(p).map((r,i)=>[r,i]).filter(([r])=>yearOf(r.e)>=range.start&&yearOf(r.e)<=range.end).map(([{e,label},i])=>{
   const text=[label,showDate(e.date),ageAt(p,e)].filter(Boolean).join(', ');
   return '<button data-moment="'+i+'" style="left:'+((yearOf(e)-range.start)/(range.end-range.start)*100).toFixed(2)+'%" title="'+esc(text)+'" aria-label="'+esc(text)+'"></button>';
- }).join('')+'<span>'+(range.born??'First recorded '+range.start)+'</span><span>'+(range.died??'Last recorded '+range.end)+'</span></div>';
+ }).join('')+'</div>';
 }
 function factSheet(p,notes=noteBook()){
  const showLinks=!isPublic&&sources.size>0;
@@ -2061,6 +2110,7 @@ document.onkeydown=e=>{
  if((e.key==='k'&&(e.metaKey||e.ctrlKey)&&!e.altKey)||(e.key==='/'&&!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey)){e.preventDefault();openFinder()}
 };
 
+for(const key of ['largeText','contrast'])document.documentElement?.classList.toggle(key,recall(key)==='yes');
 const systemTheme=window.matchMedia?.('(prefers-color-scheme: dark)');
 function theme(){
  const pref=$('#theme').value;
@@ -2080,7 +2130,11 @@ function render(){
  if(view!=='tree'&&view!=='fan')selected=focus;
  const p=focus;
  const within={person:'people',fan:'tree',families:'tree',gaps:'desk',workshop:'desk',migration:'map','map-at':'map',lifelines:'explore',places:'explore',place:'explore',names:'explore',calendar:'explore',figures:'explore',connections:'explore',book:'explore',booklet:'people'}[view]||view;
- $('nav').innerHTML=[['home','Home'],['tree','Tree'],['people','People'],['timeline','Timeline'],['map','Map'],['explore','Explore'],...(sources.size||media.size?[['sources','Sources']]:[]),['favorites','Favorites'],...(isPublic?[]:[['desk','Research']])].map(([v,t])=>'<a href="'+(v==='tree'?url(p,v):'#'+v)+'" '+(v===within?'aria-current="page"':'')+'>'+t+'</a>').join('');
+ $('nav').innerHTML=[['home','Home'],['tree','Tree'],['people','People'],['timeline','Timeline'],['map','Map'],['explore','More'],...(sources.size||media.size?[['sources','Sources']]:[]),['favorites','Favorites'],...(isPublic?[]:[['desk','Research']])].map(([v,t])=>'<a href="'+(v==='tree'?url(p,v):'#'+v)+'" '+(v===within?'aria-current="page"':'')+'>'+t+'</a>').join('');
+ const trail=[['#home','Home']];
+ if(view==='person')trail.push(['#people','People']);
+ if(view!=='home')trail.push(['',view==='person'?name(p):view==='map-at'?'Map':view[0].toUpperCase()+view.slice(1)]);
+ $('#crumbs').innerHTML=trail.length===1?'':trail.map(([href,text])=>href?'<a href="'+href+'">'+esc(text)+'</a>':'<span aria-current="page">'+esc(text)+'</span>').join(' <span aria-hidden="true">/</span> ');
  const current=$('nav [aria-current]');if(current?.offsetParent)$('nav').scrollLeft=current.offsetLeft-$('nav').offsetLeft-60;
  document.title=({person:name(p),booklet:name(p),lifelines:'Lifelines',explore:'Explore',places:'Places',names:'Family names',calendar:'Through the year',timeline:'Timeline',map:'Map',people:'People',tree:'Family tree',fan:'Ancestor fan'}[view]||'')+(['person','booklet','lifelines','explore','places','names','calendar','timeline','map','people','tree','fan'].includes(view)?' · ':'')+(data.title||'Family atlas');
  window.scrollTo(0,0);
