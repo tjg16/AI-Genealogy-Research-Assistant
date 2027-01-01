@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 5.3.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 5.4.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Build a family tree you can explain, one record at a time.**
 
@@ -14,7 +14,9 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 
 [Export GEDCOM](#export-your-tree-as-gedcom) · [Explore the atlas](#explore-your-family-atlas) · [Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
 
-**New in 5.3.0** · [Shared provider limits](modules/AUTOMATION.md#shared-provider-limits) coordinate research across local projects. Online catalog searches enforce them automatically. Browser research uses the reservation helper and private checkpoints.
+**New in 5.4.0** · [Automatic browser pacing](modules/AUTOMATION.md#automatic-browser-pacing) for public pages and compatible Playwright tabs. The optional helper shares limits with catalog searches and switches to ready work during short waits. Other browsers retain the manual fallback.
+
+**New in 5.3.0** · [Shared provider limits](modules/AUTOMATION.md#shared-provider-limits) coordinate research across local projects. Online catalog searches enforce them automatically. The manual browser fallback uses reservations and private checkpoints.
 
 **New in 5.2.0** · [Choose one relevant collection](modules/SOURCE_ROUTING.md) from 201 sources. Use `--all` for the full list of candidates or `--skip ID` to exclude a source already checked.
 

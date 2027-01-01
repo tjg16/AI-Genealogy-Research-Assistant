@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.4.0 · 2027-01-01
+
+- Automatically reserve and finish supported browser visits with the optional Playwright helper. Use public HTTPS pages or source IDs, or wrap a single action in an authorized synchronous Playwright tab.
+- Work on another approved provider during short waits and resume pending visits within the wait budget. Stop for login, access restrictions and rate limits. Failed visits are never retried automatically.
+- Preserve v5.3.0 cooldowns and active reservations. Suppress repeated public page visits for 24 hours using local fingerprints. Check progress by task key without saving browser content in the limiter.
+- See [browser setup and limitations](https://github.com/tjg16/AI-Genealogy-Research-Assistant/blob/v5.4.0/modules/AUTOMATION.md#automatic-browser-pacing). The public reader handles static pages. Other browsers and standalone Markdown users still need manual pacing.
+
 ## 5.3.0 · 2027-01-01
 
 - Coordinate research across projects on one computer. Online searches and checks share one active reservation per provider, minimum delays and rolling hourly limits. Use `scripts/rate_limit.py` to inspect or tighten a provider’s limits.

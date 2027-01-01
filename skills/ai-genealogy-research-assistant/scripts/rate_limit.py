@@ -81,6 +81,9 @@ def transaction(host):
             db.execute('''CREATE TABLE IF NOT EXISTS requests (
                 token TEXT PRIMARY KEY, host TEXT, fingerprint TEXT, started REAL,
                 ended REAL, outcome TEXT)''')
+            # Preserve active reservations and cooldowns from 5.3 installations.
+            if 'target' not in {col['name'] for col in db.execute('PRAGMA table_info(requests)')}:
+                db.execute('ALTER TABLE requests ADD COLUMN target TEXT')
             db.execute('CREATE UNIQUE INDEX IF NOT EXISTS active ON requests(host) WHERE ended IS NULL')
             db.execute('CREATE INDEX IF NOT EXISTS recent ON requests(host,started)')
             db.execute('INSERT OR IGNORE INTO providers(host,salt) VALUES (?,?)',
@@ -93,7 +96,7 @@ def transaction(host):
         db.close()
 
 
-def reserve(host, work=None):
+def reserve(host, work=None, *, target=None):
     """Return status only when work is omitted. Commit the reservation before doing I/O."""
     host = provider(host)
     with transaction(host) as (db, row, now):
@@ -112,20 +115,23 @@ def reserve(host, work=None):
         until = max(row['until'], recent[0]['ended'] + spacing if recent else 0,
                     starts[hourly-1]+3600 if len(starts) >= hourly else 0)
         if until > now:
-            return dict(result, status='cooldown', retry=stamp(until))
+            return dict(result, status='cooldown', retry=stamp(until),
+                        reason='provider' if row['until'] > now else 'pacing')
         if work is None:
             return dict(result, status='ready')
         if not work.strip() or work == 'browser:':
             raise ValueError('Supply a stable, non-sensitive work key')
         fingerprint = hashlib.sha256((row['salt']+work).encode()).hexdigest()
-        prior = db.execute("""SELECT ended FROM requests WHERE host=? AND fingerprint=?
-                            AND outcome='ok' ORDER BY ended DESC LIMIT 1""", (host, fingerprint)).fetchone()
+        target_id = hashlib.sha256((row['salt']+target).encode()).hexdigest() if target else None
+        prior = db.execute("""SELECT ended FROM requests WHERE host=? AND (fingerprint=? OR target=?)
+                            AND outcome='ok' ORDER BY ended DESC LIMIT 1""",
+                           (host, fingerprint, target_id)).fetchone()
         if prior:
             return dict(result, status='duplicate', completed=stamp(prior['ended']),
                         retry=stamp(prior['ended']+86400))
         token = secrets.token_hex(16)
-        db.execute('INSERT INTO requests(token,host,fingerprint,started) VALUES (?,?,?,?)',
-                   (token,host,fingerprint,now))
+        db.execute('INSERT INTO requests(token,host,fingerprint,started,target) VALUES (?,?,?,?,?)',
+                   (token,host,fingerprint,now,target_id))
         return dict(result, status='reserved', token=token, used_after=len(starts)+1)
 
 
