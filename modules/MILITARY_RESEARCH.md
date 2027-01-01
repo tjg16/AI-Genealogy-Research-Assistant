@@ -11,6 +11,12 @@ Start with a precise question about identity, service, rank, unit, assignment, l
 5. Consult military and base newspapers, yearbooks, hometown announcements, award citations, draft registrations, pension or veterans records, casualty lists and cemetery files. Document the limitations of each.
 6. Search the National Personnel Records Center, NARA Catalog, service history offices, Fold3, state archives, Department of Veterans Affairs Nationwide Gravesite Locator, American Battle Monuments Commission and Defense POW/MIA Accounting Agency as relevant. Check access rules and losses by branch, series and period. If files are missing, seek alternate payroll, medical admission, finance or unit records where authorized.
 
+## US Civil War letters and diaries
+
+For Union and Confederate correspondence use [Billy Yank & Johnny Reb Letters](https://billyyankjohnnyreb.wordpress.com/2015/12/05/list-of-soldiers-letters/) (cwletters). Browse by the state the soldier served, which may differ from home or birthplace. Check separate listings for United States Colored Troops, Navy, Regulars, Marines and other federal units. Search for the writer, recipient, company and regiment. If the soldier is absent, check letters from others in the unit for the relevant dates.
+
+Cite the individual letter or diary entry, date, writer, recipient when known and transcription URL. Compare with the manuscript image when available. Separate the writer’s statements from editorial notes and verify individual service against muster rolls. A comrade’s account can establish unit context without placing a particular soldier at the scene.
+
 ## Decision rules
 
 - Registration is distinct from enlistment. Wartime service alone does not establish combat.

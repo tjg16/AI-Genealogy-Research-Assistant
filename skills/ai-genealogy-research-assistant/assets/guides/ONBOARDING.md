@@ -43,7 +43,7 @@ If two people fit, ask one distinguishing question, such as “Which town did th
 
 > Do you already have records, a family tree, or access to any relevant research sites or libraries? You can skip this and start with free sources.
 
-Examples include Ancestry, FamilySearch, Newspapers.com, Fold3, MyHeritage, Findmypast, GenealogyBank, local archives, historical societies, public and university libraries. Ask about DNA services only for an authorized genetics question. Preload likely sites in the [external browser](AUTOMATION.md) once relevant. Record confirmed capabilities separately from reported subscriptions.
+Examples include Ancestry, FamilySearch, Newspapers.com, Fold3, MyHeritage, Findmypast, GenealogyBank, local archives, historical societies, public and university libraries. Ask about DNA services only for an authorized genetics question. Wait until a specific record requires access before opening a research site in the [external browser](AUTOMATION.md). Record confirmed capabilities separately from reported subscriptions.
 
 ## Startup permissions and automatic saving
 

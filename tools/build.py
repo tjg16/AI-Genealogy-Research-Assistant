@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import re
+from urllib.parse import parse_qsl, urlsplit
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,21 +35,39 @@ def archive(files):
     return buf.getvalue()
 
 
+def source_key(address):
+    parts = urlsplit(address)
+    query = sorted((k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+                   if not k.lower().startswith("utm_") and k.lower() not in {"mc_cid", "mc_eid", "fbclid", "gclid"})
+    return parts.netloc.lower().removeprefix("www."), parts.path.rstrip("/"), tuple(query)
+
+
 def directory():
     rows = []
+    seen = {}
     for line in read("tools/sources.txt").splitlines():
         if line.startswith("#"):
             continue
         key,name,host,areas,period,types,method,alt,*county = line.split("|")
-        years = [] if period == "*" else [int(n) for n in period.split("-")]
-        check(not years or years == sorted(years), "Bad date range")
+        ranges = []
+        for span in period.split(",") if period != "*" else []:
+            check(re.fullmatch(r"[0-9]+(-[0-9]+)?", span), f"Bad date range for {key}")
+            years = list(map(int, span.split("-")))
+            check(years[0] <= years[-1] and (not ranges or ranges[-1][1] < years[0]),
+                  f"Invalid or overlapping date ranges for {key}")
+            ranges.append([years[0], years[-1]])
         check(re.fullmatch(r"[a-z0-9.-]+(?:/[^ ]*)?",host), "Bad host")
+        locator = source_key("https://" + host)
+        check(locator not in seen, f"Duplicate source URL for {key} and {seen.get(locator)}")
+        seen[locator] = key
         rows.append(dict(id=key,name=name,url="https://"+host,areas=areas.split(),
-                         county=county[0] if county else "",years=[years[0], years[-1]] if years else [],
+                         county=county[0] if county else "",years=ranges[0] if ranges else [],
                          types=types.split(),method=method,
                          access=method if method in {"subscription","mixed","account"} else "public lead",
                          login={"account":"may require account","subscription":"required"}.get(method,"verify"),
                          download="check item rights",last_checked=None,alternative=alt))
+        if len(ranges) > 1:
+            rows[-1]["additional_years"] = ranges[1:]
     keys = {r["id"] for r in rows}
     check(len(keys)==len(rows) and all(r["alternative"] in keys - {r["id"]} for r in rows), "Check source IDs")
     return rows
@@ -81,7 +100,8 @@ def render():
     rows = directory()
     directory_text = ["## Collection index", "Area · search years (verify local survival) · collection · alternate ID"]
     for r in rows:
-        years = "–".join(map(str, sorted(set(r["years"])))) or "check dates"
+        spans = [r["years"], *r.get("additional_years", [])]
+        years = ", ".join("–".join(map(str, sorted(set(span)))) for span in spans) or "check dates"
         directory_text.append(f"- {' '.join(r['areas'])} {r['county']} · {years} · [{r['name']}]({r['url']}) ({r['id']}, {r['method']}) · {r['alternative']}")
     sections.append("\n".join(directory_text))
     intro = ("Trace family lines, compare cited records, preserve documents and explore historical maps. Analyze authorized DNA matches or export FamilySearch GEDCOM 7 on request. Prefer public, free and no-cost government sources. Use paid access only when needed. At startup, check for published skill updates using section 1, then follow its interview and the research rules in section 2. "

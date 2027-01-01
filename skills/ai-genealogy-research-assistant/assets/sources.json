@@ -199,7 +199,10 @@
       "territory",
       "photo",
       "pension",
-      "census"
+      "census",
+      "family",
+      "manuscript",
+      "court"
     ],
     "method": "catalog",
     "access": "public lead",
@@ -275,6 +278,961 @@
     "alternative": "fm"
   },
   {
+    "id": "ufgen",
+    "name": "University of Florida Genealogy Resources",
+    "url": "https://guides.uflib.ufl.edu/genealogy",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "directory",
+      "military",
+      "pension",
+      "civil",
+      "marriage",
+      "burial",
+      "immigration"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "flstate"
+  },
+  {
+    "id": "flstate",
+    "name": "State Library and Archives of Florida genealogy guide",
+    "url": "https://dos.fl.gov/library-archives/research/explore-our-resources/genealogy/",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "census",
+      "land",
+      "military",
+      "civil",
+      "marriage",
+      "manuscript"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fm"
+  },
+  {
+    "id": "flgen",
+    "name": "FLGenWeb county projects",
+    "url": "https://usgenwebsites.org/flgenweb/index2.html",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "burial",
+      "marriage",
+      "census",
+      "obituary"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "usgen"
+  },
+  {
+    "id": "flhist",
+    "name": "Florida Historical Society",
+    "url": "https://myfloridahistory.org/",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "book",
+      "manuscript",
+      "family",
+      "photo"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "flstate"
+  },
+  {
+    "id": "fllib",
+    "name": "Florida public library directory",
+    "url": "https://publiclibraries.com/state/florida/",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "directory",
+      "book",
+      "newspaper"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "flpen",
+    "name": "Florida Confederate pension applications",
+    "url": "https://floridamemory.com/discover/historical_records/pensionfiles/",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [
+      1885,
+      1954
+    ],
+    "types": [
+      "pension",
+      "military"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fm"
+  },
+  {
+    "id": "flwwi",
+    "name": "Florida World War I service cards",
+    "url": "https://floridamemory.com/discover/historical_records/wwi/",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [
+      1917,
+      1919
+    ],
+    "types": [
+      "military"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nara"
+  },
+  {
+    "id": "flcw",
+    "name": "State Archives of Florida Civil War records guide",
+    "url": "https://floridamemory.com/learn/research-tools/guides/civilwarguide/",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [
+      1860,
+      1865
+    ],
+    "types": [
+      "military",
+      "manuscript"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fm"
+  },
+  {
+    "id": "flmil",
+    "name": "Florida military records research guide",
+    "url": "https://www.familysearch.org/wiki/en/Florida_Military_Records",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "pension"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ufgen"
+  },
+  {
+    "id": "flmuster",
+    "name": "Florida militia muster rolls, Second and Third Seminole Wars",
+    "url": "https://ufdc.ufl.edu/title-sets/UF00047719",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [
+      1835,
+      1842
+    ],
+    "types": [
+      "military"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "flmil",
+    "additional_years": [
+      [
+        1856,
+        1858
+      ]
+    ]
+  },
+  {
+    "id": "alachua",
+    "name": "Alachua County Clerk of Court archives",
+    "url": "https://www.alachuaclerk.org/Archive/default.cfm",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "Alachua",
+    "years": [],
+    "types": [
+      "court",
+      "land",
+      "probate",
+      "marriage",
+      "military",
+      "census",
+      "photo"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "flvital",
+    "name": "Florida marriage, divorce and death indexes",
+    "url": "https://www.genealogybranches.com/florida.html",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "marriage",
+      "obituary"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "flstate"
+  },
+  {
+    "id": "usgen",
+    "name": "USGenWeb state and county projects",
+    "url": "https://usgenweb.org/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "census",
+      "burial",
+      "marriage",
+      "obituary"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "usvital",
+    "name": "Cyndi’s List US vital records",
+    "url": "https://www.cyndislist.com/us/vital/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "marriage"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "vitalus",
+    "name": "Vital Records US state and county directory",
+    "url": "https://www.vitalrecordsus.com/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "marriage"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "usvital"
+  },
+  {
+    "id": "deathidx",
+    "name": "Online US death indexes and records",
+    "url": "https://www.deathindexes.com/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "burial",
+      "obituary"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "usvital"
+  },
+  {
+    "id": "rest",
+    "name": "Ancestors at Rest",
+    "url": "https://ancestorsatrest.com/",
+    "areas": [
+      "US",
+      "CA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "burial",
+      "obituary"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "interment"
+  },
+  {
+    "id": "billion",
+    "name": "BillionGraves",
+    "url": "https://billiongraves.com/",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "burial",
+      "photo"
+    ],
+    "method": "mixed",
+    "access": "mixed",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "findgrave"
+  },
+  {
+    "id": "findgrave",
+    "name": "Find a Grave",
+    "url": "https://www.findagrave.com/",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "burial",
+      "photo"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "interment"
+  },
+  {
+    "id": "interment",
+    "name": "Interment.net cemetery transcriptions",
+    "url": "https://www.interment.net/",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "burial"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "findgrave"
+  },
+  {
+    "id": "nyport",
+    "name": "Statue of Liberty and Ellis Island Foundation passenger search",
+    "url": "https://www.statueofliberty.org/discover/heritagesearch/",
+    "areas": [
+      "US-NY"
+    ],
+    "county": "",
+    "years": [
+      1820,
+      1957
+    ],
+    "types": [
+      "immigration"
+    ],
+    "method": "account",
+    "access": "account",
+    "login": "may require account",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nara"
+  },
+  {
+    "id": "nycastle",
+    "name": "FamilySearch guide to Castle Garden and Ellis Island",
+    "url": "https://www.familysearch.org/en/blog/ny-castle-garden-ellis-island",
+    "areas": [
+      "US-NY"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "immigration"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nyport"
+  },
+  {
+    "id": "usimm",
+    "name": "Passenger lists and naturalization resources",
+    "url": "https://www.germanroots.com/ei.html",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "immigration"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nara"
+  },
+  {
+    "id": "scdah",
+    "name": "South Carolina Archives Online Records Index",
+    "url": "https://www.archivesindex.sc.gov/",
+    "areas": [
+      "US-SC"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "probate",
+      "land",
+      "military",
+      "pension",
+      "photo",
+      "manuscript"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "scguide"
+  },
+  {
+    "id": "scguide",
+    "name": "South Carolina Archives digital collections guide",
+    "url": "https://scdah.sc.gov/node/61",
+    "areas": [
+      "US-SC"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "probate",
+      "land",
+      "military",
+      "pension",
+      "photo",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "prhdc",
+    "name": "Hijos de Coamo: Puerto Rico genealogy resources",
+    "url": "https://hijosdecoamopr.com/puerto-rico-genealogy-resources/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "marriage",
+      "burial",
+      "civil",
+      "census",
+      "family",
+      "military",
+      "immigration",
+      "land",
+      "emancipation",
+      "forced-migration",
+      "photo",
+      "map",
+      "manuscript"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "prmap",
+    "name": "Hijos de Coamo: parish map by municipality",
+    "url": "https://hijosdecoamopr.com/puerto-rico-church-records-map/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "marriage",
+      "burial"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "prhdc"
+  },
+  {
+    "id": "prchurch",
+    "name": "Hijos de Coamo: parish indexes by town",
+    "url": "https://hijosdecoamopr.com/indexes-for-church-records-for-puerto-rico/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "marriage",
+      "burial"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "prmap"
+  },
+  {
+    "id": "prcivil",
+    "name": "Hijos de Coamo: civil registration by municipality",
+    "url": "https://hijosdecoamopr.com/puerto-rico-civil-registration-records/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "marriage",
+      "burial"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "prfilms",
+    "name": "Hijos de Coamo: Puerto Rico FamilySearch catalog guide",
+    "url": "https://hijosdecoamopr.com/familysearch-records-for-puerto-rico/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "book",
+      "map",
+      "manuscript",
+      "immigration",
+      "military",
+      "church",
+      "civil"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "prlabor",
+    "name": "Hijos de Coamo: censuses, laborers and enslaved residents",
+    "url": "https://hijosdecoamopr.com/puerto-ricos-19th-century-records-registration-of-census-laborers-enslaved/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [
+      1800,
+      1899
+    ],
+    "types": [
+      "census",
+      "emancipation",
+      "forced-migration"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "prhdc"
+  },
+  {
+    "id": "pr1872",
+    "name": "Hijos de Coamo: 1872 register of enslaved people by district",
+    "url": "https://hijosdecoamopr.com/articles/1872-slave-schedule-for-puerto-rico-by-district/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [
+      1872,
+      1872
+    ],
+    "types": [
+      "census",
+      "emancipation",
+      "forced-migration"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "prlabor"
+  },
+  {
+    "id": "prne",
+    "name": "Hijos de Coamo: enslaved residents of northeastern Puerto Rico",
+    "url": "https://hijosdecoamopr.com/enslaved-residents-of-puerto-rico-1868-to-1873/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [
+      1868,
+      1873
+    ],
+    "types": [
+      "emancipation",
+      "forced-migration"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "prlabor"
+  },
+  {
+    "id": "prwealth",
+    "name": "Hijos de Coamo: Censo de la Riqueza",
+    "url": "https://hijosdecoamopr.com/censo-de-la-riqueza-wealth-census-puerto-rico/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "census",
+      "land",
+      "emancipation"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "prhdc"
+  },
+  {
+    "id": "prlares",
+    "name": "Hijos de Coamo: Lares land register",
+    "url": "https://hijosdecoamopr.com/lares-puerto-rico-register-of-lands-1848-1849/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "Lares",
+    "years": [
+      1848,
+      1849
+    ],
+    "types": [
+      "land"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "prwealth"
+  },
+  {
+    "id": "prmil",
+    "name": "Hijos de Coamo: military marriage files",
+    "url": "https://hijosdecoamopr.com/puerto-rico-military-marriage-license-1782-1871/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [
+      1782,
+      1871
+    ],
+    "types": [
+      "military",
+      "marriage"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "prhdc"
+  },
+  {
+    "id": "pr65",
+    "name": "Hijos de Coamo: 65th Infantry Regiment research guide",
+    "url": "https://hijosdecoamopr.com/65th-infantry-regiment-genealogy-research/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nara"
+  },
+  {
+    "id": "prpass",
+    "name": "Hijos de Coamo: Spanish governors’ passports",
+    "url": "https://hijosdecoamopr.com/19th-century-spanish-governors-passports/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [
+      1800,
+      1899
+    ],
+    "types": [
+      "immigration"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "prhdc"
+  },
+  {
+    "id": "prnat",
+    "name": "Hijos de Coamo: Spanish nationality declarations",
+    "url": "https://hijosdecoamopr.com/declarations-of-nationality-spaniards-in-puerto-rico-1899-1900/",
+    "areas": [
+      "PR",
+      "US-PR"
+    ],
+    "county": "",
+    "years": [
+      1899,
+      1900
+    ],
+    "types": [
+      "immigration",
+      "civil"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "prhdc"
+  },
+  {
+    "id": "cuchurch",
+    "name": "Hijos de Coamo: Cuban church records",
+    "url": "https://hijosdecoamopr.com/cuba-digitized-online-records/",
+    "areas": [
+      "CU"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "marriage",
+      "burial"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "caribe",
+    "name": "Hijos de Coamo: Cuba, Jamaica, Turks and Caicos and Grenada collections",
+    "url": "https://hijosdecoamopr.com/digitized-records-for-cuba-jamaica-turks-caicos-and-grenada/",
+    "areas": [
+      "CU",
+      "JM",
+      "TC",
+      "GD"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "marriage",
+      "burial"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "cwletters",
+    "name": "Billy Yank & Johnny Reb Letters (Spared & Shared)",
+    "url": "https://billyyankjohnnyreb.wordpress.com/2015/12/05/list-of-soldiers-letters/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1861,
+      1865
+    ],
+    "types": [
+      "military",
+      "manuscript",
+      "letters"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
     "id": "scc",
     "name": "Southern Claims Commission",
     "url": "https://www.archives.gov/legislative/research/getting-started/southern-claims-commission",
@@ -322,7 +1280,10 @@
       "military",
       "pension",
       "land",
-      "civil"
+      "civil",
+      "probate",
+      "family",
+      "marriage"
     ],
     "method": "images",
     "access": "public lead",
@@ -330,6 +1291,54 @@
     "download": "check item rights",
     "last_checked": null,
     "alternative": "fs"
+  },
+  {
+    "id": "padigital",
+    "name": "State Library of Pennsylvania Digital Collections",
+    "url": "https://digitalcollections.statelibrary.pa.gov/",
+    "areas": [
+      "US-PA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "book",
+      "newspaper",
+      "obituary",
+      "photo",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "pahist"
+  },
+  {
+    "id": "pahist",
+    "name": "State Library of Pennsylvania history research guide",
+    "url": "https://www.pa.gov/agencies/statelibrary/programs-and-services/research-guides/pennsylvania-history",
+    "areas": [
+      "US-PA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "book",
+      "newspaper",
+      "obituary",
+      "photo",
+      "manuscript"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
   },
   {
     "id": "pa",
@@ -351,6 +1360,1667 @@
     "download": "check item rights",
     "last_checked": null,
     "alternative": "fs"
+  },
+  {
+    "id": "aldigital",
+    "name": "Alabama Department of Archives & History",
+    "url": "https://digital.archives.alabama.gov/",
+    "areas": [
+      "US-AL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "manuscript",
+      "emancipation"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "almosaic",
+    "name": "AlabamaMosaic",
+    "url": "https://alabamamosaic.org",
+    "areas": [
+      "US-AL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "immigration",
+      "photo",
+      "manuscript",
+      "book"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "akarchives",
+    "name": "Alaska State Archives: Genealogy",
+    "url": "https://archives.alaska.gov/genealogy/genealogy.html",
+    "areas": [
+      "US-AK"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "immigration",
+      "probate",
+      "civil",
+      "marriage",
+      "military"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "asgen",
+    "name": "American Samoa Genealogy",
+    "url": "https://usgenealogyresearch.atwebpages.com/AmericanSamoa/",
+    "areas": [
+      "US-AS",
+      "AS"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "book",
+      "directory"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "azlib",
+    "name": "Arizona State Library",
+    "url": "https://www.azlibrary.gov/starl/research-center",
+    "areas": [
+      "US-AZ"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "map",
+      "land",
+      "directory",
+      "book"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "ardigital",
+    "name": "Arkansas Digital Archives",
+    "url": "https://ar-digital.contentdm.oclc.org/",
+    "areas": [
+      "US-AR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "military",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "calisphere",
+    "name": "Calisphere",
+    "url": "https://calisphere.org/",
+    "areas": [
+      "US-CA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "photo",
+      "manuscript",
+      "court"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "carevealed",
+    "name": "California Revealed",
+    "url": "https://californiarevealed.org/",
+    "areas": [
+      "US-CA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "newspaper",
+      "book"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "oac",
+    "name": "Online Archive of California",
+    "url": "https://oac.cdlib.org/",
+    "areas": [
+      "US-CA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "manuscript",
+      "photo"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "denver",
+    "name": "Denver Public Library Digital Collections",
+    "url": "https://digital.denverlibrary.org/",
+    "areas": [
+      "US-CO"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "directory",
+      "book",
+      "marriage",
+      "burial",
+      "immigration"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "ctcollect",
+    "name": "Connecticut Collections",
+    "url": "https://www.ctcollections.org/",
+    "areas": [
+      "US-CT"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "manuscript",
+      "military",
+      "photo"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "ctda",
+    "name": "Connecticut Digital Archive",
+    "url": "https://collections.ctdigitalarchive.org/",
+    "areas": [
+      "US-CT"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "dearchives",
+    "name": "Delaware Public Archives",
+    "url": "https://archives.delaware.gov/",
+    "areas": [
+      "US-DE"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "immigration",
+      "emancipation"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "digdc",
+    "name": "DigDC",
+    "url": "https://digdc.dclibrary.org",
+    "areas": [
+      "US-DC"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "map",
+      "photo",
+      "land",
+      "book",
+      "directory",
+      "newspaper"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "dlg",
+    "name": "Digital Library of Georgia",
+    "url": "https://dlg.usg.edu/",
+    "areas": [
+      "US-GA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "book",
+      "photo",
+      "newspaper",
+      "family",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "gugen",
+    "name": "Guam Genealogy",
+    "url": "https://usgenealogyresearch.atwebpages.com/Guam/",
+    "areas": [
+      "US-GU",
+      "GU"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "directory"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "hiarchives",
+    "name": "Hawai’i State Archives",
+    "url": "https://ags.hawaii.gov/archives/",
+    "areas": [
+      "US-HI"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "immigration",
+      "land",
+      "civil",
+      "marriage"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "idhist",
+    "name": "Idaho State Historical Society",
+    "url": "https://history.idaho.gov/searchable-indexes/",
+    "areas": [
+      "US-ID"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "immigration",
+      "military",
+      "pension",
+      "court",
+      "family"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "ildigital",
+    "name": "Illinois Digital Archives",
+    "url": "https://www.idaillinois.org/",
+    "areas": [
+      "US-IL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "book",
+      "military",
+      "manuscript",
+      "immigration",
+      "photo",
+      "newspaper"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "ilarchives",
+    "name": "Illinois State Archives Databases",
+    "url": "https://www.ilsos.gov/departments/archives/databases.html",
+    "areas": [
+      "US-IL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "marriage",
+      "probate",
+      "court",
+      "military"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "inarchives",
+    "name": "Indiana Archives Digital Index Records",
+    "url": "https://www.in.gov/iara/services-for-public/search-archives-holdings/",
+    "areas": [
+      "US-IN"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "court",
+      "land",
+      "military",
+      "civil"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "inlib",
+    "name": "Indiana State Library",
+    "url": "https://www.in.gov/library/",
+    "areas": [
+      "US-IN"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "marriage",
+      "civil",
+      "family",
+      "newspaper"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "iadigital",
+    "name": "Iowa Digital Library",
+    "url": "https://digital.lib.uiowa.edu/",
+    "areas": [
+      "US-IA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "manuscript",
+      "military",
+      "photo"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "iaheritage",
+    "name": "The Iowa Heritage Digital Collections",
+    "url": "https://www.iowaheritage.org/",
+    "areas": [
+      "US-IA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "manuscript",
+      "map",
+      "family",
+      "book"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "kshist",
+    "name": "Kansas Historical Society",
+    "url": "https://www.kansashistory.gov/p/research/19385",
+    "areas": [
+      "US-KS"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "manuscript",
+      "book",
+      "military",
+      "family"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "kydigital",
+    "name": "Kentucky Digital Library",
+    "url": "https://kdl.kyvl.org/",
+    "areas": [
+      "US-KY"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "book",
+      "family",
+      "obituary",
+      "newspaper"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "ladigital",
+    "name": "Louisiana Digital Library",
+    "url": "https://www.louisianadigitallibrary.org",
+    "areas": [
+      "US-LA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "directory",
+      "photo",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "medigital",
+    "name": "DigitalMaine Repository",
+    "url": "https://digitalmaine.com/",
+    "areas": [
+      "US-ME"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "manuscript",
+      "family",
+      "book"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "mememory",
+    "name": "Maine Memory Network",
+    "url": "https://www.mainememory.net/",
+    "areas": [
+      "US-ME"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "manuscript",
+      "photo"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "mddigital",
+    "name": "Digital Maryland",
+    "url": "https://www.digitalmaryland.org/",
+    "areas": [
+      "US-MD"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "burial",
+      "military",
+      "manuscript",
+      "photo"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "mdarchives",
+    "name": "Maryland State Archives",
+    "url": "https://msa.maryland.gov/",
+    "areas": [
+      "US-MD"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "land",
+      "probate",
+      "civil",
+      "military"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "macommon",
+    "name": "Digital Commonwealth",
+    "url": "https://www.digitalcommonwealth.org/",
+    "areas": [
+      "US-MA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "photo",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "mibio",
+    "name": "Michigan Biographical Index",
+    "url": "https://michlist.com/",
+    "areas": [
+      "US-MI"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "book",
+      "manuscript"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "wmgs",
+    "name": "Western Michigan Genealogical Society",
+    "url": "https://www.wmgs.org/",
+    "areas": [
+      "US-MI"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "church",
+      "military",
+      "obituary"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "ironrange",
+    "name": "Iron Range Research Center",
+    "url": "https://www.ironrangeresearchcenter.org/",
+    "areas": [
+      "US-MN"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "obituary",
+      "immigration"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "mndigital",
+    "name": "Minnesota Digital Library",
+    "url": "https://mndigital.org/",
+    "areas": [
+      "US-MN"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "photo",
+      "map",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "msdigital",
+    "name": "Mississippi Digital Library",
+    "url": "https://msdiglib.org/search",
+    "areas": [
+      "US-MS"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "manuscript",
+      "photo",
+      "book",
+      "family"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "moheritage",
+    "name": "Missouri Digital Heritage",
+    "url": "https://www.sos.mo.gov/mdh",
+    "areas": [
+      "US-MO"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "burial",
+      "military"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "moarchives",
+    "name": "Missouri State Archives",
+    "url": "https://www.sos.mo.gov/archives/resources",
+    "areas": [
+      "US-MO"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "court",
+      "land",
+      "immigration",
+      "civil"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "mthist",
+    "name": "Montana Historical Society",
+    "url": "https://mhs.mt.gov/Research/OnlineCollections",
+    "areas": [
+      "US-MT"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "book",
+      "manuscript",
+      "court",
+      "newspaper"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "nehist",
+    "name": "Nebraska State Historical Society",
+    "url": "https://history.nebraska.gov/collections/research-resources-databases",
+    "areas": [
+      "US-NE"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "map",
+      "land",
+      "military",
+      "court"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "nvlib",
+    "name": "Nevada Library Cooperative",
+    "url": "https://nvlibrarycoop.contentdm.oclc.org/",
+    "areas": [
+      "US-NV"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "census",
+      "territory",
+      "land",
+      "court",
+      "newspaper"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "nhroots",
+    "name": "New Hampshire Genealogy & History",
+    "url": "https://nh.searchroots.com/",
+    "areas": [
+      "US-NH"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "map",
+      "photo",
+      "book"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "njarchives",
+    "name": "New Jersey State Archives",
+    "url": "https://www.nj.gov/state/archives/",
+    "areas": [
+      "US-NJ"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "marriage",
+      "civil",
+      "military"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "nmdigital",
+    "name": "New Mexico's Digital Collections",
+    "url": "https://econtent.unm.edu/",
+    "areas": [
+      "US-NM"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "manuscript",
+      "family",
+      "photo",
+      "map"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "nyheritage",
+    "name": "New York Heritage Digital Collections",
+    "url": "https://nyheritage.org/",
+    "areas": [
+      "US-NY"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "photo",
+      "manuscript",
+      "directory",
+      "map",
+      "book",
+      "immigration"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "digitalnc",
+    "name": "DigitalNC",
+    "url": "https://www.digitalnc.org/",
+    "areas": [
+      "US-NC"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "directory",
+      "family",
+      "book",
+      "newspaper"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "ncdigital",
+    "name": "North Carolina Digital Collections",
+    "url": "https://digital.ncdcr.gov/",
+    "areas": [
+      "US-NC"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "pension",
+      "military",
+      "immigration",
+      "family",
+      "marriage",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "uncshc",
+    "name": "University of North Carolina: The Southern Historical Collection",
+    "url": "https://dc.lib.unc.edu/cdm/archivalhome/collection/00ddd",
+    "areas": [
+      "US-AL",
+      "US-AR",
+      "US-DC",
+      "US-DE",
+      "US-FL",
+      "US-GA",
+      "US-KY",
+      "US-LA",
+      "US-MD",
+      "US-MS",
+      "US-NC",
+      "US-OK",
+      "US-SC",
+      "US-TN",
+      "US-TX",
+      "US-VA",
+      "US-WV"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "manuscript",
+      "military",
+      "emancipation"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "horizons",
+    "name": "Digital Horizons",
+    "url": "https://digitalhorizonsonline.org/",
+    "areas": [
+      "US-ND"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "book",
+      "photo",
+      "family"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "mpgen",
+    "name": "Northern Mariana Islands Genealogy",
+    "url": "https://usgenealogyresearch.atwebpages.com/NorthernMarianaIslands/",
+    "areas": [
+      "US-MP",
+      "MP"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "marriage",
+      "obituary",
+      "burial"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "okprairie",
+    "name": "Oklahoma Digital Prairie",
+    "url": "https://digitalprairieok.net/",
+    "areas": [
+      "US-OK"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "pension",
+      "military",
+      "photo",
+      "book",
+      "territory",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "okarchives",
+    "name": "Oklahoma State Archives digital records",
+    "url": "https://digitalprairie.ok.gov/digital/collection/okresources",
+    "areas": [
+      "US-OK"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "manuscript",
+      "book"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "okprairie"
+  },
+  {
+    "id": "okterritory",
+    "name": "Oklahoma Territorial Records",
+    "url": "https://digitalprairie.ok.gov/digital/collection/territorial",
+    "areas": [
+      "US-OK"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "territory",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "okprairie"
+  },
+  {
+    "id": "okimages",
+    "name": "Images of Oklahoma",
+    "url": "https://digitalprairie.ok.gov/digital/collection/p16807coll1",
+    "areas": [
+      "US-OK"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "photo",
+      "family"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "okprairie"
+  },
+  {
+    "id": "okyearbooks",
+    "name": "Oklahoma high school and college yearbooks",
+    "url": "https://digitalprairieok.net/yearbooks/",
+    "areas": [
+      "US-OK"
+    ],
+    "county": "",
+    "years": [
+      1900,
+      1999
+    ],
+    "types": [
+      "book",
+      "photo",
+      "family"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "okimages"
+  },
+  {
+    "id": "okcards",
+    "name": "Oklahoma Confederate pension cards",
+    "url": "https://digitalprairie.ok.gov/digital/collection/pensioncard",
+    "areas": [
+      "US-OK"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "pension",
+      "military"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "okfiles"
+  },
+  {
+    "id": "okfiles",
+    "name": "Oklahoma Confederate pension records",
+    "url": "https://digitalprairie.ok.gov/digital/collection/pensions",
+    "areas": [
+      "US-OK"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "pension",
+      "military"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "okprairie"
+  },
+  {
+    "id": "orarchives",
+    "name": "Oregon Secretary of State: Archival Records",
+    "url": "https://sos.oregon.gov/archives/records/pages/default.aspx",
+    "areas": [
+      "US-OR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "marriage",
+      "census",
+      "probate",
+      "court",
+      "immigration"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "papower",
+    "name": "Power Library: Pennsylvania’s Electronic Library",
+    "url": "https://powerlibrary.org/collections/",
+    "areas": [
+      "US-PA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "photo",
+      "manuscript",
+      "book"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "ricem",
+    "name": "Rhode Island Historical Cemeteries",
+    "url": "https://www.rihistoriccemeteries.org/",
+    "areas": [
+      "US-RI"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "burial",
+      "family",
+      "map"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "riarchives",
+    "name": "Rhode Island State Digital Archives",
+    "url": "https://sosri.access.preservica.com/",
+    "areas": [
+      "US-RI"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "land",
+      "civil",
+      "military",
+      "emancipation"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "scmemory",
+    "name": "The South Carolina Digital Library",
+    "url": "https://scmemory.org/",
+    "areas": [
+      "US-SC"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "book",
+      "photo",
+      "manuscript",
+      "family",
+      "map"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "sdhist",
+    "name": "South Dakota State Historical Society",
+    "url": "https://history.sd.gov/",
+    "areas": [
+      "US-SD"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "photo",
+      "manuscript",
+      "land",
+      "map"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "teva",
+    "name": "Tennessee Virtual Archive",
+    "url": "https://teva.contentdm.oclc.org",
+    "areas": [
+      "US-TN"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "photo",
+      "map",
+      "military",
+      "family",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "txhistory",
+    "name": "The Portal to Texas History",
+    "url": "https://texashistory.unt.edu/",
+    "areas": [
+      "US-TX"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "book",
+      "map",
+      "photo",
+      "newspaper"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "cgl",
+    "name": "Caribbean Genealogy Library",
+    "url": "https://cgl.vi/",
+    "areas": [
+      "US-VI",
+      "VI"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "immigration",
+      "family"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "mwdl",
+    "name": "Mountain West Digital Library",
+    "url": "https://mwdl.org/",
+    "areas": [
+      "US-UT"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "family",
+      "photo",
+      "manuscript",
+      "book"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "vthist",
+    "name": "Vermont History",
+    "url": "https://vermonthistory.org/digital-resources/",
+    "areas": [
+      "US-VT"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "marriage",
+      "civil",
+      "family"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "lva",
+    "name": "Library of Virginia",
+    "url": "https://www.lva.virginia.gov/",
+    "areas": [
+      "US-VA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "pension",
+      "military",
+      "land",
+      "probate"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "waarchives",
+    "name": "Washington State Archives, Digital Archives",
+    "url": "https://digitalarchives.wa.gov/",
+    "areas": [
+      "US-WA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "marriage",
+      "land",
+      "military",
+      "immigration"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "wvarchives",
+    "name": "West Virginia Archives and History",
+    "url": "https://wvculture.org/agencies/archives-and-history/",
+    "areas": [
+      "US-WV"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "marriage"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "recollect",
+    "name": "Recollection Wisconsin",
+    "url": "https://recollectionwisconsin.org/",
+    "areas": [
+      "US-WI"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "military",
+      "book",
+      "directory",
+      "newspaper",
+      "family"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "wihist",
+    "name": "Wisconsin Historical Society",
+    "url": "https://www.wisconsinhistory.org/research/family-history/",
+    "areas": [
+      "US-WI"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "marriage",
+      "obituary",
+      "family",
+      "photo"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "wynews",
+    "name": "Wyoming Digital Newspaper Collection",
+    "url": "https://wyomingnewspapers.org/",
+    "areas": [
+      "US-WY"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "dir"
   },
   {
     "id": "glo",
@@ -533,6 +3203,27 @@
     "download": "check item rights",
     "last_checked": null,
     "alternative": "dir"
+  },
+  {
+    "id": "newspaperfinder",
+    "name": "Newspaper Finder digitized newspaper catalog",
+    "url": "https://newspaperfinder.com/",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-title",
+      "newspaper",
+      "obituary"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
   },
   {
     "id": "dir",

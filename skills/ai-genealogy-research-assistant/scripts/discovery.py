@@ -10,7 +10,7 @@ from pathlib import Path
 CATALOG = Path(__file__).resolve().parents[1] / 'assets/sources.json'
 
 
-def route(rows, area, kind, year=None, county=''):
+def route(rows, area, kind, year=None, county='', *, skip=(), single=False):
     area = area.upper()
     if not re.fullmatch('[A-Z]{2}(-[A-Z0-9]{1,4})?', area):
         raise ValueError('Use country or subdivision codes such as US-FL')
@@ -18,18 +18,27 @@ def route(rows, area, kind, year=None, county=''):
         raise ValueError('Unknown record type. Use list for available types.')
     county = re.sub(r' county$', '', county.strip().casefold())
     def eligible(r):
-        if kind not in r['types']:
+        if r['id'] in skip or kind not in r['types']:
             return False
         if not any(a == '*' or area == a or area.startswith(a+'-') for a in r['areas']):
             return False
-        if r['county'] and county and county != r['county'].casefold():
+        if r['county'] and (county or single) and county != r['county'].casefold():
             return False
-        return year is None or not r['years'] or r['years'][0] <= year <= r['years'][1]
+        if single and (r['access'] in ('subscription', 'mixed') or (r['years'] and year is None)):
+            return False
+        return year is None or not r['years'] or any(
+            start <= year <= end for start, end in [r['years'], *r.get('additional_years', [])])
     def priority(r):
+        spans = [r['years'], *r.get('additional_years', [])]
+        width = min((end-start for start,end in spans if year is None or start <= year <= end),
+                    default=float('inf')) if r['years'] else float('inf')
         return (r['access'] in ('subscription', 'mixed'), bool(r['county'] and not county),
-                area not in r['areas'], '*' in r['areas'], not r['years'], r['id'])
-    return [dict(r, confirm_county=bool(r['county'] and not county))
-            for r in sorted(filter(eligible, rows), key=priority)]
+                not bool(r['county']), area not in r['areas'], '*' in r['areas'],
+                width, r['method'] == 'directory', r['id'])
+    matches = sorted(filter(eligible, rows), key=priority)
+    if single:
+        matches = matches[:1]
+    return [dict(r, confirm_county=bool(r['county'] and not county)) for r in matches]
 
 
 class NoRedirect(http.HTTPRedirectHandler):
@@ -101,6 +110,9 @@ def main():
     plan.add_argument('kind')
     plan.add_argument('--year',type=int)
     plan.add_argument('--county',default='')
+    plan.add_argument('--all', action='store_true', help='Show all possible leads for offline review')
+    plan.add_argument('--skip', action='append', choices=sorted(sources), default=[],
+                      help='Exclude a previously covered source ID. Repeat for more IDs.')
     for action in ['check','search']:
         tool = sub.add_parser(action)
         tool.add_argument('id', choices=sorted(sources) if action=='check' else ['ca','ia'])
@@ -113,7 +125,7 @@ def main():
         if args.action == 'list':
             out = dict(types=sorted({k for r in rows for k in r['types']}), collections=rows)
         elif args.action == 'route':
-            out = route(rows,args.area,args.kind,args.year,args.county)
+            out = route(rows,args.area,args.kind,args.year,args.county,skip=args.skip,single=not args.all)
         else:
             out = lookup(sources[args.id],getattr(args,'query',None),getattr(args,'page',1),args.online)
     except ValueError as exc:

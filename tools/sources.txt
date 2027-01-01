@@ -7,13 +7,132 @@ ad|Alabama Archives|archives.alabama.gov/|US-AL|*|military census photo manuscri
 acw|Alabama Civil War service database|www.archives.alabama.gov/research/CivilWarService.aspx|US-AL|1861-1960|military pension|index|ad
 a55|Alabama 1855 state census|www.familysearch.org/en/search/collection/1915984|US-AL|1855|census|account|ad
 a66|Alabama 1866 state census|www.familysearch.org/en/search/collection/1915987|US-AL|1866|census|account|ad
-fm|Florida Memory|www.floridamemory.com/|US-FL|*|military land territory photo pension census|catalog|fs
+fm|Florida Memory|www.floridamemory.com/|US-FL|*|military land territory photo pension census family manuscript court|catalog|fs
 f95|Nassau County 1895 transcription|aigensoc.org/records/1895-florida-state-census-for-nassau-county-florida/|US-FL|1895|census|index|fm|Nassau
 f35|Florida 1935 state census|www.familysearch.org/en/search/collection/1457856|US-FL|1935|census|account|fm
 f45|Florida 1945 state census|www.familysearch.org/en/search/collection/1457855|US-FL|1945|census|account|fm
+ufgen|University of Florida Genealogy Resources|guides.uflib.ufl.edu/genealogy|US-FL|*|family directory military pension civil marriage burial immigration|directory|flstate
+flstate|State Library and Archives of Florida genealogy guide|dos.fl.gov/library-archives/research/explore-our-resources/genealogy/|US-FL|*|family census land military civil marriage manuscript|directory|fm
+flgen|FLGenWeb county projects|usgenwebsites.org/flgenweb/index2.html|US-FL|*|family burial marriage census obituary|directory|usgen
+flhist|Florida Historical Society|myfloridahistory.org/|US-FL|*|book manuscript family photo|catalog|flstate
+fllib|Florida public library directory|publiclibraries.com/state/florida/|US-FL|*|directory book newspaper|directory|worldcat
+flpen|Florida Confederate pension applications|floridamemory.com/discover/historical_records/pensionfiles/|US-FL|1885-1954|pension military|images|fm
+flwwi|Florida World War I service cards|floridamemory.com/discover/historical_records/wwi/|US-FL|1917-1919|military|images|nara
+flcw|State Archives of Florida Civil War records guide|floridamemory.com/learn/research-tools/guides/civilwarguide/|US-FL|1860-1865|military manuscript|directory|fm
+flmil|Florida military records research guide|www.familysearch.org/wiki/en/Florida_Military_Records|US-FL|*|military pension|directory|ufgen
+flmuster|Florida militia muster rolls, Second and Third Seminole Wars|ufdc.ufl.edu/title-sets/UF00047719|US-FL|1835-1842,1856-1858|military|images|flmil
+alachua|Alachua County Clerk of Court archives|www.alachuaclerk.org/Archive/default.cfm|US-FL|*|court land probate marriage military census photo|images|fs|Alachua
+flvital|Florida marriage, divorce and death indexes|www.genealogybranches.com/florida.html|US-FL|*|civil marriage obituary|directory|flstate
+usgen|USGenWeb state and county projects|usgenweb.org/|US|*|family census burial marriage obituary|directory|fs
+usvital|Cyndi’s List US vital records|www.cyndislist.com/us/vital/|US|*|civil marriage|directory|fs
+vitalus|Vital Records US state and county directory|www.vitalrecordsus.com/|US|*|civil marriage|directory|usvital
+deathidx|Online US death indexes and records|www.deathindexes.com/|US|*|civil burial obituary|directory|usvital
+rest|Ancestors at Rest|ancestorsatrest.com/|US CA|*|burial obituary|index|interment
+billion|BillionGraves|billiongraves.com/|*|*|burial photo|mixed|findgrave
+findgrave|Find a Grave|www.findagrave.com/|*|*|burial photo|index|interment
+interment|Interment.net cemetery transcriptions|www.interment.net/|*|*|burial|index|findgrave
+nyport|Statue of Liberty and Ellis Island Foundation passenger search|www.statueofliberty.org/discover/heritagesearch/|US-NY|1820-1957|immigration|account|nara
+nycastle|FamilySearch guide to Castle Garden and Ellis Island|www.familysearch.org/en/blog/ny-castle-garden-ellis-island|US-NY|*|immigration|directory|nyport
+usimm|Passenger lists and naturalization resources|www.germanroots.com/ei.html|US|*|immigration|directory|nara
+scdah|South Carolina Archives Online Records Index|www.archivesindex.sc.gov/|US-SC|*|probate land military pension photo manuscript|index|scguide
+scguide|South Carolina Archives digital collections guide|scdah.sc.gov/node/61|US-SC|*|probate land military pension photo manuscript|catalog|fs
+prhdc|Hijos de Coamo: Puerto Rico genealogy resources|hijosdecoamopr.com/puerto-rico-genealogy-resources/|PR US-PR|*|church marriage burial civil census family military immigration land emancipation forced-migration photo map manuscript|directory|fs
+prmap|Hijos de Coamo: parish map by municipality|hijosdecoamopr.com/puerto-rico-church-records-map/|PR US-PR|*|church marriage burial|directory|prhdc
+prchurch|Hijos de Coamo: parish indexes by town|hijosdecoamopr.com/indexes-for-church-records-for-puerto-rico/|PR US-PR|*|church marriage burial|directory|prmap
+prcivil|Hijos de Coamo: civil registration by municipality|hijosdecoamopr.com/puerto-rico-civil-registration-records/|PR US-PR|*|civil marriage burial|directory|fs
+prfilms|Hijos de Coamo: Puerto Rico FamilySearch catalog guide|hijosdecoamopr.com/familysearch-records-for-puerto-rico/|PR US-PR|*|book map manuscript immigration military church civil|directory|fs
+prlabor|Hijos de Coamo: censuses, laborers and enslaved residents|hijosdecoamopr.com/puerto-ricos-19th-century-records-registration-of-census-laborers-enslaved/|PR US-PR|1800-1899|census emancipation forced-migration|directory|prhdc
+pr1872|Hijos de Coamo: 1872 register of enslaved people by district|hijosdecoamopr.com/articles/1872-slave-schedule-for-puerto-rico-by-district/|PR US-PR|1872|census emancipation forced-migration|directory|prlabor
+prne|Hijos de Coamo: enslaved residents of northeastern Puerto Rico|hijosdecoamopr.com/enslaved-residents-of-puerto-rico-1868-to-1873/|PR US-PR|1868-1873|emancipation forced-migration|directory|prlabor
+prwealth|Hijos de Coamo: Censo de la Riqueza|hijosdecoamopr.com/censo-de-la-riqueza-wealth-census-puerto-rico/|PR US-PR|*|census land emancipation|directory|prhdc
+prlares|Hijos de Coamo: Lares land register|hijosdecoamopr.com/lares-puerto-rico-register-of-lands-1848-1849/|PR US-PR|1848-1849|land|directory|prwealth|Lares
+prmil|Hijos de Coamo: military marriage files|hijosdecoamopr.com/puerto-rico-military-marriage-license-1782-1871/|PR US-PR|1782-1871|military marriage|directory|prhdc
+pr65|Hijos de Coamo: 65th Infantry Regiment research guide|hijosdecoamopr.com/65th-infantry-regiment-genealogy-research/|PR US-PR|*|military|directory|nara
+prpass|Hijos de Coamo: Spanish governors’ passports|hijosdecoamopr.com/19th-century-spanish-governors-passports/|PR US-PR|1800-1899|immigration|directory|prhdc
+prnat|Hijos de Coamo: Spanish nationality declarations|hijosdecoamopr.com/declarations-of-nationality-spaniards-in-puerto-rico-1899-1900/|PR US-PR|1899-1900|immigration civil|directory|prhdc
+cuchurch|Hijos de Coamo: Cuban church records|hijosdecoamopr.com/cuba-digitized-online-records/|CU|*|church marriage burial|directory|fs
+caribe|Hijos de Coamo: Cuba, Jamaica, Turks and Caicos and Grenada collections|hijosdecoamopr.com/digitized-records-for-cuba-jamaica-turks-caicos-and-grenada/|CU JM TC GD|*|church marriage burial|directory|fs
+cwletters|Billy Yank & Johnny Reb Letters (Spared & Shared)|billyyankjohnnyreb.wordpress.com/2015/12/05/list-of-soldiers-letters/|US|1861-1865|military manuscript letters|directory|worldcat
 scc|Southern Claims Commission|www.archives.gov/legislative/research/getting-started/southern-claims-commission|US-AL US-AR US-FL US-GA US-LA US-MS US-NC US-SC US-TN US-TX US-VA|1861-1880|land court military neighbors|catalog|nara
-ga|Georgia Archives Virtual Vault|vault.georgiaarchives.org/|US-GA|*|military pension land civil|images|fs
+ga|Georgia Archives Virtual Vault|vault.georgiaarchives.org/|US-GA|*|military pension land civil probate family marriage|images|fs
+padigital|State Library of Pennsylvania Digital Collections|digitalcollections.statelibrary.pa.gov/|US-PA|*|family book newspaper obituary photo manuscript|catalog|pahist
+pahist|State Library of Pennsylvania history research guide|www.pa.gov/agencies/statelibrary/programs-and-services/research-guides/pennsylvania-history|US-PA|*|family book newspaper obituary photo manuscript|directory|worldcat
 pa|Pennsylvania State Archives|www.pa.gov/agencies/phmc|US-PA|*|civil military land|catalog|fs
+aldigital|Alabama Department of Archives & History|digital.archives.alabama.gov/|US-AL|*|military manuscript emancipation|catalog|worldcat
+almosaic|AlabamaMosaic|alabamamosaic.org|US-AL|*|family immigration photo manuscript book|catalog|worldcat
+akarchives|Alaska State Archives: Genealogy|archives.alaska.gov/genealogy/genealogy.html|US-AK|*|immigration probate civil marriage military|index|fs
+asgen|American Samoa Genealogy|usgenealogyresearch.atwebpages.com/AmericanSamoa/|US-AS AS|*|family book directory|directory|worldcat
+azlib|Arizona State Library|www.azlibrary.gov/starl/research-center|US-AZ|*|newspaper map land directory book|catalog|worldcat
+ardigital|Arkansas Digital Archives|ar-digital.contentdm.oclc.org/|US-AR|*|family military manuscript|catalog|worldcat
+calisphere|Calisphere|calisphere.org/|US-CA|*|photo manuscript court|catalog|worldcat
+carevealed|California Revealed|californiarevealed.org/|US-CA|*|family newspaper book|catalog|worldcat
+oac|Online Archive of California|oac.cdlib.org/|US-CA|*|manuscript photo|catalog|worldcat
+denver|Denver Public Library Digital Collections|digital.denverlibrary.org/|US-CO|*|military directory book marriage burial immigration|catalog|worldcat
+ctcollect|Connecticut Collections|www.ctcollections.org/|US-CT|*|family manuscript military photo|catalog|worldcat
+ctda|Connecticut Digital Archive|collections.ctdigitalarchive.org/|US-CT|*|family manuscript|catalog|worldcat
+dearchives|Delaware Public Archives|archives.delaware.gov/|US-DE|*|military immigration emancipation|catalog|fs
+digdc|DigDC|digdc.dclibrary.org|US-DC|*|map photo land book directory newspaper|catalog|worldcat
+dlg|Digital Library of Georgia|dlg.usg.edu/|US-GA|*|book photo newspaper family manuscript|catalog|worldcat
+gugen|Guam Genealogy|usgenealogyresearch.atwebpages.com/Guam/|US-GU GU|*|family directory|directory|fs
+hiarchives|Hawai’i State Archives|ags.hawaii.gov/archives/|US-HI|*|immigration land civil marriage|catalog|fs
+idhist|Idaho State Historical Society|history.idaho.gov/searchable-indexes/|US-ID|*|immigration military pension court family|index|fs
+ildigital|Illinois Digital Archives|www.idaillinois.org/|US-IL|*|book military manuscript immigration photo newspaper|catalog|worldcat
+ilarchives|Illinois State Archives Databases|www.ilsos.gov/departments/archives/databases.html|US-IL|*|civil marriage probate court military|index|fs
+inarchives|Indiana Archives Digital Index Records|www.in.gov/iara/services-for-public/search-archives-holdings/|US-IN|*|court land military civil|index|fs
+inlib|Indiana State Library|www.in.gov/library/|US-IN|*|marriage civil family newspaper|catalog|fs
+iadigital|Iowa Digital Library|digital.lib.uiowa.edu/|US-IA|*|manuscript military photo|catalog|worldcat
+iaheritage|The Iowa Heritage Digital Collections|www.iowaheritage.org/|US-IA|*|military manuscript map family book|catalog|worldcat
+kshist|Kansas Historical Society|www.kansashistory.gov/p/research/19385|US-KS|*|manuscript book military family|catalog|worldcat
+kydigital|Kentucky Digital Library|kdl.kyvl.org/|US-KY|*|book family obituary newspaper|catalog|worldcat
+ladigital|Louisiana Digital Library|www.louisianadigitallibrary.org|US-LA|*|family directory photo manuscript|catalog|worldcat
+medigital|DigitalMaine Repository|digitalmaine.com/|US-ME|*|manuscript family book|catalog|worldcat
+mememory|Maine Memory Network|www.mainememory.net/|US-ME|*|manuscript photo|catalog|worldcat
+mddigital|Digital Maryland|www.digitalmaryland.org/|US-MD|*|burial military manuscript photo|catalog|worldcat
+mdarchives|Maryland State Archives|msa.maryland.gov/|US-MD|*|land probate civil military|catalog|fs
+macommon|Digital Commonwealth|www.digitalcommonwealth.org/|US-MA|*|photo manuscript|catalog|worldcat
+mibio|Michigan Biographical Index|michlist.com/|US-MI|*|family book manuscript|index|worldcat
+wmgs|Western Michigan Genealogical Society|www.wmgs.org/|US-MI|*|newspaper church military obituary|index|fs
+ironrange|Iron Range Research Center|www.ironrangeresearchcenter.org/|US-MN|*|obituary immigration|index|fs
+mndigital|Minnesota Digital Library|mndigital.org/|US-MN|*|photo map manuscript|catalog|worldcat
+msdigital|Mississippi Digital Library|msdiglib.org/search|US-MS|*|manuscript photo book family|catalog|worldcat
+moheritage|Missouri Digital Heritage|www.sos.mo.gov/mdh|US-MO|*|civil burial military|catalog|fs
+moarchives|Missouri State Archives|www.sos.mo.gov/archives/resources|US-MO|*|court land immigration civil|catalog|fs
+mthist|Montana Historical Society|mhs.mt.gov/Research/OnlineCollections|US-MT|*|book manuscript court newspaper|catalog|worldcat
+nehist|Nebraska State Historical Society|history.nebraska.gov/collections/research-resources-databases|US-NE|*|map land military court|catalog|fs
+nvlib|Nevada Library Cooperative|nvlibrarycoop.contentdm.oclc.org/|US-NV|*|census territory land court newspaper|catalog|fs
+nhroots|New Hampshire Genealogy & History|nh.searchroots.com/|US-NH|*|family map photo book|directory|worldcat
+njarchives|New Jersey State Archives|www.nj.gov/state/archives/|US-NJ|*|marriage civil military|catalog|fs
+nmdigital|New Mexico's Digital Collections|econtent.unm.edu/|US-NM|*|manuscript family photo map|catalog|worldcat
+nyheritage|New York Heritage Digital Collections|nyheritage.org/|US-NY|*|photo manuscript directory map book immigration|catalog|worldcat
+digitalnc|DigitalNC|www.digitalnc.org/|US-NC|*|directory family book newspaper|catalog|worldcat
+ncdigital|North Carolina Digital Collections|digital.ncdcr.gov/|US-NC|*|pension military immigration family marriage manuscript|catalog|fs
+uncshc|University of North Carolina: The Southern Historical Collection|dc.lib.unc.edu/cdm/archivalhome/collection/00ddd|US-AL US-AR US-DC US-DE US-FL US-GA US-KY US-LA US-MD US-MS US-NC US-OK US-SC US-TN US-TX US-VA US-WV|*|family manuscript military emancipation|catalog|worldcat
+horizons|Digital Horizons|digitalhorizonsonline.org/|US-ND|*|book photo family|catalog|worldcat
+mpgen|Northern Mariana Islands Genealogy|usgenealogyresearch.atwebpages.com/NorthernMarianaIslands/|US-MP MP|*|civil marriage obituary burial|directory|fs
+okprairie|Oklahoma Digital Prairie|digitalprairieok.net/|US-OK|*|family pension military photo book territory manuscript|catalog|fs
+okarchives|Oklahoma State Archives digital records|digitalprairie.ok.gov/digital/collection/okresources|US-OK|*|family manuscript book|catalog|okprairie
+okterritory|Oklahoma Territorial Records|digitalprairie.ok.gov/digital/collection/territorial|US-OK|*|territory manuscript|catalog|okprairie
+okimages|Images of Oklahoma|digitalprairie.ok.gov/digital/collection/p16807coll1|US-OK|*|photo family|images|okprairie
+okyearbooks|Oklahoma high school and college yearbooks|digitalprairieok.net/yearbooks/|US-OK|1900-1999|book photo family|directory|okimages
+okcards|Oklahoma Confederate pension cards|digitalprairie.ok.gov/digital/collection/pensioncard|US-OK|*|pension military|index|okfiles
+okfiles|Oklahoma Confederate pension records|digitalprairie.ok.gov/digital/collection/pensions|US-OK|*|pension military|images|okprairie
+orarchives|Oregon Secretary of State: Archival Records|sos.oregon.gov/archives/records/pages/default.aspx|US-OR|*|civil marriage census probate court immigration|catalog|fs
+papower|Power Library: Pennsylvania’s Electronic Library|powerlibrary.org/collections/|US-PA|*|family photo manuscript book|catalog|worldcat
+ricem|Rhode Island Historical Cemeteries|www.rihistoriccemeteries.org/|US-RI|*|burial family map|index|fs
+riarchives|Rhode Island State Digital Archives|sosri.access.preservica.com/|US-RI|*|land civil military emancipation|catalog|fs
+scmemory|The South Carolina Digital Library|scmemory.org/|US-SC|*|book photo manuscript family map|catalog|worldcat
+sdhist|South Dakota State Historical Society|history.sd.gov/|US-SD|*|photo manuscript land map|catalog|worldcat
+teva|Tennessee Virtual Archive|teva.contentdm.oclc.org|US-TN|*|photo map military family manuscript|catalog|worldcat
+txhistory|The Portal to Texas History|texashistory.unt.edu/|US-TX|*|book map photo newspaper|catalog|worldcat
+cgl|Caribbean Genealogy Library|cgl.vi/|US-VI VI|*|civil immigration family|directory|fs
+mwdl|Mountain West Digital Library|mwdl.org/|US-UT|*|family photo manuscript book|catalog|worldcat
+vthist|Vermont History|vermonthistory.org/digital-resources/|US-VT|*|church marriage civil family|catalog|fs
+lva|Library of Virginia|www.lva.virginia.gov/|US-VA|*|pension military land probate|catalog|fs
+waarchives|Washington State Archives, Digital Archives|digitalarchives.wa.gov/|US-WA|*|civil marriage land military immigration|catalog|fs
+wvarchives|West Virginia Archives and History|wvculture.org/agencies/archives-and-history/|US-WV|*|civil marriage|catalog|fs
+recollect|Recollection Wisconsin|recollectionwisconsin.org/|US-WI|*|church military book directory newspaper family|catalog|worldcat
+wihist|Wisconsin Historical Society|www.wisconsinhistory.org/research/family-history/|US-WI|*|civil marriage obituary family photo|catalog|fs
+wynews|Wyoming Digital Newspaper Collection|wyomingnewspapers.org/|US-WY|*|newspaper obituary|catalog|dir
 glo|Federal land patents|glorecords.blm.gov/|US|1785-2026|land military|images|nara
 freed|Freedmen’s Bureau field offices|www.archives.gov/research/african-americans/freedmens-bureau|US|1865-1872|emancipation civil marriage|catalog|fs
 bank|Freedman’s Bank registers|www.familysearch.org/en/search/collection/1417695|US|1865-1874|emancipation family|account|nara
@@ -22,6 +141,7 @@ tribal|Dawes Rolls and applications|www.archives.gov/research/native-americans/d
 sbn|Sanborn insurance maps|www.loc.gov/collections/sanborn-maps/|US|1867-2026|map address|images|rumsey
 ahcb|Atlas of Historical County Boundaries|digital.newberry.org/ahcb/|US|1629-2000|map jurisdiction|images|rumsey
 ca|Chronicling America|www.loc.gov/collections/chronicling-america/|US|1756-1963|newspaper obituary|api|dir
+newspaperfinder|Newspaper Finder digitized newspaper catalog|newspaperfinder.com/|*|*|newspaper-title newspaper obituary|directory|worldcat
 dir|US newspaper directory and holdings|www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/|US|*|newspaper obituary|catalog|worldcat
 stories|American Stories historical OCR dataset|huggingface.co/datasets/dell-research-harvard/AmericanStories|US|1774-1963|newspaper|dataset|ca
 oh|Ohio Memory|ohiomemory.org/|US-OH|*|photo newspaper obituary|images|dir

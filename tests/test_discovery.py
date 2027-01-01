@@ -10,6 +10,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT/'skills/ai-genealogy-research-assistant'
 sys.path[:0] = [str(SKILL), str(SKILL/'scripts')]
+from tools import build
 import discovery as d
 import review
 import research
@@ -31,10 +32,106 @@ class Directory(unittest.TestCase):
                 self.assertIn(r['alternative'],self.by_id)
                 self.assertTrue(r['url'].startswith('https://'))
 
+    def test_unique_source_addresses(self):
+        keys = [build.source_key(r['url']) for r in self.rows]
+        self.assertEqual(len(keys),len(set(keys)))
+        self.assertEqual(keys.count(build.source_key('https://www.nyheritage.org/')),1)
+        self.assertIn('nyheritage',self.ids('US-NY','photo'))
+        self.assertNotIn('nyheritage',self.ids('US-FL','photo'))
+        self.assertNotEqual(build.source_key('https://example.org/?id=1'),
+                            build.source_key('https://example.org/?id=2'))
+        duplicate = ('one|A|www.example.org/path/?id=1|US|*|book|catalog|two\n'
+                     'two|B|example.org/path?utm_id=x&id=1#top|US|*|book|catalog|one\n')
+        with patch.object(build,'read',return_value=duplicate):
+            with self.assertRaisesRegex(ValueError,'Duplicate source URL'):
+                build.directory()
+
+    @patch('discovery.request')
+    def test_one_offline_suggestion(self,request):
+        def pick(*args,**kwargs):
+            return [r['id'] for r in d.route(self.rows,*args,single=True,**kwargs)]
+        self.assertEqual(pick('US-FL','military',1918),['flwwi'])
+        self.assertEqual(pick('US-FL','census',1945),['f45'])
+        self.assertNotIn('f45',pick('US-FL','census',1945,skip=['f45']))
+        self.assertEqual(pick('US-FL','census',1895,'Nassau'),['f95'])
+        self.assertNotIn('f95',pick('US-FL','census',1895))
+        self.assertEqual(pick('US','letters'),[])
+        self.assertEqual(pick('US','letters',1864),['cwletters'])
+        self.assertEqual(pick('US-NY','newspaper-title'),['newspaperfinder'])
+        self.assertNotIn('newspaperfinder',self.ids('US-NY','census'))
+        self.assertEqual(d.route([self.by_id['news']],'US','newspaper',single=True),[])
+        request.assert_not_called()
+
+    def test_disjoint_muster_dates(self):
+        self.assertEqual(self.ids('US-FL','military').count('flmuster'),1)
+        for year in (1835,1842,1856,1858):
+            self.assertIn('flmuster',self.ids('US-FL','military',year))
+        for year in (1834,1843,1855,1859):
+            self.assertNotIn('flmuster',self.ids('US-FL','military',year))
+
     def test_county(self):
         self.assertNotIn('f95',self.ids('US-FL','census',1895,'Escambia'))
         self.assertIn('f95',self.ids('US-FL','census',1895,'Nassau County'))
         self.assertTrue(next(r for r in d.route(self.rows,'US-FL','census',1895) if r['id']=='f95')['confirm_county'])
+
+    def test_south_carolina_and_puerto_rico(self):
+        self.assertIn('scdah',self.ids('US-SC','probate',1820))
+        self.assertNotIn('scdah',self.ids('US-NC','probate',1820))
+        for area in ('PR','US-PR'):
+            self.assertIn('prhdc',self.ids(area,'church'))
+            self.assertIn('pr1872',self.ids(area,'census',1872))
+            self.assertNotIn('pr1872',self.ids(area,'census',1873))
+            self.assertIn('prlares',self.ids(area,'land',1848,'Lares'))
+            self.assertNotIn('prlares',self.ids(area,'land',1848,'Ponce'))
+        self.assertNotIn('prhdc',self.ids('US-SC','church'))
+
+    def test_uf_and_state_library_routes(self):
+        self.assertIn('ufgen',self.ids('US-FL','civil'))
+        self.assertIn('alachua',self.ids('US-FL','land',1900,'Alachua'))
+        self.assertNotIn('alachua',self.ids('US-FL','land',1900,'Escambia'))
+        for year,key in [(1842,'flmuster'),(1856,'flmuster'),(1918,'flwwi')]:
+            self.assertIn(key,self.ids('US-FL','military',year))
+            self.assertNotIn(key,self.ids('US-FL','military',1850))
+        self.assertIn('nyport',self.ids('US-NY','immigration',1900))
+        self.assertNotIn('nyport',self.ids('US-FL','immigration',1900))
+        self.assertIn('padigital',self.ids('US-PA','newspaper'))
+        self.assertNotIn('padigital',self.ids('US-FL','newspaper'))
+        self.assertIn('pa',self.ids('US-PA','civil'))
+
+    def test_state_and_territory_directory(self):
+        codes = ('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD '
+                 'MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC '
+                 'SD TN TX UT VT VA WA WV WI WY DC AS GU MP PR VI').split()
+        areas = {area for row in self.rows for area in row['areas']}
+        self.assertFalse({'US-'+code for code in codes} - areas)
+        self.assertIn('wynews',self.ids('US-WY','newspaper'))
+        self.assertNotIn('wynews',self.ids('US-CO','newspaper'))
+        self.assertIn('cgl',self.ids('VI','immigration'))
+        self.assertIn('cgl',self.ids('US-VI','immigration'))
+
+    def test_oklahoma_family_sources(self):
+        self.assertIn('okprairie',self.ids('US-OK','family'))
+        self.assertIn('okyearbooks',self.ids('US-OK','family',1930))
+        self.assertNotIn('okyearbooks',self.ids('US-OK','family',1880))
+        self.assertNotIn('okprairie',self.ids('US-TX','family'))
+        self.assertEqual(self.by_id['okcards']['alternative'],'okfiles')
+
+    def test_southern_historical_collection(self):
+        for area in ('US-NC','US-AL','US-FL','US-SC','US-VA'):
+            self.assertEqual(self.ids(area,'manuscript').count('uncshc'),1)
+        self.assertNotIn('uncshc',self.ids('US-OR','manuscript'))
+
+    def test_nc_digital_collections(self):
+        for kind in ('family','marriage','manuscript','pension','military','immigration'):
+            self.assertIn('ncdigital',self.ids('US-NC',kind))
+        self.assertNotIn('ncdigital',self.ids('US-SC','family'))
+
+    def test_civil_war_letters(self):
+        for area in ('US','US-PA','US-AL'):
+            for kind in ('military','manuscript','letters'):
+                self.assertIn('cwletters',self.ids(area,kind,1863))
+        self.assertNotIn('cwletters',self.ids('US','military',1918))
+        self.assertNotIn('cwletters',self.ids('CA','manuscript',1863))
 
     def test_year_and_scope(self):
         self.assertEqual(self.ids('us-fl','census',1945)[0],'f45')
@@ -80,7 +177,12 @@ class Directory(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, ZipFile(z) as package:
             package.extractall(tmp)
             output=subprocess.check_output([sys.executable,'scripts/discovery.py','route','US-FL','census','--year','1945'],cwd=Path(tmp)/SKILL.name)
-            self.assertEqual(json.loads(output)[0]['id'],'f45')
+            self.assertEqual([r['id'] for r in json.loads(output)],['f45'])
+            other=subprocess.check_output([sys.executable,'scripts/discovery.py','route','US-FL',
+                                           'census','--year','1945','--all','--skip','f45'],
+                                          cwd=Path(tmp)/SKILL.name)
+            self.assertGreater(len(json.loads(other)),1)
+            self.assertNotIn('f45',[r['id'] for r in json.loads(other)])
 
 
 class Checks(unittest.TestCase):

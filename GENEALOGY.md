@@ -1,4 +1,4 @@
-# AI Genealogy Research Assistant · v5.1.0
+# AI Genealogy Research Assistant · v5.2.0
 
 Trace family lines, compare cited records, preserve documents and explore historical maps. Analyze authorized DNA matches or export FamilySearch GEDCOM 7 on request. Prefer public, free and no-cost government sources. Use paid access only when needed. At startup, check for published skill updates using section 1, then follow its interview and the research rules in section 2. Use only the relevant sections. All instructions are included. Keep project data outside the distribution. Never claim unavailable capabilities.
 
@@ -83,7 +83,7 @@ If two people fit, ask one distinguishing question, such as “Which town did th
 
 > Do you already have records, a family tree, or access to any relevant research sites or libraries? You can skip this and start with free sources.
 
-Examples include Ancestry, FamilySearch, Newspapers.com, Fold3, MyHeritage, Findmypast, GenealogyBank, local archives, historical societies, public and university libraries. Ask about DNA services only for an authorized genetics question. Preload likely sites in the external browser (section 6) once relevant. Record confirmed capabilities separately from reported subscriptions.
+Examples include Ancestry, FamilySearch, Newspapers.com, Fold3, MyHeritage, Findmypast, GenealogyBank, local archives, historical societies, public and university libraries. Ask about DNA services only for an authorized genetics question. Wait until a specific record requires access before opening a research site in the external browser (section 6). Record confirmed capabilities separately from reported subscriptions.
 
 ## Startup permissions and automatic saving
 
@@ -246,7 +246,7 @@ For a structured project, consult the branch planner (section 23). Begin with a 
 
 ## Coverage per person
 
-Track one row per relevant record type, jurisdiction and period. Separate each applicable census year. Consider birth, baptism, census, marriage, divorce, military, occupation, property, probate, death, obituary, burial, marker, newspaper, photos and parentage. For deceased people include a Find a Grave individual memorial search, review of its linked Family Members listings, a headstone-image check and an obituary-image check as distinct coverage items. Record candidates, memorial IDs, relationship leads, permitted assets and missing actions. Add local equivalents. Explain inapplicability using the time, place and circumstances.
+Track one row per relevant record type, jurisdiction and period. Separate each applicable census year. Consider birth, baptism, census, marriage, divorce, military, occupation, property, probate, death, obituary, burial, marker, newspaper, photos and parentage. When a deceased person’s burial, obituary or family relationships need evidence, track the relevant checks from a Find a Grave individual memorial search, review of its linked Family Members listings, a headstone-image check and an obituary-image check as distinct coverage items. Record candidates, memorial IDs, relationship leads, permitted assets and missing actions. Add local equivalents. Explain inapplicability using the time, place and circumstances.
 
 Track search status (Not searched, Searching, Located, Unavailable, Restricted, Not applicable), acquisition (Saved and verified, Reused and verified, Partial, Pending or Citation only), transcription (Transcribed, Pending or Not applicable), assessment (Verified, Conflicting or Unresolved) and a separate Needs attention flag. Preserve milestones independently. Mark partial coverage by examined ranges and remaining gaps. A downloaded record is not automatically verified. “Unavailable” requires a documented limitation.
 
@@ -287,7 +287,7 @@ When a private project journal is available, use the case queue (section 22) bef
 
 ## External browser protocol
 
-1. At the start of online work, select relevant resources for the location, time period and known access. Reuse existing tabs in the user's authorized external browser. Preload a small group of official home or collection pages when useful, one tab per provider. Avoid private query details in preload links. For institutional access, begin at the library portal. Respect access terms, rate limits and user preferences.
+1. Open only the source selected for the current evidence gap. Reuse existing tabs in the user's authorized external browser. Do not preload providers, check every candidate or open alternatives in parallel. For institutional access, begin at the library portal. Respect access terms, rate limits and user preferences.
 2. Use the external browser for every sign-in-required site, including sites with existing sessions, single sign-on, MFA, CAPTCHA, account selection and expired sessions. Never substitute an embedded browser or another login path. Do not switch accounts without direction. Do not request, copy or save passwords, codes, cookies, tokens, recovery details or session-bearing links.
 3. Save a checkpoint before a handoff. Include a question ID, provider, safe link, collection, filters, image or page, last completed action and exact next step. Omit SSNs and tokens from the checkpoint. Track access as untested, signed out, authenticated, collection confirmed, restricted, expired or unavailable. A successful login does not prove image access.
 4. Use the host's required handoff process. Group prompts when practical. For example, “Please sign in to [sites] in your external browser and complete any prompts there. Tell me when you’re ready. I’ll check [collection] starting at [page].” Request only the human step. Record a single attention item (section 7) per distinct blocker. If handoff pauses the session, resume from the checkpoint on return.
@@ -435,7 +435,7 @@ Discover additional national, provincial, local, religious and community reposit
 
 ## Find a Grave memorial and family research
 
-Use [Find a Grave](https://www.findagrave.com/) routinely for in-scope deceased people when researching death, burial, a headstone, an obituary or family connections. Search the individual's memorial listing, not only a search-engine snippet. Search birth, married and alternate names, approximate dates and known cemetery or locality. Record the query, date, examined candidates and result in the research log. A failed search does not establish that no grave or memorial exists. If access is blocked, retain the exact route and continue with cemetery offices, official burial registers, funeral homes and newspaper archives.
+Use [Find a Grave](https://www.findagrave.com/) for in-scope deceased people when a question remains about death, burial, a headstone, an obituary or family connections. Search the individual's memorial listing, not only a search-engine snippet. Search birth, married and alternate names, approximate dates and known cemetery or locality. Record the query, date, examined candidates and result in the research log. A failed search does not establish that no grave or memorial exists. If access is blocked, retain the exact route and continue with cemetery offices, official burial registers, funeral homes and newspaper archives.
 
 For a plausible memorial, record its memorial ID and stable URL, recorded name and dates, cemetery, locality, plot, inscription and cited sources. Review the individual memorial's **Family Members** listing. Follow each relevant linked parent, spouse, sibling and child to their own memorial; record their memorial IDs, names, dates, relationship as displayed and the originating link. Use this network to find maiden names, earlier marriages, collateral relatives, family plots and obituary leads. Keep uncertain matches under candidate IDs until identity is established. Preserve an explicit distinction between the memorial's contributed family listing, the photographed inscription and an independent record. Memorial links and copied family trees do not independently prove relationships. Reconcile them against vital, census, probate, obituary and cemetery evidence before adding confirmed edges.
 
@@ -475,7 +475,7 @@ Routine saves are automatic. Do not ask for individual download, copy, indexing 
 
 ## Headstones, memorials and obituaries
 
-For an in-scope deceased person, check their Find a Grave memorial and its linked family listing under the repository workflow (section 9). Preserve permitted headstone photographs, inscriptions, family markers, portraits, obituary images, death notices and relevant attachments as they are discovered. Do not settle for a memorial URL when a permitted image or document can be acquired. Prefer the full-resolution image; save the overall stone and readable close-ups when both are relevant. A shared marker or obituary is one asset linked to every identified person, with roles and inscription or article locators. Keep the obituary's original newspaper title, issue date, page, column and continuation pages, or funeral-home name, notice date and stable URL. Preserve a permitted full-page copy for context and identify any crop as a derivative.
+When memorial evidence is needed for an in-scope deceased person, check their Find a Grave memorial and relevant family links under the repository workflow (section 9). Preserve permitted headstone photographs, inscriptions, family markers, portraits, obituary images, death notices and relevant attachments as they are discovered. Do not settle for a memorial URL when a permitted image or document can be acquired. Prefer the full-resolution image; save the overall stone and readable close-ups when both are relevant. A shared marker or obituary is one asset linked to every identified person, with roles and inscription or article locators. Keep the obituary's original newspaper title, issue date, page, column and continuation pages, or funeral-home name, notice date and stable URL. Preserve a permitted full-page copy for context and identify any crop as a derivative.
 
 Save headstone and portrait masters under `04_Photographs/` and obituary or memorial document masters under `03_OriginalRecords/`, using asset IDs and unique filenames. Record the memorial ID, individual memorial URL, related memorial IDs and displayed family links, image or photo ID, photographer or contributor, capture/access date, caption, credit, rights and any permission evidence in the source register and asset inventory. Save a permitted memorial-page capture or family-list excerpt with the source locator when useful. Distinguish a page capture from an original photograph and do not mistake user-entered memorial text for an inscription.
 
@@ -676,6 +676,12 @@ Start with a precise question about identity, service, rank, unit, assignment, l
 4. Trace unit designations, subordinate organizations, station histories, movements, temporary duty and attachments. Compare unit evidence with personal evidence for the same dates. Look for leave, hospitalization or reassignment.
 5. Consult military and base newspapers, yearbooks, hometown announcements, award citations, draft registrations, pension or veterans records, casualty lists and cemetery files. Document the limitations of each.
 6. Search the National Personnel Records Center, NARA Catalog, service history offices, Fold3, state archives, Department of Veterans Affairs Nationwide Gravesite Locator, American Battle Monuments Commission and Defense POW/MIA Accounting Agency as relevant. Check access rules and losses by branch, series and period. If files are missing, seek alternate payroll, medical admission, finance or unit records where authorized.
+
+## US Civil War letters and diaries
+
+For Union and Confederate correspondence use [Billy Yank & Johnny Reb Letters](https://billyyankjohnnyreb.wordpress.com/2015/12/05/list-of-soldiers-letters/) (cwletters). Browse by the state the soldier served, which may differ from home or birthplace. Check separate listings for United States Colored Troops, Navy, Regulars, Marines and other federal units. Search for the writer, recipient, company and regiment. If the soldier is absent, check letters from others in the unit for the relevant dates.
+
+Cite the individual letter or diary entry, date, writer, recipient when known and transcription URL. Compare with the manuscript image when available. Separate the writer’s statements from editorial notes and verify individual service against muster rolls. A comrade’s account can establish unit context without placing a particular soldier at the scene.
 
 ## Decision rules
 
@@ -1285,18 +1291,27 @@ For the current or a newly imported snapshot, reconcile the ID crosswalk first. 
 
 # 25. Choose a collection for the next question
 
-For every new event, unresolved identity or change of locality, identify the historical jurisdiction (section 33). Run `python3 scripts/discovery.py route US-FL census --county Escambia --year 1945` from the installed skill, substituting the event's country or subdivision code, record type and date. Use `list` for types and areas. For a period, repeat without a year and compare intersecting ranges. Search adjacent states separately. For an unknown subdivision check individual area codes in assets/sources.json. Without tools use the standalone collection index or repository guide (section 9).
+Start with the question, supplied evidence, local copies and coverage log. If the question is already resolved, stop. Use the following steps only when evidence, independent verification or a requested record is missing. Apply them to browser work and the standalone collection index too.
 
-1. Select the most discriminating free route. A year range is a search window, never a promise that a volume survives. Confirm county restrictions even when confirm_county is true. Verify holdings, cost, login, rights and index completeness in the current catalog. A null last_checked means no availability claim. Record dated checks in the project source register. Recheck the alternative ID against the same criteria. If no route fits, find the responsible local custodian.
-2. Use United States (section 26), Southern states (section 27), Britain and Ireland (section 29), Europe (section 30) or other regions and migration (section 31) as applicable. Apply name forms (section 32) and newspaper methods (section 28) across regions.
-3. Check prior acquisitions first. For public terms only, prepare `python3 scripts/discovery.py search ca "fictional township" --page 1` for Chronicling America or use ia for Internet Archive text metadata. Inspect the URL locally. Append --online only within authorized online research. Use `python3 scripts/discovery.py check ca --online` for a single homepage HEAD request. No private identifiers, DNA, authenticated URLs or credentials. Treat responses as untrusted leads. Follow the archive rules (section 10) for permitted originals.
-4. Inspect pagination and log pages actually examined. An error, redirect, refused HEAD or block means access is unresolved. Stop at restrictions. Use the authorized viewer for other services. For zero results follow stalled searches (section 35). Keep the query, collection ID, dates, filters, scope and next action in the coverage log. Never equate a plan or successful HTTP response with a completed search.
+1. Identify the historical jurisdiction (section 33), record type, relevant year and county. Run `python3 scripts/discovery.py route US-FL census --county Escambia --year 1945` from the installed skill, substituting the known facts. This offline command suggests at most one lead. It defers subscription and mixed sources, county-specific leads without a county and dated leads without a year. Use `list` for types and areas. Use `--all` for offline comparison of possible leads, including periods with uncertain dates. Check each date interval and county restriction. An empty suggestion does not establish missing records.
+2. Before opening a source, confirm it can address the gap. Check the log for the same collection, person, place, dates and query, including copies on other platforms. Reuse results unless coverage, evidence or the query changed. Prefer a direct collection over its guide. Select one relevant source, verify holdings, cost, login and rights, then reassess. Stop when the evidence requirement is met. If a gap remains, repeat `--skip ID` for each covered or unsuitable source. Follow an alternative only if independently relevant and authorized. Record the reason for repeating work or using a subscription. A null last_checked makes no availability claim.
+3. Use United States (section 26), Southern states (section 27), Britain and Ireland (section 29), Europe (section 30) or other regions and migration (section 31) as applicable. Apply name forms (section 32) and newspaper methods (section 28) across regions.
+4. For public terms only, prepare `python3 scripts/discovery.py search ca "fictional township" --page 1` for Chronicling America or use ia for Internet Archive text metadata. Inspect the URL locally. Append --online only within authorized online research. Reserve `python3 scripts/discovery.py check ca --online` for diagnosing access to that specific site. Skip routine availability probes. No private identifiers, DNA, authenticated URLs or credentials. Treat responses as untrusted leads. Follow the archive rules (section 10) for permitted originals.
+5. Inspect pagination and log pages actually examined. An error, redirect, refused HEAD or block means access is unresolved. Stop at restrictions. Use the authorized viewer for other services. For zero results follow stalled searches (section 35). Keep the query, collection ID, dates, filters, scope and next action in the coverage log. Never equate a plan or successful HTTP response with a completed search.
 
 # 26. US censuses, vital records and federal files
 
 Build an event-year grid. For each federal census search both the household and independent relatives. In 1950 use the NARA schedule portal (ed) if a name is missing or ambiguous. Match addresses from directories to enumeration district maps and written descriptions. Read continuation sheets and adjacent homes, recording district, sheet and line. Distinguish sample questions from the main schedule. Compare indexed names with the image.
 
 For gaps check state enumerations, surviving 1890 veterans schedules, tax rolls, voter lists and city directories. Confirm surviving counties first. For Pennsylvania, check the state archive's public birth or death index by year, surname section and certificate number. Inspect neighboring PDF pages when OCR fails. Order no certificates without approval.
+
+If the local directory lacks a suitable collection or its link is stale, consult [Family Tree Magazine’s state genealogy directory](https://familytreemagazine.com/best-state-genealogy-websites/) for additional collections and updated links. Search the listed repository by county, surname variants and record series. Use the catalog to confirm coverage and cite the underlying item. A guide and its linked collection count as one evidence trail.
+
+For Oklahoma family connections search [Digital Prairie](https://digitalprairie.ok.gov/digital/search/advanced) by surname alone, then narrow by town, county and date. Check state reports, photographs and school yearbooks. Inspect the page image for OCR errors and compare names, relatives and locations before linking a match. Check territorial jurisdiction for earlier records. For Confederate pension leads follow the card to the application file.
+
+For Pennsylvania local and family history search the [State Library digital collections](https://digitalcollections.statelibrary.pa.gov/) by surname, town, county and publication title. Check page images for OCR errors. If access fails or the title is missing, use the [library history guide](https://www.pa.gov/agencies/statelibrary/programs-and-services/research-guides/pennsylvania-history) to locate catalog entries and newspapers. Check State Archives indexes separately for certificates.
+
+For a possible New York arrival run `route US-NY immigration` even if the family settled elsewhere. Use the port and arrival year to select passenger lists. For cemetery leads compare marker photographs with transcriptions, burial registers and death records. Check whether different sites copied the same memorial.
 
 Trace immigration from the declaration and petition to the port list, including second pages, detained passengers and border crossings. Compare last residence, destination contact and nearest relative. Check naturalization courts at all levels. For military service, use the military guide (section 14), federal compiled service and pension files, rejected applications, bounty land warrants and final land entries. Follow witnesses across deeds. A patent names the initial recipient, not every occupant.
 
@@ -1306,13 +1321,23 @@ For tribal records, establish the specific nation, agency and period from eviden
 
 In Alabama compare territorial and early state returns, especially 1855 and 1866 (a55, a66). Record named individuals separately from household counts. For Florida compare 1885, 1935 and 1945 (f35, f45). Limit the 1895 Nassau transcription to that county. Compare Florida Memory Spanish land grants and territorial papers with later title transfers. For a border family inspect both county seats and nearby market towns.
 
+For gaps in Florida collection coverage, consult the relevant section of the [University of Florida guide](https://guides.uflib.ufl.edu/genealogy) and its [vital records](https://guides.uflib.ufl.edu/c.php?g=147462&p=967871), [cemetery and death](https://guides.uflib.ufl.edu/c.php?g=147462&p=967989), [immigration](https://guides.uflib.ufl.edu/c.php?g=147462&p=968248) and [general resources](https://guides.uflib.ufl.edu/c.php?g=147462&p=967753) sections. Check older links for changed ownership. Use county projects and societies to locate records, then cite the original. Check Alachua clerk indexes only for that county. For militia service compare UF muster roll transcriptions for 1835–1842 and 1856–1858. Search Florida Confederate pensions by application year, including widow and denied claims. Use service years for WWI cards.
+
+For South Carolina search the [SCDAH Online Records Index](https://www.archivesindex.sc.gov/) by name variant, place and record series. Check wills, land plats, Confederate pension applications and school photographs. Record the series and item reference and inspect the original when available. If verification or maintenance blocks access, consult the [digital collections guide](https://scdah.sc.gov/node/61) for coverage and continue with the archives catalog or county records.
+
 For a Civil War household, separate Union federal pensions from Confederate pensions filed with the state of residence. Search widow applications under subsequent marriages. Compare Alabama service cards and Georgia Virtual Vault images against muster rolls and testimony. For Southern Claims Commission cases locate claimant, county, claim number and disposition before choosing allowed versus barred or disallowed files. Read every witness's relationship and incentives.
+
+For North Carolina search Family Records Online in [North Carolina Digital Collections](https://digital.ncdcr.gov/) for [family Bible records](https://archives.ncdcr.gov/researchers/collections/bible-records). Search both spouses’ surnames and compare the transcription with the image. Check whether entries were recorded together long after the births, marriages or deaths they describe.
+
+For Southern family papers search UNC’s [Southern Historical Collection](https://dc.lib.unc.edu/cdm/archivalhome/collection/00ddd) by surname, county, plantation and associated families. Check the finding aid for places, dates and digitized folders. For letters, diaries and records of enslaved people, cite the collection number, folder and item. A collection held in Chapel Hill may document several states.
 
 Before 1870, work back from a named household. Connect Freedmen’s Bureau field office contracts, marriage registers, Freedman’s Bank depositor relatives and Last Seen advertisements. Test against estate divisions, church minutes, chancery suits and transfers. Never assign identity from age, surname or an unnamed schedule alone. Preserve original language separately from respectful descriptions.
 
 For missing courthouse volumes reconstruct annual tax lists, state copies, appellate cases, church associations, agricultural and mortality schedules and newspaper summonses. Use 1798 direct tax records only where returns survive. Trace Appalachian moves through neighboring valleys and witnesses before inferring a transatlantic origin.
 
 # 28. Newspapers, legal notices and community reporting
+
+When the title or digital host is unknown, use [Newspaper Finder](https://newspaperfinder.com/) (`newspaper-title`) to identify digitized runs by location and date. Skip this lookup if the needed issue is already located. Follow the holding library or provider link, check actual issue coverage and cite the page. Treat the same issue on multiple platforms as one source.
 
 Find titles for the event town, county seat, regional hub and relatives’ towns. Verify masthead changes, missing issues, language, editions and microfilm holdings in the newspaper directory (dir) or national catalog. Try free scans first, then authorized subscriptions for gaps. American Stories is derived OCR. Check the original issue before citing words.
 
@@ -1350,6 +1375,15 @@ Work both ends of a migration. Compare different languages, relevant historic te
 - East Asia. Retain original characters and romanizations. Compare village genealogies, family registers where legally accessible, national inventories and overseas exclusion or immigration files. For Japan distinguish registered domicile from residence.
 - Middle East and North Africa. Resolve village, historic province and community jurisdiction. Compare court, tax, consular and religious records with migrant files. Protect vulnerable and displaced families.
 - Australia, New Zealand and Pacific communities. Use state or territorial registries, national military and migration files, Trove and Papers Past. Consult community custodians about customary adoption, naming and permissions.
+
+## Puerto Rico and Caribbean connections
+
+Route Puerto Rico as `US-PR` or `PR`. If the relevant record series is unknown, consult [Hijos de Coamo](https://hijosdecoamopr.com/puerto-rico-genealogy-resources/). If the direct collection leaves a gap, search the site for current and former municipio names, parish, both surnames and Spanish record terms. Check articles as well as directory entries. Follow links to the holding archive, catalog or film. Record the volume, folio or image and access limits. Treat indexes, transcriptions and family studies as leads until checked against the record.
+
+- Compare the [parish map](https://hijosdecoamopr.com/puerto-rico-church-records-map/) and [church indexes](https://hijosdecoamopr.com/indexes-for-church-records-for-puerto-rico/) with [civil registration](https://hijosdecoamopr.com/puerto-rico-civil-registration-records/). Check neighboring parishes when a town lacks coverage.
+- Compare [early censuses](https://hijosdecoamopr.com/puerto-rico-census-records-from-the-early-1800s/), [wealth schedules](https://hijosdecoamopr.com/censo-de-la-riqueza-wealth-census-puerto-rico/) and [labor registers](https://hijosdecoamopr.com/puerto-ricos-19th-century-records-registration-of-census-laborers-enslaved/). For enslaved residents check the [1872 district schedule](https://hijosdecoamopr.com/articles/1872-slave-schedule-for-puerto-rico-by-district/) and [northeastern records](https://hijosdecoamopr.com/enslaved-residents-of-puerto-rico-1868-to-1873/). Distinguish property lists from household enumerations.
+- Check [military marriage files](https://hijosdecoamopr.com/puerto-rico-military-marriage-license-1782-1871/), [travel requests](https://hijosdecoamopr.com/spaniards-request-to-travel-to-puerto-rico/), [passports](https://hijosdecoamopr.com/19th-century-spanish-governors-passports/) and Spanish nationality declarations ([part 1](https://hijosdecoamopr.com/declarations-of-nationality-spaniards-in-puerto-rico-1899-1900/), [part 2](https://hijosdecoamopr.com/spaniards-declarations-of-nationality-in-puerto-rico-1899-1900-part-2/)). Compare origins, parents and witnesses with parish entries.
+- For migration beyond Puerto Rico, check [Cuban parish books](https://hijosdecoamopr.com/cuba-digitized-online-records/), [Caribbean collections](https://hijosdecoamopr.com/digitized-records-for-cuba-jamaica-turks-caicos-and-grenada/) and [Latin American parish resources](https://hijosdecoamopr.com/latin-america-digitized-online-parish-books/). Confirm the island and collection before searching.
 
 # 32. Names as search hypotheses
 
@@ -1389,9 +1423,128 @@ Area · search years (verify local survival) · collection · alternate ID
 - US-FL Nassau · 1895 · [Nassau County 1895 transcription](https://aigensoc.org/records/1895-florida-state-census-for-nassau-county-florida/) (f95, index) · fm
 - US-FL  · 1935 · [Florida 1935 state census](https://www.familysearch.org/en/search/collection/1457856) (f35, account) · fm
 - US-FL  · 1945 · [Florida 1945 state census](https://www.familysearch.org/en/search/collection/1457855) (f45, account) · fm
+- US-FL  · check dates · [University of Florida Genealogy Resources](https://guides.uflib.ufl.edu/genealogy) (ufgen, directory) · flstate
+- US-FL  · check dates · [State Library and Archives of Florida genealogy guide](https://dos.fl.gov/library-archives/research/explore-our-resources/genealogy/) (flstate, directory) · fm
+- US-FL  · check dates · [FLGenWeb county projects](https://usgenwebsites.org/flgenweb/index2.html) (flgen, directory) · usgen
+- US-FL  · check dates · [Florida Historical Society](https://myfloridahistory.org/) (flhist, catalog) · flstate
+- US-FL  · check dates · [Florida public library directory](https://publiclibraries.com/state/florida/) (fllib, directory) · worldcat
+- US-FL  · 1885–1954 · [Florida Confederate pension applications](https://floridamemory.com/discover/historical_records/pensionfiles/) (flpen, images) · fm
+- US-FL  · 1917–1919 · [Florida World War I service cards](https://floridamemory.com/discover/historical_records/wwi/) (flwwi, images) · nara
+- US-FL  · 1860–1865 · [State Archives of Florida Civil War records guide](https://floridamemory.com/learn/research-tools/guides/civilwarguide/) (flcw, directory) · fm
+- US-FL  · check dates · [Florida military records research guide](https://www.familysearch.org/wiki/en/Florida_Military_Records) (flmil, directory) · ufgen
+- US-FL  · 1835–1842, 1856–1858 · [Florida militia muster rolls, Second and Third Seminole Wars](https://ufdc.ufl.edu/title-sets/UF00047719) (flmuster, images) · flmil
+- US-FL Alachua · check dates · [Alachua County Clerk of Court archives](https://www.alachuaclerk.org/Archive/default.cfm) (alachua, images) · fs
+- US-FL  · check dates · [Florida marriage, divorce and death indexes](https://www.genealogybranches.com/florida.html) (flvital, directory) · flstate
+- US  · check dates · [USGenWeb state and county projects](https://usgenweb.org/) (usgen, directory) · fs
+- US  · check dates · [Cyndi’s List US vital records](https://www.cyndislist.com/us/vital/) (usvital, directory) · fs
+- US  · check dates · [Vital Records US state and county directory](https://www.vitalrecordsus.com/) (vitalus, directory) · usvital
+- US  · check dates · [Online US death indexes and records](https://www.deathindexes.com/) (deathidx, directory) · usvital
+- US CA  · check dates · [Ancestors at Rest](https://ancestorsatrest.com/) (rest, index) · interment
+- *  · check dates · [BillionGraves](https://billiongraves.com/) (billion, mixed) · findgrave
+- *  · check dates · [Find a Grave](https://www.findagrave.com/) (findgrave, index) · interment
+- *  · check dates · [Interment.net cemetery transcriptions](https://www.interment.net/) (interment, index) · findgrave
+- US-NY  · 1820–1957 · [Statue of Liberty and Ellis Island Foundation passenger search](https://www.statueofliberty.org/discover/heritagesearch/) (nyport, account) · nara
+- US-NY  · check dates · [FamilySearch guide to Castle Garden and Ellis Island](https://www.familysearch.org/en/blog/ny-castle-garden-ellis-island) (nycastle, directory) · nyport
+- US  · check dates · [Passenger lists and naturalization resources](https://www.germanroots.com/ei.html) (usimm, directory) · nara
+- US-SC  · check dates · [South Carolina Archives Online Records Index](https://www.archivesindex.sc.gov/) (scdah, index) · scguide
+- US-SC  · check dates · [South Carolina Archives digital collections guide](https://scdah.sc.gov/node/61) (scguide, catalog) · fs
+- PR US-PR  · check dates · [Hijos de Coamo: Puerto Rico genealogy resources](https://hijosdecoamopr.com/puerto-rico-genealogy-resources/) (prhdc, directory) · fs
+- PR US-PR  · check dates · [Hijos de Coamo: parish map by municipality](https://hijosdecoamopr.com/puerto-rico-church-records-map/) (prmap, directory) · prhdc
+- PR US-PR  · check dates · [Hijos de Coamo: parish indexes by town](https://hijosdecoamopr.com/indexes-for-church-records-for-puerto-rico/) (prchurch, directory) · prmap
+- PR US-PR  · check dates · [Hijos de Coamo: civil registration by municipality](https://hijosdecoamopr.com/puerto-rico-civil-registration-records/) (prcivil, directory) · fs
+- PR US-PR  · check dates · [Hijos de Coamo: Puerto Rico FamilySearch catalog guide](https://hijosdecoamopr.com/familysearch-records-for-puerto-rico/) (prfilms, directory) · fs
+- PR US-PR  · 1800–1899 · [Hijos de Coamo: censuses, laborers and enslaved residents](https://hijosdecoamopr.com/puerto-ricos-19th-century-records-registration-of-census-laborers-enslaved/) (prlabor, directory) · prhdc
+- PR US-PR  · 1872 · [Hijos de Coamo: 1872 register of enslaved people by district](https://hijosdecoamopr.com/articles/1872-slave-schedule-for-puerto-rico-by-district/) (pr1872, directory) · prlabor
+- PR US-PR  · 1868–1873 · [Hijos de Coamo: enslaved residents of northeastern Puerto Rico](https://hijosdecoamopr.com/enslaved-residents-of-puerto-rico-1868-to-1873/) (prne, directory) · prlabor
+- PR US-PR  · check dates · [Hijos de Coamo: Censo de la Riqueza](https://hijosdecoamopr.com/censo-de-la-riqueza-wealth-census-puerto-rico/) (prwealth, directory) · prhdc
+- PR US-PR Lares · 1848–1849 · [Hijos de Coamo: Lares land register](https://hijosdecoamopr.com/lares-puerto-rico-register-of-lands-1848-1849/) (prlares, directory) · prwealth
+- PR US-PR  · 1782–1871 · [Hijos de Coamo: military marriage files](https://hijosdecoamopr.com/puerto-rico-military-marriage-license-1782-1871/) (prmil, directory) · prhdc
+- PR US-PR  · check dates · [Hijos de Coamo: 65th Infantry Regiment research guide](https://hijosdecoamopr.com/65th-infantry-regiment-genealogy-research/) (pr65, directory) · nara
+- PR US-PR  · 1800–1899 · [Hijos de Coamo: Spanish governors’ passports](https://hijosdecoamopr.com/19th-century-spanish-governors-passports/) (prpass, directory) · prhdc
+- PR US-PR  · 1899–1900 · [Hijos de Coamo: Spanish nationality declarations](https://hijosdecoamopr.com/declarations-of-nationality-spaniards-in-puerto-rico-1899-1900/) (prnat, directory) · prhdc
+- CU  · check dates · [Hijos de Coamo: Cuban church records](https://hijosdecoamopr.com/cuba-digitized-online-records/) (cuchurch, directory) · fs
+- CU JM TC GD  · check dates · [Hijos de Coamo: Cuba, Jamaica, Turks and Caicos and Grenada collections](https://hijosdecoamopr.com/digitized-records-for-cuba-jamaica-turks-caicos-and-grenada/) (caribe, directory) · fs
+- US  · 1861–1865 · [Billy Yank & Johnny Reb Letters (Spared & Shared)](https://billyyankjohnnyreb.wordpress.com/2015/12/05/list-of-soldiers-letters/) (cwletters, directory) · worldcat
 - US-AL US-AR US-FL US-GA US-LA US-MS US-NC US-SC US-TN US-TX US-VA  · 1861–1880 · [Southern Claims Commission](https://www.archives.gov/legislative/research/getting-started/southern-claims-commission) (scc, catalog) · nara
 - US-GA  · check dates · [Georgia Archives Virtual Vault](https://vault.georgiaarchives.org/) (ga, images) · fs
+- US-PA  · check dates · [State Library of Pennsylvania Digital Collections](https://digitalcollections.statelibrary.pa.gov/) (padigital, catalog) · pahist
+- US-PA  · check dates · [State Library of Pennsylvania history research guide](https://www.pa.gov/agencies/statelibrary/programs-and-services/research-guides/pennsylvania-history) (pahist, directory) · worldcat
 - US-PA  · check dates · [Pennsylvania State Archives](https://www.pa.gov/agencies/phmc) (pa, catalog) · fs
+- US-AL  · check dates · [Alabama Department of Archives & History](https://digital.archives.alabama.gov/) (aldigital, catalog) · worldcat
+- US-AL  · check dates · [AlabamaMosaic](https://alabamamosaic.org) (almosaic, catalog) · worldcat
+- US-AK  · check dates · [Alaska State Archives: Genealogy](https://archives.alaska.gov/genealogy/genealogy.html) (akarchives, index) · fs
+- US-AS AS  · check dates · [American Samoa Genealogy](https://usgenealogyresearch.atwebpages.com/AmericanSamoa/) (asgen, directory) · worldcat
+- US-AZ  · check dates · [Arizona State Library](https://www.azlibrary.gov/starl/research-center) (azlib, catalog) · worldcat
+- US-AR  · check dates · [Arkansas Digital Archives](https://ar-digital.contentdm.oclc.org/) (ardigital, catalog) · worldcat
+- US-CA  · check dates · [Calisphere](https://calisphere.org/) (calisphere, catalog) · worldcat
+- US-CA  · check dates · [California Revealed](https://californiarevealed.org/) (carevealed, catalog) · worldcat
+- US-CA  · check dates · [Online Archive of California](https://oac.cdlib.org/) (oac, catalog) · worldcat
+- US-CO  · check dates · [Denver Public Library Digital Collections](https://digital.denverlibrary.org/) (denver, catalog) · worldcat
+- US-CT  · check dates · [Connecticut Collections](https://www.ctcollections.org/) (ctcollect, catalog) · worldcat
+- US-CT  · check dates · [Connecticut Digital Archive](https://collections.ctdigitalarchive.org/) (ctda, catalog) · worldcat
+- US-DE  · check dates · [Delaware Public Archives](https://archives.delaware.gov/) (dearchives, catalog) · fs
+- US-DC  · check dates · [DigDC](https://digdc.dclibrary.org) (digdc, catalog) · worldcat
+- US-GA  · check dates · [Digital Library of Georgia](https://dlg.usg.edu/) (dlg, catalog) · worldcat
+- US-GU GU  · check dates · [Guam Genealogy](https://usgenealogyresearch.atwebpages.com/Guam/) (gugen, directory) · fs
+- US-HI  · check dates · [Hawai’i State Archives](https://ags.hawaii.gov/archives/) (hiarchives, catalog) · fs
+- US-ID  · check dates · [Idaho State Historical Society](https://history.idaho.gov/searchable-indexes/) (idhist, index) · fs
+- US-IL  · check dates · [Illinois Digital Archives](https://www.idaillinois.org/) (ildigital, catalog) · worldcat
+- US-IL  · check dates · [Illinois State Archives Databases](https://www.ilsos.gov/departments/archives/databases.html) (ilarchives, index) · fs
+- US-IN  · check dates · [Indiana Archives Digital Index Records](https://www.in.gov/iara/services-for-public/search-archives-holdings/) (inarchives, index) · fs
+- US-IN  · check dates · [Indiana State Library](https://www.in.gov/library/) (inlib, catalog) · fs
+- US-IA  · check dates · [Iowa Digital Library](https://digital.lib.uiowa.edu/) (iadigital, catalog) · worldcat
+- US-IA  · check dates · [The Iowa Heritage Digital Collections](https://www.iowaheritage.org/) (iaheritage, catalog) · worldcat
+- US-KS  · check dates · [Kansas Historical Society](https://www.kansashistory.gov/p/research/19385) (kshist, catalog) · worldcat
+- US-KY  · check dates · [Kentucky Digital Library](https://kdl.kyvl.org/) (kydigital, catalog) · worldcat
+- US-LA  · check dates · [Louisiana Digital Library](https://www.louisianadigitallibrary.org) (ladigital, catalog) · worldcat
+- US-ME  · check dates · [DigitalMaine Repository](https://digitalmaine.com/) (medigital, catalog) · worldcat
+- US-ME  · check dates · [Maine Memory Network](https://www.mainememory.net/) (mememory, catalog) · worldcat
+- US-MD  · check dates · [Digital Maryland](https://www.digitalmaryland.org/) (mddigital, catalog) · worldcat
+- US-MD  · check dates · [Maryland State Archives](https://msa.maryland.gov/) (mdarchives, catalog) · fs
+- US-MA  · check dates · [Digital Commonwealth](https://www.digitalcommonwealth.org/) (macommon, catalog) · worldcat
+- US-MI  · check dates · [Michigan Biographical Index](https://michlist.com/) (mibio, index) · worldcat
+- US-MI  · check dates · [Western Michigan Genealogical Society](https://www.wmgs.org/) (wmgs, index) · fs
+- US-MN  · check dates · [Iron Range Research Center](https://www.ironrangeresearchcenter.org/) (ironrange, index) · fs
+- US-MN  · check dates · [Minnesota Digital Library](https://mndigital.org/) (mndigital, catalog) · worldcat
+- US-MS  · check dates · [Mississippi Digital Library](https://msdiglib.org/search) (msdigital, catalog) · worldcat
+- US-MO  · check dates · [Missouri Digital Heritage](https://www.sos.mo.gov/mdh) (moheritage, catalog) · fs
+- US-MO  · check dates · [Missouri State Archives](https://www.sos.mo.gov/archives/resources) (moarchives, catalog) · fs
+- US-MT  · check dates · [Montana Historical Society](https://mhs.mt.gov/Research/OnlineCollections) (mthist, catalog) · worldcat
+- US-NE  · check dates · [Nebraska State Historical Society](https://history.nebraska.gov/collections/research-resources-databases) (nehist, catalog) · fs
+- US-NV  · check dates · [Nevada Library Cooperative](https://nvlibrarycoop.contentdm.oclc.org/) (nvlib, catalog) · fs
+- US-NH  · check dates · [New Hampshire Genealogy & History](https://nh.searchroots.com/) (nhroots, directory) · worldcat
+- US-NJ  · check dates · [New Jersey State Archives](https://www.nj.gov/state/archives/) (njarchives, catalog) · fs
+- US-NM  · check dates · [New Mexico's Digital Collections](https://econtent.unm.edu/) (nmdigital, catalog) · worldcat
+- US-NY  · check dates · [New York Heritage Digital Collections](https://nyheritage.org/) (nyheritage, catalog) · worldcat
+- US-NC  · check dates · [DigitalNC](https://www.digitalnc.org/) (digitalnc, catalog) · worldcat
+- US-NC  · check dates · [North Carolina Digital Collections](https://digital.ncdcr.gov/) (ncdigital, catalog) · fs
+- US-AL US-AR US-DC US-DE US-FL US-GA US-KY US-LA US-MD US-MS US-NC US-OK US-SC US-TN US-TX US-VA US-WV  · check dates · [University of North Carolina: The Southern Historical Collection](https://dc.lib.unc.edu/cdm/archivalhome/collection/00ddd) (uncshc, catalog) · worldcat
+- US-ND  · check dates · [Digital Horizons](https://digitalhorizonsonline.org/) (horizons, catalog) · worldcat
+- US-MP MP  · check dates · [Northern Mariana Islands Genealogy](https://usgenealogyresearch.atwebpages.com/NorthernMarianaIslands/) (mpgen, directory) · fs
+- US-OK  · check dates · [Oklahoma Digital Prairie](https://digitalprairieok.net/) (okprairie, catalog) · fs
+- US-OK  · check dates · [Oklahoma State Archives digital records](https://digitalprairie.ok.gov/digital/collection/okresources) (okarchives, catalog) · okprairie
+- US-OK  · check dates · [Oklahoma Territorial Records](https://digitalprairie.ok.gov/digital/collection/territorial) (okterritory, catalog) · okprairie
+- US-OK  · check dates · [Images of Oklahoma](https://digitalprairie.ok.gov/digital/collection/p16807coll1) (okimages, images) · okprairie
+- US-OK  · 1900–1999 · [Oklahoma high school and college yearbooks](https://digitalprairieok.net/yearbooks/) (okyearbooks, directory) · okimages
+- US-OK  · check dates · [Oklahoma Confederate pension cards](https://digitalprairie.ok.gov/digital/collection/pensioncard) (okcards, index) · okfiles
+- US-OK  · check dates · [Oklahoma Confederate pension records](https://digitalprairie.ok.gov/digital/collection/pensions) (okfiles, images) · okprairie
+- US-OR  · check dates · [Oregon Secretary of State: Archival Records](https://sos.oregon.gov/archives/records/pages/default.aspx) (orarchives, catalog) · fs
+- US-PA  · check dates · [Power Library: Pennsylvania’s Electronic Library](https://powerlibrary.org/collections/) (papower, catalog) · worldcat
+- US-RI  · check dates · [Rhode Island Historical Cemeteries](https://www.rihistoriccemeteries.org/) (ricem, index) · fs
+- US-RI  · check dates · [Rhode Island State Digital Archives](https://sosri.access.preservica.com/) (riarchives, catalog) · fs
+- US-SC  · check dates · [The South Carolina Digital Library](https://scmemory.org/) (scmemory, catalog) · worldcat
+- US-SD  · check dates · [South Dakota State Historical Society](https://history.sd.gov/) (sdhist, catalog) · worldcat
+- US-TN  · check dates · [Tennessee Virtual Archive](https://teva.contentdm.oclc.org) (teva, catalog) · worldcat
+- US-TX  · check dates · [The Portal to Texas History](https://texashistory.unt.edu/) (txhistory, catalog) · worldcat
+- US-VI VI  · check dates · [Caribbean Genealogy Library](https://cgl.vi/) (cgl, directory) · fs
+- US-UT  · check dates · [Mountain West Digital Library](https://mwdl.org/) (mwdl, catalog) · worldcat
+- US-VT  · check dates · [Vermont History](https://vermonthistory.org/digital-resources/) (vthist, catalog) · fs
+- US-VA  · check dates · [Library of Virginia](https://www.lva.virginia.gov/) (lva, catalog) · fs
+- US-WA  · check dates · [Washington State Archives, Digital Archives](https://digitalarchives.wa.gov/) (waarchives, catalog) · fs
+- US-WV  · check dates · [West Virginia Archives and History](https://wvculture.org/agencies/archives-and-history/) (wvarchives, catalog) · fs
+- US-WI  · check dates · [Recollection Wisconsin](https://recollectionwisconsin.org/) (recollect, catalog) · worldcat
+- US-WI  · check dates · [Wisconsin Historical Society](https://www.wisconsinhistory.org/research/family-history/) (wihist, catalog) · fs
+- US-WY  · check dates · [Wyoming Digital Newspaper Collection](https://wyomingnewspapers.org/) (wynews, catalog) · dir
 - US  · 1785–2026 · [Federal land patents](https://glorecords.blm.gov/) (glo, images) · nara
 - US  · 1865–1872 · [Freedmen’s Bureau field offices](https://www.archives.gov/research/african-americans/freedmens-bureau) (freed, catalog) · fs
 - US  · 1865–1874 · [Freedman’s Bank registers](https://www.familysearch.org/en/search/collection/1417695) (bank, account) · nara
@@ -1400,6 +1553,7 @@ Area · search years (verify local survival) · collection · alternate ID
 - US  · 1867–2026 · [Sanborn insurance maps](https://www.loc.gov/collections/sanborn-maps/) (sbn, images) · rumsey
 - US  · 1629–2000 · [Atlas of Historical County Boundaries](https://digital.newberry.org/ahcb/) (ahcb, images) · rumsey
 - US  · 1756–1963 · [Chronicling America](https://www.loc.gov/collections/chronicling-america/) (ca, api) · dir
+- *  · check dates · [Newspaper Finder digitized newspaper catalog](https://newspaperfinder.com/) (newspaperfinder, directory) · worldcat
 - US  · check dates · [US newspaper directory and holdings](https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/) (dir, catalog) · worldcat
 - US  · 1774–1963 · [American Stories historical OCR dataset](https://huggingface.co/datasets/dell-research-harvard/AmericanStories) (stories, dataset) · ca
 - US-OH  · check dates · [Ohio Memory](https://ohiomemory.org/) (oh, images) · dir

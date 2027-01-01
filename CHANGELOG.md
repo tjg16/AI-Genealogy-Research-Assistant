@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.2.0 · 2027-01-01
+
+- Choose from 201 sources, including collections for every US state, Washington, DC, and five territories. New guides cover Puerto Rico, Southern manuscripts, Civil War letters and digitized newspaper discovery.
+- Check saved evidence first and open one relevant collection at a time. The skill no longer preloads research sites.
+- The offline `discovery.py route` command now suggests at most one source by default. Use `--all` to restore the full candidate list and repeat `--skip ID` to exclude sources already checked.
+- Reject duplicate source addresses during builds. The Florida militia rolls now use one ID, `flmuster`, with separate search periods for 1835–1842 and 1856–1858. Replace `flmuster2` and `flmuster3` with `flmuster` in saved commands.
+
 ## 5.1.0 · 2027-01-01
 
 - Automatically route requested family photo repairs to [AI Photo Restoration Assistant](https://github.com/tjg16/AIPhotoRestorationAssistant) 1.x. Install its local runtime and models separately.
