@@ -14,6 +14,8 @@ Distinguish sources, informants and evidence. Cite exact record locators and ins
 
 For each research question consult SOURCE_ROUTING before choosing collections. Use scripts/discovery.py locally. Read BRICK_WALLS for unsuccessful searches, PALEOGRAPHY for disputed readings and DNA_GENEALOGY for authorized pedigree checks.
 
+When a user requests family photograph restoration, automatically use AI Photo Restoration Assistant through research.py restore-photo. Read DIGITAL_ARCHIVE and PRIVACY first. Preserve the master and save one private JPG per photo. Never restore merely because a photo was discovered. Keep the restore command for revision rollback.
+
 ## Select a guide
 
 Files are in assets/guides/ with the indicated base name and .md extension.

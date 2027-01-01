@@ -1,4 +1,4 @@
-# AI Genealogy Research Assistant · v5.0.0
+# AI Genealogy Research Assistant · v5.1.0
 
 Trace family lines, compare cited records, preserve documents and explore historical maps. Analyze authorized DNA matches or export FamilySearch GEDCOM 7 on request. Prefer public, free and no-cost government sources. Use paid access only when needed. At startup, check for published skill updates using section 1, then follow its interview and the research rules in section 2. Use only the relevant sections. All instructions are included. Keep project data outside the distribution. Never claim unavailable capabilities.
 
@@ -451,6 +451,16 @@ Index each collection by country, state or province, county, period, record type
 - Look for local-language parish archives, gazetteers, cadastral plans, notarial records and digital libraries. Examples include Gallica, Europeana, Archivportal-D, Trove and Library and Archives Canada. Verify exact coverage, availability and rights each run.
 
 # 10. Preserve documents and photographs
+
+## Restore family photographs
+
+When the user requests restoration, repair or enhancement of a family photograph, automatically choose [AI Photo Restoration Assistant](https://github.com/tjg16/AIPhotoRestorationAssistant). Apply the same route to an authorized restoration step in a larger task. Discovery, cataloging, matching, OCR and publication do not by themselves authorize restoration.
+
+1. Confirm the intended project and master. Check copying rights, project permissions and privacy (section 3), including visible identifiers, metadata and handwritten margins. Never process a restricted or unreviewed original. Use the existing permitted master under 04_Photographs. Do not create another master just to run the tool.
+2. After review run `python3 research.py restore-photo PROJECT 04_Photographs/A012.tif --reviewed` from the installed genealogy skill. Substitute the project root and project-relative master. The flag records that you completed review. Never ask the user to choose the tool or repeat permission already given. Use faithful treatment by default. Only colorize, change the historical tone or reconstruct missing detail when authorized. For selected scratches use repeated `--stroke X1 Y1 X2 Y2 WIDTH`. For advanced treatments follow the companion skill's genealogy workflow with the same safeguards. The separate `research.py restore` command rolls back structured data.
+3. For a standalone photo outside the archive, use the companion's local `photo-restore restore` command directly after the same checks. Never silently import the photo. If the local engine, permission, models or evidence of a safe source are missing, report the specific gap and leave that photo pending. No external processor, automatic download or alternate output.
+4. Verify exactly one high-quality JPG per source in 04_Photographs/Restored for project photos. Check the result against the original, including faces and writing. Do not overwrite, generate variants, save a sidecar or rerun on the derivative. If a previous result exists, compare it with the existing inventory before reuse. If a check fails, report the issue and withhold the result from display.
+5. Return the verified path, source and derivative checksums, treatment and tool version. If inventory edits are in scope, link the derivative to its master asset ID in the existing inventory with date, reviewer, credit and rights. Label inferred details and colors. Cite the master for facts. Keep restoration separate from identification, tree edits, atlas inclusion and publication.
 
 ## Save at discovery
 
@@ -954,6 +964,7 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Follow an ancestor's journey | Open Migration and distinguish dated stops from travel assumptions. |
 | Make a personal booklet | Build a printable account with places, relatives, sources and historical context (section 24). |
 | Compare lifetimes and occupations | Show Family figures with sample sizes and overlapping lives. |
+| Restore or repair a family photograph | Automatically use AI Photo Restoration Assistant via the photograph workflow (section 10). Verify one private JPG and its link to the master. |
 | Match photos and reuse corrections | Review workshop candidates and preview saved rules after reconciling IDs. |
 | Show who was living in a year | Refresh the atlas and open Lifelines (section 24) at that year. State which people lack dates. |
 | Export a website | Prepare a password-protected private or restricted edition (section 24), inspect it locally and report the ZIP. |
@@ -1104,7 +1115,7 @@ Use readable display ratings for individual facts and each distinct parent-child
 
 After each significant discovery, save the record, citations, changed IDs, revision, remaining budget and exact next search in the session handoff. Before editing each structured file run `python3 research.py checkpoint FILE`. The adjacent .history folder stores verified content once per hash and an append-only changes.jsonl. Preserve ordinary media originals separately. For older snapshots use `python3 research.py migrate Atlas.json` to add absent dashboard collections after backup. Never migrate incompatible master schemas blindly. Verify counts and links. For requested rollback run `python3 research.py restore FILE HASH` for each affected file in reverse order, then rebuild derived outputs. Verify the restored tree against the manifest. Never delete newly discovered evidence as part of rollback. Exclude backup history from shared exports. A new agent reads ProjectState, handoff, unresolved decisions, queued queries, active permissions and revision manifest before continuing.
 
-For each ordinary media folder run `python3 research.py media DIRECTORY` to inventory SHA-256 groups and, with Pillow installed, perceptual near-duplicate candidates. Compare hashes to the previous inventory. Keep separate original and restored assets and review candidates visually. Never delete automatically. Use `python3 research.py ocr IMAGE` with local Tesseract for a draft or available vision tools for handwriting. Check line by line against the image, mark uncertain words, retain original language and produce a separate translation. Extract named parties, dates, addresses, relationships, occupations and witnesses with page citations. Caption and link one file to every relevant person. Keep unredacted SSNs out of all ordinary inputs, drafts and logs.
+For each ordinary media folder run `python3 research.py media DIRECTORY` to inventory SHA-256 groups and, with Pillow installed, perceptual near-duplicate candidates. Compare hashes to the previous inventory. Use the local restoration workflow (section 10) when restoration is requested. Keep separate original and restored assets and review candidates visually. Never delete automatically. Use `python3 research.py ocr IMAGE` with local Tesseract for a draft or available vision tools for handwriting. Check line by line against the image, mark uncertain words, retain original language and produce a separate translation. Extract named parties, dates, addresses, relationships, occupations and witnesses with page citations. Caption and link one file to every relevant person. Keep unredacted SSNs out of all ordinary inputs, drafts and logs.
 
 ## Enrich the local atlas
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.1.0 · 2027-01-01
+
+- Automatically route requested family photo repairs to [AI Photo Restoration Assistant](https://github.com/tjg16/AIPhotoRestorationAssistant) 1.x. Install its local runtime and models separately.
+- Preserve each master and verify one private JPEG, both checksums and the engine version. Existing family projects and rollback commands remain compatible.
+
 ## 5.0.0 · 2026-12-31
 
 - Choose collections by jurisdiction, year and record type. Search Chronicling America and Internet Archive with explicit online access. Check search failures against known records.

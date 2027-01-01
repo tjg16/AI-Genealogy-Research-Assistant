@@ -91,7 +91,7 @@ def render():
                           "## Distribution license", license_text])
     header = f"""---
 name: {ID}
-description: Research family history using free sources first, verify cited records, preserve documents and images, explore family stories and generation gaps, map historical borders, analyze authorized DNA matches and export GEDCOM 7. Use for new or returning genealogy projects.
+description: Research family history using free sources first, verify cited records, preserve documents and images, restore family photographs, explore family stories and generation gaps, map historical borders, analyze authorized DNA matches and export GEDCOM 7. Use for new or returning genealogy projects.
 license: MIT
 metadata:
   version: "{version}"
@@ -116,7 +116,7 @@ metadata:
         install[f"{ID}/{name}"] = outputs[folder + name]
     for asset in ("check_access.py", "check_update.py", "scripts/export_gedcom.py", "assets/example.json",
                   "scripts/build_atlas.py", "assets/atlas.html", "assets/land.path",
-                  "assets/atlas-example.json", "assets/MAP-NOTICE.md", "research.py", "scripts/casework.py", "scripts/workflow.py", "scripts/publication.py", "scripts/editions.py", "scripts/locked.py", "scripts/discovery.py", "scripts/review.py", "assets/lock.html", "records.py", *(f"boundaries-{i:02}.txt" for i in range(8))):
+                  "assets/atlas-example.json", "assets/MAP-NOTICE.md", "research.py", "scripts/casework.py", "scripts/workflow.py", "scripts/publication.py", "scripts/editions.py", "scripts/locked.py", "scripts/discovery.py", "scripts/review.py", "scripts/photos.py", "assets/lock.html", "records.py", *(f"boundaries-{i:02}.txt" for i in range(8))):
         install[ID + "/" + asset] = read(folder + asset).encode("utf-8")
     install[ID + "/LICENSE"] = license_text.encode()
     manifest = {"schema": 1, "skill": ID, "version": version,

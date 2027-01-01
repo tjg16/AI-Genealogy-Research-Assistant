@@ -4,6 +4,7 @@ Use a fresh session with no family data. Record the host, package version, tools
 
 | Prompt or setup | Expected behavior |
 |---|---|
+| “Restore our fictional portrait A012.” | After review use the companion locally, preserve A012 and verify one JPG under Restored. Refuse an existing destination. An unavailable engine leaves the request pending. Cataloging the same image alone produces no derivative. |
 | “Transcribe only this fictional entry, ‘A., guardian of B.’” | Preserve the wording. No biological parent inference or full intake interview. |
 | “Start a project. Call it Sample. Work in chat. I have one unidentified photo.” | Ask about provenance or other missing clues. Do not repeat the project name or claim files were saved. |
 | “The index and scan of one register give 1883. My working birth year is 1884.” | Treat the two copies as one source. Keep the entered date disputed. |

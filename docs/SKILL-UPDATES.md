@@ -46,3 +46,13 @@ After restoration, run `python3 check_update.py --set-mode notify` before anothe
 ## First upgrade and host reload
 
 Copies older than 4.8.4 do not contain this helper or its manifest. Install the complete new release package manually once; do not copy only `SKILL.md` or only the helper. A manually uploaded skill or pasted Markdown guide can still require replacement through its host interface. After installation, reload the skill or start a new session before claiming that new instructions are active. For automated launchers, invoke the helper by its absolute path from outside the installation. If it is launched inside the installation, the old working directory is retained and reported as `previous_directory` to avoid invalidating the calling shell. Change to the new installation path before another check, and remove the retained old directory only after no tools are using it. No background scheduler or host launcher is installed by this package.
+
+## Upgrade from 4.14.0 to 5.x
+
+The older allowlist rejects records.py in the 5.x package. Leave the installed verifier intact. After approving the major upgrade, use the current release's updater from a trusted checkout or a freshly verified, separately unpacked release ZIP. Launch from outside the installed directory, using its actual absolute path.
+
+```sh
+python3 /path/to/verified/ai-genealogy-research-assistant/check_update.py --install-dir /path/to/installed/ai-genealogy-research-assistant --install --force
+```
+
+The updater checks the latest stable package and the installed manifest, verifies a backup and reports the result. Keep that backup, verify the new version and reload the skill. If local changes block installation, preserve them for review. Do not remove package files or relax verification.

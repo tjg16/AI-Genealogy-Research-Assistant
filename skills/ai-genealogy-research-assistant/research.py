@@ -250,7 +250,12 @@ def migrate(path):
     return dict(changed=True,previous=before['active'])
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__)
+    import sys
+    if sys.argv[1:2] == ['restore-photo']:
+        from scripts.photos import main
+        main(sys.argv[2:])
+        raise SystemExit(0)
+    parser=argparse.ArgumentParser(description=__doc__,epilog='Family photographs: research.py restore-photo --help')
     parser.add_argument('action',choices=['case','queue','dna','jurisdiction','evidence','media','checkpoint','restore','ocr','overlay','migrate','variants'])
     parser.add_argument('path',type=Path)
     parser.add_argument('revision',nargs='?')

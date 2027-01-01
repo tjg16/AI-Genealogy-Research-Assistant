@@ -1,5 +1,15 @@
 # Preserve documents and photographs
 
+## Restore family photographs
+
+When the user requests restoration, repair or enhancement of a family photograph, automatically choose [AI Photo Restoration Assistant](https://github.com/tjg16/AIPhotoRestorationAssistant). Apply the same route to an authorized restoration step in a larger task. Discovery, cataloging, matching, OCR and publication do not by themselves authorize restoration.
+
+1. Confirm the intended project and master. Check copying rights, project permissions and [privacy](PRIVACY.md), including visible identifiers, metadata and handwritten margins. Never process a restricted or unreviewed original. Use the existing permitted master under 04_Photographs. Do not create another master just to run the tool.
+2. After review run `python3 research.py restore-photo PROJECT 04_Photographs/A012.tif --reviewed` from the installed genealogy skill. Substitute the project root and project-relative master. The flag records that you completed review. Never ask the user to choose the tool or repeat permission already given. Use faithful treatment by default. Only colorize, change the historical tone or reconstruct missing detail when authorized. For selected scratches use repeated `--stroke X1 Y1 X2 Y2 WIDTH`. For advanced treatments follow the companion skill's genealogy workflow with the same safeguards. The separate `research.py restore` command rolls back structured data.
+3. For a standalone photo outside the archive, use the companion's local `photo-restore restore` command directly after the same checks. Never silently import the photo. If the local engine, permission, models or evidence of a safe source are missing, report the specific gap and leave that photo pending. No external processor, automatic download or alternate output.
+4. Verify exactly one high-quality JPG per source in 04_Photographs/Restored for project photos. Check the result against the original, including faces and writing. Do not overwrite, generate variants, save a sidecar or rerun on the derivative. If a previous result exists, compare it with the existing inventory before reuse. If a check fails, report the issue and withhold the result from display.
+5. Return the verified path, source and derivative checksums, treatment and tool version. If inventory edits are in scope, link the derivative to its master asset ID in the existing inventory with date, reviewer, credit and rights. Label inferred details and colors. Cite the master for facts. Keep restoration separate from identification, tree edits, atlas inclusion and publication.
+
 ## Save at discovery
 
 Routine saves are automatic. Do not ask for individual download, copy, indexing or linking approvals. Resolve missing access at startup. If a provider or host requires a later prompt, pause only that operation. Never mark a pending file saved.

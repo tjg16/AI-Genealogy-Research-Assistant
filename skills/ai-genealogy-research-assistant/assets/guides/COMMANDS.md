@@ -12,6 +12,7 @@ These are examples, not special syntax. Accept equivalent phrasing in the user's
 | Follow an ancestor's journey | Open Migration and distinguish dated stops from travel assumptions. |
 | Make a personal booklet | Build a printable account with places, relatives, sources and [historical context](EDITIONS.md). |
 | Compare lifetimes and occupations | Show Family figures with sample sizes and overlapping lives. |
+| Restore or repair a family photograph | Automatically use AI Photo Restoration Assistant via the [photograph workflow](DIGITAL_ARCHIVE.md). Verify one private JPG and its link to the master. |
 | Match photos and reuse corrections | Review workshop candidates and preview saved rules after reconciling IDs. |
 | Show who was living in a year | Refresh the atlas and open [Lifelines](EDITIONS.md) at that year. State which people lack dates. |
 | Export a website | Prepare a password-protected private or restricted [edition](EDITIONS.md), inspect it locally and report the ZIP. |

@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 5.0.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 5.1.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Build a family tree you can explain, one record at a time.**
 
@@ -14,11 +14,13 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 
 [Export GEDCOM](#export-your-tree-as-gedcom) · [Explore the atlas](#explore-your-family-atlas) · [Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
 
+**New in 5.1.0** · [Restore family photographs](#restore-family-photographs) with AI Photo Restoration Assistant.
+
 **New in 5.0.0** · [Choose research sources](modules/SOURCE_ROUTING.md) · [Browse the directory](skills/ai-genealogy-research-assistant/assets/sources.json)
 
 Ask “Which records could place this household in Florida between the 1940 and 1950 censuses?” The assistant can select the 1945 state census, check local coverage and follow relatives if the index misses a name. Use the [regional guides](modules/REPOSITORIES.md), [handwriting comparison](modules/PALEOGRAPHY.md), [GEDCOM review](modules/BRICK_WALLS.md) and [authorized DNA tools](modules/DNA_GENEALOGY.md). Search plans run offline. Two public catalog searches support explicit online queries. Other collections use their own viewers and access rules.
 
-Research ideas informed by [Genealogy Agent Skills](https://github.com/ItIsCuthNotCup/genealogy-agent-skills). The implementation here is independent. Maintain the directory in tools/sources.txt and regenerate with tools/build.py. Existing 4.x installations require an explicit one-time upgrade.
+Research ideas informed by [Genealogy Agent Skills](https://github.com/ItIsCuthNotCup/genealogy-agent-skills). The implementation here is independent. Maintain the directory in tools/sources.txt and regenerate with tools/build.py. Existing 4.x installations require an explicit one-time upgrade. If the 4.14.0 updater reports “Unexpected managed file”, see the [verified upgrade procedure](docs/SKILL-UPDATES.md).
 
 **New in 4.13.0** · [Explore the ancestor fan](#explore-your-family-atlas)
 
@@ -353,6 +355,22 @@ Expect three people, one family, one source and no media. Try importing the resu
 - For full-fidelity vendor extensions, historical calendars, GEDZIP or legacy 5.5.1 use a compatible external tool. The Markdown-only installation needs a separate writer. Keep originals and review the exported file locally before sharing. Avoid uploading real family records to online validators.
 
 The release checks compare the bundled fictional export with the [official FamilySearch release tables](https://github.com/FamilySearch/GEDCOM/releases). They check permitted structures and how often each may occur. Test a copy in your destination application before replacing a tree. Individual applications can interpret notes, media and relationships differently.
+
+## Restore family photographs
+
+Ask “Restore the family portrait in A012 and preserve the original.” The genealogy assistant automatically uses [AI Photo Restoration Assistant](https://github.com/tjg16/AIPhotoRestorationAssistant) for requested repairs. Simply finding, matching or cataloging photos leaves them untouched.
+
+**One-time setup**. Install the [companion 1.x runtime and local models](https://github.com/tjg16/AIPhotoRestorationAssistant#start-here) on the same computer. Its Python environment is independent of the genealogy skill. Run `photo-restore doctor` and `photo-restore models --verify`. The bridge searches PATH, the user's .local/bin and the companion's original macOS installation. Set `GENEALOGY_PHOTO_RESTORE` to an absolute executable path for another environment. Other genealogy functions work without this optional dependency.
+
+The agent checks rights, project privacy, image contents and sensitive identifiers before local processing. For a manual test from the installed genealogy skill, use the following only after completing that review.
+
+```sh
+python3 research.py restore-photo "/path/Family" "04_Photographs/A012.tif" --reviewed
+```
+
+The default faithful treatment saves **one quality-100, 4:4:4 JPG** at `04_Photographs/Restored/A012.tif-restored.jpg`. Subfolders are preserved. The helper verifies the master and derivative hashes and returns lineage as JSON on screen. It creates no report, changes no tree and publishes nothing. Existing results are protected. Review details against the master before display. Generated details and inferred colors are never independent evidence.
+
+Use `python3 research.py restore-photo --help` for options including targeted scratches, glare, stains and requested colorization. The older `research.py restore` command is for revision rollback. For photos outside a project the agent can use the companion directly. A chat-only host without access to local commands can explain the [workflow](modules/DIGITAL_ARCHIVE.md) but cannot run it. Missing tools or models leave the repair pending without a cloud upload.
 
 ## Where the assistant saves evidence
 
