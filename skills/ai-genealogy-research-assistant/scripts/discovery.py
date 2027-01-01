@@ -3,9 +3,12 @@ import argparse
 import datetime
 import json
 import re
+import sqlite3
+import rate_limit
 import urllib.parse as url
 import urllib.request as http
 from pathlib import Path
+from urllib.error import HTTPError
 
 CATALOG = Path(__file__).resolve().parents[1] / 'assets/sources.json'
 
@@ -41,6 +44,10 @@ def route(rows, area, kind, year=None, county='', *, skip=(), single=False):
     return [dict(r, confirm_county=bool(r['county'] and not county)) for r in matches]
 
 
+class AccessChallenge(ValueError):
+    pass
+
+
 class NoRedirect(http.HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
@@ -48,7 +55,7 @@ class NoRedirect(http.HTTPRedirectHandler):
 
 def request(address, probe=False):
     req = http.Request(address, method='HEAD' if probe else 'GET',
-                       headers={'User-Agent': 'GenealogyResearchAssistant/5.0 (catalog lookup)'})
+                       headers={'User-Agent': 'GenealogyResearchAssistant/5.3 (catalog lookup)'})
     with http.build_opener(NoRedirect).open(req, timeout=12) as response:
         if response.status != 200:
             raise ValueError('Unexpected status')
@@ -57,6 +64,12 @@ def request(address, probe=False):
         raw = response.read(4000001)
         if len(raw) > 4000000:
             raise ValueError('Response too large')
+        sample = raw[:65536].lstrip().lower()
+        if sample.startswith(b'<'):
+            if any(word in sample for word in (b'captcha', b'verify you are human', b'just a moment')):
+                raise AccessChallenge('captcha')
+            if b'type="password"' in sample or b"type='password'" in sample:
+                raise AccessChallenge('login')
         return json.loads(raw)
 
 
@@ -76,27 +89,50 @@ def lookup(row, query=None, page=1, online=False):
         address += '?' + url.urlencode(params, doseq=True)
     if not online:
         return dict(status='offline plan', url=address)
-    result = dict(id=key, checked=datetime.datetime.now(datetime.timezone.utc).isoformat(), url=address)
+    host = url.urlsplit(address).hostname
+    work = 'check:'+key if query is None else f'search:{key}:{page}:'+' '.join(query.split())
+    reservation = rate_limit.reserve(host, work)
+    if reservation['status'] != 'reserved':
+        return dict(reservation, id=key, page=page)
+    outcome, retry = 'interrupted', None
     try:
-        data = request(address, query is None)
-        if query is None:
-            return dict(result, status='homepage responded', http=data)
-        if key == 'ca':
-            records, total = data['results'], data['pagination']['total']
-        else:
-            records, total = data['response']['docs'], data['response']['numFound']
-        if not isinstance(records, list) or type(total) is not int or total < len(records):
-            raise ValueError('Unexpected result shape')
-        hits = []
-        for item in records[:10]:
-            link = item['url'] if key == 'ca' else 'https://archive.org/details/'+url.quote(item['identifier'],safe='')
-            if url.urlsplit(link).hostname not in {'www.loc.gov','loc.gov','archive.org'} or not link.startswith('https://'):
-                raise ValueError('Unexpected locator')
-            hits.append(dict(title=item.get('title'), url=link))
-        return dict(result, page=page, total=total, leads=hits,
-                    status='inspect originals' if hits else 'unverified zero' if not total else 'empty page')
+        result = fetch(key, address, query, page)
+        outcome = 'ok'
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
-        return dict(result, status='unavailable', reason=type(exc).__name__, http=getattr(exc,'code',None))
+        code = getattr(exc,'code',None)
+        retry = (getattr(exc,'headers',None) or {}).get('Retry-After')
+        if isinstance(exc, HTTPError):
+            exc.close()
+        outcome = {401:'login',403:'403',429:'429',503:'503',408:'timeout',504:'timeout'}.get(code,'failed')
+        if isinstance(exc, AccessChallenge):
+            outcome = str(exc)
+        if isinstance(getattr(exc,'reason',exc), TimeoutError):
+            outcome = 'timeout'
+        result = dict(id=key, status='unavailable', page=page, reason=type(exc).__name__, http=code)
+    finally:
+        state = rate_limit.finish(host,reservation['token'],outcome,retry)
+    return dict(result, rate=state)
+
+
+def fetch(key, address, query, page):
+    result = dict(id=key, checked=datetime.datetime.now(datetime.timezone.utc).isoformat(), url=address)
+    data = request(address, query is None)
+    if query is None:
+        return dict(result, status='homepage responded', http=data)
+    if key == 'ca':
+        records, total = data['results'], data['pagination']['total']
+    else:
+        records, total = data['response']['docs'], data['response']['numFound']
+    if not isinstance(records, list) or type(total) is not int or total < len(records):
+        raise ValueError('Unexpected result shape')
+    hits = []
+    for item in records[:10]:
+        link = item['url'] if key == 'ca' else 'https://archive.org/details/'+url.quote(item['identifier'],safe='')
+        if url.urlsplit(link).hostname not in {'www.loc.gov','loc.gov','archive.org'} or not link.startswith('https://'):
+            raise ValueError('Unexpected locator')
+        hits.append(dict(title=item.get('title'), url=link))
+    return dict(result, page=page, total=total, leads=hits,
+                status='inspect originals' if hits else 'unverified zero' if not total else 'empty page')
 
 
 def main():
@@ -128,10 +164,10 @@ def main():
             out = route(rows,args.area,args.kind,args.year,args.county,skip=args.skip,single=not args.all)
         else:
             out = lookup(sources[args.id],getattr(args,'query',None),getattr(args,'page',1),args.online)
-    except ValueError as exc:
+    except (ValueError, OSError, sqlite3.Error, OverflowError) as exc:
         parser.error(str(exc))
     print(json.dumps(out,ensure_ascii=False,indent=2))
-    if isinstance(out,dict) and out.get('status') == 'unavailable':
+    if isinstance(out,dict) and out.get('status') in {'unavailable','busy','held','cooldown','duplicate'}:
         raise SystemExit(2)
 
 

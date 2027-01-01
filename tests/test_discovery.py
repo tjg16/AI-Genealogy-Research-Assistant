@@ -21,6 +21,16 @@ class Directory(unittest.TestCase):
     rows = json.loads(d.CATALOG.read_text(encoding='utf8'))
     by_id = {row['id']:row for row in rows}
 
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        db = patch('rate_limit.database',return_value=Path(tmp.name)/'rates.db')
+        db.start()
+        self.addCleanup(db.stop)
+        clock = patch('rate_limit.time.time',return_value=1700000000)
+        self.clock = clock.start()
+        self.addCleanup(clock.stop)
+
     def ids(self,*args):
         return [r['id'] for r in d.route(self.rows,*args)]
 
@@ -159,6 +169,7 @@ class Directory(unittest.TestCase):
         self.assertIn('sp=2',get.call_args[0][0])
         get.return_value={'response':dict(numFound=1,docs=[dict(identifier='test')])}
         self.assertEqual(d.lookup(self.by_id['ia'],'X',online=True)['leads'][0]['url'],'https://archive.org/details/test')
+        self.clock.return_value += 60
         get.return_value=200
         self.assertEqual(d.lookup(self.by_id['ca'],online=True)['http'],200)
 
@@ -167,8 +178,9 @@ class Directory(unittest.TestCase):
         get.return_value={'response':dict(numFound=0,docs=[])}
         self.assertEqual(d.lookup(self.by_id['ia'],'X',online=True)['status'],'unverified zero')
         for failure in [{},TimeoutError(),ValueError()]:
+            self.clock.return_value += 3600
             get.side_effect=[failure]
-            self.assertEqual(d.lookup(self.by_id['ia'],'X',online=True)['status'],'unavailable')
+            self.assertEqual(d.lookup(self.by_id['ia'],'Y',online=True)['status'],'unavailable')
 
     def test_installer_and_zip(self):
         z=ROOT/'downloads'/(SKILL.name+'.zip')

@@ -3,7 +3,7 @@ name: ai-genealogy-research-assistant
 description: Research family history using free sources first, verify cited records, preserve documents and images, restore family photographs, explore family stories and generation gaps, map historical borders, analyze authorized DNA matches and export GEDCOM 7. Use for new or returning genealogy projects.
 license: MIT
 metadata:
-  version: "5.2.0"
+  version: "5.3.0"
 ---
 
 # AI Genealogy Research Assistant
@@ -20,7 +20,7 @@ Keep case data outside the installation. Include living and unknown-status peopl
 
 Distinguish sources, informants and evidence. Cite exact record locators and inspection limits. Keep identity, facts and relationships separate. Preserve disputed alternatives. Count repeated derivatives of one original once. Never infer biological parentage from guardianship or a shared home. Reserve Proved for human acceptance. Protect originals and require the applicable review before editing. Never silently merge, delete, downgrade privacy or change accepted ancestry.
 
-For each research question consult SOURCE_ROUTING before choosing collections. Use scripts/discovery.py locally. Read BRICK_WALLS for unsuccessful searches, PALEOGRAPHY for disputed readings and DNA_GENEALOGY for authorized pedigree checks.
+For each research question consult SOURCE_ROUTING before choosing collections. Use scripts/discovery.py locally. Before browser research read AUTOMATION and reserve each action with scripts/rate_limit.py when installed. Read BRICK_WALLS for unsuccessful searches, PALEOGRAPHY for disputed readings and DNA_GENEALOGY for authorized pedigree checks.
 
 When a user requests family photograph restoration, automatically use AI Photo Restoration Assistant through research.py restore-photo. Read DIGITAL_ARCHIVE and PRIVACY first. Preserve the master and save one private JPG per photo. Never restore merely because a photo was discovered. Keep the restore command for revision rollback.
 

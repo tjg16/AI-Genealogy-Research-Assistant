@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.3.0 · 2027-01-01
+
+- Coordinate research across projects on one computer. Online searches and checks share one active reservation per provider, minimum delays and rolling hourly limits. Use `scripts/rate_limit.py` to inspect or tighten a provider’s limits.
+- Suppress repeat successful requests for 24 hours using local fingerprints. Keep raw queries and search results out of the limiter database.
+- Honor server retry delays, pause on rate limits and outages, and increase the wait after repeated timeouts. Access restrictions require manual review. No background retries.
+- Use browser reservations and checkpoints to resume after interruptions. Browser protection depends on following the guide. Standalone Markdown users track requests manually.
+
 ## 5.2.0 · 2027-01-01
 
 - Choose from 201 sources, including collections for every US state, Washington, DC, and five territories. New guides cover Puerto Rico, Southern manuscripts, Civil War letters and digitized newspaper discovery.

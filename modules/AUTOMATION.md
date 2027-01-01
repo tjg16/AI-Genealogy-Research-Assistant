@@ -6,6 +6,33 @@ Start with supplied records and relevant public, free and no-cost government sou
 
 When a private project journal is available, use the [case queue](CASEWORK.md) before scheduling work. Check portal holds, prior coverage and active task leases. Log the result and next step after each batch. Carry current exclusions and rival tests into the next session.
 
+## Shared provider limits
+
+Before any site visit, check project permissions, existing evidence and portal holds. Always follow the site's published limits and access terms, including any prohibition on automation. Apply the stricter limit. The following are conservative local defaults. Counts include failed attempts and online probes. Allow one active action per provider and measure the minimum gap from completion.
+
+| Provider | Minimum gap | Rolling hour cap |
+|---|---:|---:|
+| Recognized government archives | 10 seconds | 100 |
+| FamilySearch and recognized free newspaper catalogs | 15 seconds | 80 |
+| Recognized subscription providers | 20 seconds | 60 |
+| Small societies, Internet Archive and other hosts | 20 seconds | 50 |
+
+Check the actual profile with `python3 scripts/rate_limit.py status fs`. Replace fs with a source ID or public hostname. Use `python3 scripts/rate_limit.py limits fs 30 40` to set stricter limits of 30 seconds and 40 actions per hour. Supply the original defaults to restore them. Use the same provider for related collections. Check the host of a linked archive separately when leaving a directory.
+
+The installed skill shares one SQLite database across projects and processes using the same local user state directory. Look under `ai-genealogy-research-assistant/requests/limits.sqlite3` in LOCALAPPDATA, XDG_STATE_HOME or the local state folder under the user's home. It keeps provider settings, holds and active reservations. Completed attempts use timestamps, outcomes and salted fingerprints. The next database operation prunes completed attempts after 24 hours. Save actual evidence and resume details separately in the private project. Devices and separate user profiles do not synchronize.
+
+### Browser actions and recovery
+
+`discovery.py` automatically reserves and finishes each online search or check. Do not reserve it twice. Browser actions require the following steps for each search, results page or record request. The helper cannot control unrelated tabs or a site's background traffic.
+
+1. Save the question, collection, filters, last completed page and next step in the project journal. Assign a stable opaque key per task and page, unique across projects. Do not include names, queries, login details or URLs. Check `python3 scripts/rate_limit.py checkpoint fs CASE7-Q2-P3` before resuming.
+2. Run `python3 scripts/rate_limit.py start fs CASE7-Q2-P3`. Proceed only on `reserved`. Retain the returned token locally. For a duplicate, reuse the completed work. For busy, held or cooldown, continue offline analysis or another independently relevant source. Never change the key to evade a block.
+3. After the action, run `python3 scripts/rate_limit.py finish fs TOKEN ok` with that token. Use ok for a completed search including zero results. For failures replace ok with `429`, `503`, `timeout`, `failed`, `403`, `login` or `captcha`. Pass a server delay or quoted HTTP date with `--retry-after` when supplied. Record the result, retry time and next page in the private journal.
+4. A 429 pauses the provider for at least 30 minutes, a 503 for at least 15 minutes. Longer server delays prevail. Timeouts and other transient failures start at two minutes and double up to one hour. No background retries. Reassess after the displayed UTC time and honor any longer project hold. Stop for forbidden access, CAPTCHA or expired login. Only after authorized access is confirmed use `python3 scripts/rate_limit.py resume fs --access-confirmed`. This cannot shorten a timed cooldown.
+5. After a crash, inspect status and the project checkpoint. Only if the original action has stopped, use its active token with `finish fs TOKEN interrupted` to release it with a 15-minute pause. Never release another active worker's reservation.
+
+If the installed limiter reports an error, stop online requests until it is resolved. For standalone instructions without Python, manually log actions, apply the same intervals and caps, and avoid concurrent sessions. When the shared activity is unknown, defer the request.
+
 ## External browser protocol
 
 1. Open only the source selected for the current evidence gap. Reuse existing tabs in the user's authorized external browser. Do not preload providers, check every candidate or open alternatives in parallel. For institutional access, begin at the library portal. Respect access terms, rate limits and user preferences.
