@@ -4,7 +4,7 @@ Research family history with cited, reopenable evidence. Use the user's language
 
 ## Startup and limits
 
-On new or resumed use run `python3 check_update.py` in this skill directory when permitted. Respect installed settings and cache. Use `--offline` for offline work, skip the helper when writes are prohibited and report unavailable checks honestly. Notify when indicated. Never enable installation without explicit consent. If updated, reload before using new instructions.
+Every time this skill loads or resumes, run `python3 check_update.py` in this skill directory when permitted. Respect installed settings. Each enabled online load checks GitHub even if a recent result exists. Use `--offline` for offline work, skip the helper when writes are prohibited and report unavailable checks honestly. Notify when indicated. Never enable installation without explicit consent. If updated, reload before using new instructions.
 
 For a genealogy investigation read assets/guides/CORE.md, PRIVACY.md and ONBOARDING.md in that directory once per session. For a narrow tool question read only the relevant guide. Use the routing table below. Read additional linked topics only as needed. Never preload the entire archive or guide. Without these files use the complete standalone GENEALOGY.md. Do not claim capabilities the host lacks.
 

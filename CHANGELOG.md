@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.4.2 · 2027-01-01
+
+- Check GitHub on every enabled online load or resume, including immediately after a failed check. Newly published stable versions can be detected on the next load.
+- Keep the 24-hour offline snapshot, duplicate notice suppression and protection against repeated failed installation attempts. Existing update preferences and major-version approval rules are unchanged.
+
 ## 5.4.1 · 2027-01-01
 
 - Start with a worked Florida census example and choose between the standalone guide, installed skill and optional browser tools.

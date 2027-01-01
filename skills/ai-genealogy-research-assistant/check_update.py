@@ -25,7 +25,6 @@ RELEASES = 'https://github.com/' + REPOSITORY + '/releases'
 PACKAGE = SKILL + '.zip'
 MANIFEST = 'install-manifest.json'
 TTL = 24 * 60 * 60
-FAILURE_TTL = 60 * 60
 MAX_PACKAGE = 32 * 1024 * 1024
 MAX_EXPANDED = 64 * 1024 * 1024
 MODES = ('notify', 'auto', 'off')
@@ -341,34 +340,24 @@ def check(root, state, force=False, offline=False, no_cache=False, install=False
     cache = read_json(cache_path, {}) if not no_cache else {}
     if not isinstance(cache, dict):
         cache = {}
-    age = elapsed(now, cache.get('checked_at', 0))
-    fresh = 0 <= age < TTL
-    info, from_cache = None, False
-    if fresh and not (force or install):
+    if offline:
+        age = elapsed(now, cache.get('checked_at', 0))
+        if force or install or not 0 <= age < TTL:
+            return dict(result, status='unavailable', message='Update check unavailable offline. Continue with the installed skill.')
         try:
             info = release_info(cache.get('release'))
-            from_cache = True
         except (ValueError, TypeError, AttributeError):
-            pass
-    if info is None:
-        if 'failed_at' in cache and not (force or install) and 0 <= elapsed(now, cache['failed_at']) < FAILURE_TTL:
-            return dict(result, status='unavailable', cached=True, message='Update check was recently unavailable; continue with the installed skill or use --force to retry now.')
-        if offline:
-            return dict(result, status='unavailable', message='Update check unavailable offline; continue with the installed skill.')
+            return dict(result, status='unavailable', message='No usable offline release information.')
+    else:
+        # New releases can appear between consecutive loads, even after a failed check.
         try:
             info = release_info(json.loads(fetch(API, 1024 * 1024)))
         except (OSError, ValueError, TypeError, AttributeError):
-            if not no_cache:
-                try:
-                    cache['failed_at'] = now
-                    write_json(cache_path, cache)
-                except (OSError, ValueError):
-                    pass
-            return dict(result, status='unavailable', message='Update check unavailable; continue with the installed skill.')
+            return dict(result, status='unavailable', message='Update check unavailable. Continue with the installed skill.')
         cache.pop('failed_at', None)
         cache.update(checked_at=now, release=info)
     latest = info['tag_name'].lstrip('v')
-    result.update(latest_version=latest, release_url=info['html_url'], cached=from_cache, checked_at=cache.get('checked_at'))
+    result.update(latest_version=latest, release_url=info['html_url'], cached=offline, checked_at=cache.get('checked_at'))
     comparison = (version(latest) > version(current)) - (version(latest) < version(current))
     if comparison <= 0:
         result.update(status='current' if comparison == 0 else 'ahead',
@@ -415,8 +404,8 @@ def check(root, state, force=False, offline=False, no_cache=False, install=False
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--install-dir', type=Path, default=Path(__file__).resolve().parent)
-    parser.add_argument('--state-dir', type=Path, help='Settings, 24-hour cache and verified backups, outside the installation')
-    parser.add_argument('--force', action='store_true', help='Check now, bypassing cache and notification suppression')
+    parser.add_argument('--state-dir', type=Path, help='Settings, offline cache and verified backups outside the installation')
+    parser.add_argument('--force', action='store_true', help='Override disabled checks, duplicate notice suppression and failed installation backoff')
     parser.add_argument('--offline', action='store_true', help='Use only a fresh cached result; never contact GitHub')
     parser.add_argument('--no-cache', action='store_true', help='Do not read or write updater state; notify-only')
     parser.add_argument('--install', action='store_true', help='Explicitly install the latest newer stable version once')

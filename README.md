@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 5.4.1** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 5.4.2** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Start with one family history question. Finish with evidence you can check.**
 
@@ -307,12 +307,12 @@ The kit covers historical jurisdictions, collateral relatives, military service,
 
 ## Automatic skill updates
 
-The skill checks for the latest published stable release when an agent starts or resumes using it, where the host permits Python or web access. Successful checks are cached for 24 hours. A newer release produces a version notice and release link, without repeated same-version notices during that period. Offline or unavailable checks let research continue and never claim the installed version is current without a successful check. Failed online checks retry after one hour unless forced.
+The skill checks for the latest published stable release when an agent starts or resumes using it, where the host permits Python or web access. Every enabled online load checks GitHub again, even if the previous check just succeeded or failed. For example, a release published five minutes after your last check is eligible on the next load. The 24-hour cache is used for offline lookups and to avoid repeating the same notice or failed installation. If GitHub is unavailable, research can continue. These checks depend on the host following the startup instructions.
 
-**Notify-only is the default.** To check immediately, run this from the installed skill directory:
+**Notify-only is the default.** To run a normal check from the installed skill directory, use the following command. A fresh online response includes `"cached": false`.
 
 ```sh
-python3 check_update.py --force
+python3 check_update.py
 ```
 
 To enable automatic installation of newer stable releases within the installed major version:

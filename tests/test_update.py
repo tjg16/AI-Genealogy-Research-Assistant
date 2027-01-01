@@ -94,24 +94,35 @@ class Updates(unittest.TestCase):
         for value in ('4.8', '4.8.5-beta', '', None):
             with self.assertRaises(ValueError): up.version(value)
 
-    def test_notify_default_cache_and_suppression(self):
+    def test_each_load_checks_without_repeating_notices(self):
         before = up.inventory(self.root)
         first = self.run_check()
         self.assertEqual(first['status'], 'update_available')
         self.assertTrue(first['notify'])
         second = self.run_check()
-        self.assertTrue(second['cached'])
+        self.assertFalse(second['cached'])
         self.assertFalse(second['notify'])
-        self.assertEqual(self.requests, [up.API])
+        self.assertEqual(self.requests, [up.API] * 2)
         self.assertEqual(up.inventory(self.root), before)
         self.assertTrue(self.run_check(force=True)['notify'])
-        self.assertEqual(self.requests, [up.API, up.API])
+        self.assertEqual(self.requests, [up.API] * 3)
+
+    def test_next_load_installs_release_even_with_fresh_current_cache(self):
+        self.run_check(set_mode='auto')
+        self.release = release_info('4.8.4')
+        self.assertEqual(self.run_check()['status'], 'current')
+        self.release = release_info('4.8.5')
+        result = self.run_check()
+        self.assertEqual(result['status'], 'installed')
+        self.assertEqual(result['installed_version'], '4.8.5')
+        self.assertEqual(self.requests.count(up.API), 2)
 
     def test_expired_cache_checks_again(self):
         self.run_check()
         cache = up.read_json(self.state/'cache.json', {})
         cache['checked_at'] -= up.TTL+1
         up.write_json(self.state/'cache.json', cache)
+        self.assertEqual(self.run_check(offline=True)['status'], 'unavailable')
         self.assertFalse(self.run_check()['cached'])
         self.assertEqual(len(self.requests), 2)
 
@@ -138,13 +149,13 @@ class Updates(unittest.TestCase):
         self.assertTrue(result['cached'])
         self.assertEqual(self.requests, [])
 
-    def test_network_failure_backoff_and_force(self):
+    def test_next_load_retries_after_network_failure(self):
+        self.run_check()
         with patch.object(up, 'fetch', side_effect=OSError('offline')) as fetch:
             self.assertEqual(up.check(self.root, self.state)['status'], 'unavailable')
-            self.assertEqual(up.check(self.root, self.state)['status'], 'unavailable')
             self.assertEqual(fetch.call_count, 1)
-            up.check(self.root, self.state, force=True)
-            self.assertEqual(fetch.call_count, 2)
+        self.assertFalse(self.run_check()['cached'])
+        self.assertEqual(self.requests, [up.API, up.API])
 
     def test_auto_setting_is_explicit_and_same_major(self):
         self.assertEqual(self.run_check(set_mode='auto')['status'], 'configured')
@@ -268,7 +279,7 @@ class Updates(unittest.TestCase):
         self.assertEqual(self.run_check()['install_status'], 'blocked')
         self.requests.clear()
         self.assertNotIn('install_status', self.run_check())
-        self.assertEqual(self.requests, [])
+        self.assertEqual(self.requests, [up.API])
 
     def test_disabled_and_no_cache_modes(self):
         self.run_check(set_mode='off')

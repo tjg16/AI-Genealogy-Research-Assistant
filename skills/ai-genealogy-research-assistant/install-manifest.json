@@ -1,7 +1,7 @@
 {
   "files": {
     "LICENSE": "a03b148dae4225a06b4165fd00c38b7dc7997739cf26f820c7d04a98e64e217b",
-    "SKILL.md": "6ffd12793885d03f164d1c0f22313e2819e4bb41ef13c39f2fafda476e389fd4",
+    "SKILL.md": "fa0796a3bfbd009f1c87fd1f72d856130813ecd8baec2be82a56a4a0119a7db8",
     "agents/openai.yaml": "4b98625ff13373b4d86f72fa7f5b8ef66e1e66bf9d053cb0307a4968cda3a41a",
     "assets/MAP-NOTICE.md": "fd1bd806a1423c6482a398189c52a99a9679d1af0378d3befb0380bf56fea8a5",
     "assets/atlas-example.json": "43eed8834066a9798845d4e59805fb879164056a7ddfe94798e7dd04d73676a3",
@@ -27,7 +27,7 @@
     "assets/guides/MILITARY_RESEARCH.md": "5254d98ed9c32b79213926f1e7d163fc28dc3499863157aee59cc5ca4aeac756",
     "assets/guides/NAME_VARIATIONS.md": "e83524fa12ca95010e42b5eca6a52c23dca5647553a2abc40146b977f7f850c7",
     "assets/guides/NEWSPAPER_RESEARCH.md": "e1a104f95a8d441340adddf05c2392387b94ba313f974ed6e23ccc7cea0aabbc",
-    "assets/guides/ONBOARDING.md": "58569e960cd6f14813a4cee488bd3842deef37da242459af9672883eecb8380e",
+    "assets/guides/ONBOARDING.md": "39f182cace9a631c6d4566963625109d6fb75a83a0781cf9a5928c442b218a7c",
     "assets/guides/PALEOGRAPHY.md": "7cb3f7921740cb483a4f964021f56cb459a646960104bf720df1d10ccb1b62f5",
     "assets/guides/PRIVACY.md": "789179057e594709650e3a2c68d92980a5d54fa729b8692b30070a81c314d082",
     "assets/guides/QUALITY_ASSURANCE.md": "712099f0c02784c576c20a8e8b1790bf14fcf0d716c841290253abf047aae7bd",
@@ -54,7 +54,7 @@
     "boundaries-06.txt": "c8751256bece1406c0b689f5782f7f07e34dd9af674226b5f1771c2f9f6ed5ea",
     "boundaries-07.txt": "f0a5950191d8a841d0f3fa56b20f5a9a2c76070b1238b6e6d78fa3de9a2cbabe",
     "check_access.py": "0b02d5d8e621e42ecc94f044b8ad9dc28b0a00da81a7a29e99d40b2d283b32b2",
-    "check_update.py": "44f3cabffd8b84f4ced742827a6eae035b4ca13e87552d4020729f5bcc287d09",
+    "check_update.py": "8ff01d4b2cf2f83570f83a5939c4b26eb1ac3d76992c6949cfe3dbe63e365cfe",
     "records.py": "55495fcce8af4d3cfd300dfe8d1cd07de84269b4eb9f7ca4f8db48f24e66c28a",
     "research.py": "0f0ad3390d73e368eeee66cb1f0326ef7754cf70d4913a7607e63bd216b91231",
     "scripts/browser_research.py": "d3cbc20f7694b72601392ae80c396068d78d7ba8b282d43ac2caa51818fa34df",
@@ -72,5 +72,5 @@
   },
   "schema": 1,
   "skill": "ai-genealogy-research-assistant",
-  "version": "5.4.1"
+  "version": "5.4.2"
 }

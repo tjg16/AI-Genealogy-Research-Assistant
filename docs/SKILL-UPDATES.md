@@ -21,7 +21,7 @@ python3 check_update.py --no-cache
 
 The helper returns one JSON object and exits successfully for unavailable maintenance checks so it does not block a research launcher. Agents should show update notices only when `notify` is true, continue quietly for `current` or `ahead`, and avoid claiming a current version for `unavailable`. A successful installation reports `installed`, `backup` and `reload_required`. An available update with a blocked installation retains `update_available` and reports `install_status: blocked` with the reason. A repeated failed auto-install is suppressed for 24 hours unless forced.
 
-A successful version check is cached for 24 hours. Online failures are cached for one hour to avoid repeating a failing request on every invocation. `--force` bypasses both backoff and notification suppression. Checks compare numeric version components, so 4.10.0 follows 4.9.0. Only published stable releases from the configured official repository are accepted. No family information is included in requests.
+Every enabled online invocation checks GitHub, including the next load after a failed request. A successful lookup provides an offline snapshot for 24 hours. Repeated notices for the same release and attempts to reinstall a blocked release are suppressed for 24 hours. A newer release is eligible immediately. `--force` overrides those safeguards and disabled checks for that invocation. Checks compare numeric version components, so 4.10.0 follows 4.9.0. Only published stable releases from the configured official repository are accepted. No family information is included in requests.
 
 ## Optional browser tools
 
