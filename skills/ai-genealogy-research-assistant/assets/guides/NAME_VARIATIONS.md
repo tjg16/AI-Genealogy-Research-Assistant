@@ -1,0 +1,3 @@
+# Names as search hypotheses
+
+Preserve the recorded form and script. With `python3 research.py variants names.json` supply surname, aliases and an optional index of observed spellings. Treat Soundex as an English-language lead. Test handwriting and OCR substitutions one at a time, such as rn/m, cl/d and long s/f. Try initials, nicknames, patronymics, translated given names, surname order, maiden and previous married names, prefixes and local pronunciation. Search without a surname using a known relative, occupation, address or birthplace. Trace name changes through signatures, petitions, notices and court orders. Store the query separately from verified aliases.

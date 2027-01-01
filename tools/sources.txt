@@ -1,0 +1,82 @@
+# id|name|host/path|areas|years|types|method|alternative
+nara|National Archives Catalog|catalog.archives.gov/|US|*|military land census immigration probate territory emancipation indigenous|catalog|fs
+ed|NARA 1950 schedules and district maps|1950census.archives.gov/|US|1950|census address|images|fs
+fs|FamilySearch Catalog|www.familysearch.org/search/catalog|*|*|civil church census probate land military immigration|account|worldcat
+full|FamilySearch Full Text|www.familysearch.org/search/full-text|*|*|land probate court|account|worldcat
+ad|Alabama Archives|archives.alabama.gov/|US-AL|*|military census photo manuscript civil|catalog|fs
+acw|Alabama Civil War service database|www.archives.alabama.gov/research/CivilWarService.aspx|US-AL|1861-1960|military pension|index|ad
+a55|Alabama 1855 state census|www.familysearch.org/en/search/collection/1915984|US-AL|1855|census|account|ad
+a66|Alabama 1866 state census|www.familysearch.org/en/search/collection/1915987|US-AL|1866|census|account|ad
+fm|Florida Memory|www.floridamemory.com/|US-FL|*|military land territory photo pension census|catalog|fs
+f95|Nassau County 1895 transcription|aigensoc.org/records/1895-florida-state-census-for-nassau-county-florida/|US-FL|1895|census|index|fm|Nassau
+f35|Florida 1935 state census|www.familysearch.org/en/search/collection/1457856|US-FL|1935|census|account|fm
+f45|Florida 1945 state census|www.familysearch.org/en/search/collection/1457855|US-FL|1945|census|account|fm
+scc|Southern Claims Commission|www.archives.gov/legislative/research/getting-started/southern-claims-commission|US-AL US-AR US-FL US-GA US-LA US-MS US-NC US-SC US-TN US-TX US-VA|1861-1880|land court military neighbors|catalog|nara
+ga|Georgia Archives Virtual Vault|vault.georgiaarchives.org/|US-GA|*|military pension land civil|images|fs
+pa|Pennsylvania State Archives|www.pa.gov/agencies/phmc|US-PA|*|civil military land|catalog|fs
+glo|Federal land patents|glorecords.blm.gov/|US|1785-2026|land military|images|nara
+freed|Freedmen’s Bureau field offices|www.archives.gov/research/african-americans/freedmens-bureau|US|1865-1872|emancipation civil marriage|catalog|fs
+bank|Freedman’s Bank registers|www.familysearch.org/en/search/collection/1417695|US|1865-1874|emancipation family|account|nara
+last|Last Seen family advertisements|informationwanted.org/|US|*|emancipation newspaper family|index|ca
+tribal|Dawes Rolls and applications|www.archives.gov/research/native-americans/dawes|US|1898-1914|indigenous|catalog|nara
+sbn|Sanborn insurance maps|www.loc.gov/collections/sanborn-maps/|US|1867-2026|map address|images|rumsey
+ahcb|Atlas of Historical County Boundaries|digital.newberry.org/ahcb/|US|1629-2000|map jurisdiction|images|rumsey
+ca|Chronicling America|www.loc.gov/collections/chronicling-america/|US|1756-1963|newspaper obituary|api|dir
+dir|US newspaper directory and holdings|www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/|US|*|newspaper obituary|catalog|worldcat
+stories|American Stories historical OCR dataset|huggingface.co/datasets/dell-research-harvard/AmericanStories|US|1774-1963|newspaper|dataset|ca
+oh|Ohio Memory|ohiomemory.org/|US-OH|*|photo newspaper obituary|images|dir
+gan|Georgia Historic Newspapers|gahistoricnewspapers.galileo.usg.edu/|US-GA|*|newspaper obituary|images|dir
+va|Virginia Chronicle|virginiachronicle.com/|US-VA|*|newspaper obituary|images|dir
+news|Newspapers.com|www.newspapers.com/|US CA GB AU|*|newspaper obituary|subscription|worldcat
+fold|Fold3|www.fold3.com/|US|*|military pension|subscription|nara
+anc|Ancestry|www.ancestry.com/|*|*|civil church military census immigration|subscription|fs
+ia|Internet Archive texts|archive.org/advancedsearch.php|*|*|book directory address manuscript|api|worldcat
+worldcat|WorldCat library holdings|search.worldcat.org/|*|*|book directory newspaper manuscript|catalog|ia
+rumsey|David Rumsey maps|www.davidrumsey.com/|*|*|map jurisdiction|images|worldcat
+proni|PRONI wills and valuation revisions|www.nidirect.gov.uk/proni|GB-NIR IE|*|probate land church|catalog|nai
+griff|Griffith’s Valuation|www.askaboutireland.ie/griffith-valuation/|IE GB-NIR|1847-1864|land address|index|proni
+nai|National Archives of Ireland|www.nationalarchives.ie/|IE GB-NIR|*|census probate land|catalog|fs
+deeds|Registry of Deeds volunteer index|irishdeedsindex.net/|IE GB-NIR|1708-2026|land|index|fs
+graves|Historic Graves|historicgraves.com/|IE GB-NIR|*|burial|images|fs
+irish|Irish Genealogy|www.irishgenealogy.ie/|IE GB-NIR|*|civil church|images|nai
+nli|Irish Catholic parish images|registers.nli.ie/|IE GB-NIR|*|church|images|irish
+scot|ScotlandsPeople|www.scotlandspeople.gov.uk/|GB-SCT|*|civil church census probate|mixed|fs
+nls|National Library of Scotland maps|maps.nls.uk/|GB|*|map address|images|rumsey
+tna|UK Discovery|discovery.nationalarchives.gov.uk/|GB IE JM BB TT BS IN AU CA NZ|*|military probate territory immigration emancipation|catalog|worldcat
+gaz|The Gazette|www.thegazette.co.uk/|GB|1665-2026|military probate newspaper court|index|tna
+old|Old Bailey Proceedings|www.oldbaileyonline.org/|GB-ENG|1674-1913|court|index|tna
+bmd|FreeBMD|www.freebmd.org.uk/|GB-ENG GB-WLS|1837-2026|civil|index|fs
+arch|Archion Protestant registers|www.archion.de/|DE|*|church|subscription|mat
+mat|Matricula|data.matricula-online.eu/en/|DE AT CH SI LU PL|*|church|images|fs
+mey|Meyers Gazetteer|www.meyersgaz.org/|DE PL FR|*|jurisdiction map|index|rumsey
+swiss|Swiss archives portal|www.archives-online.org/|CH|*|civil manuscript|catalog|fs
+fr|FranceArchives departmental inventories|francearchives.gouv.fr/|FR|*|civil court church|catalog|fs
+gal|Gallica|gallica.bnf.fr/|FR|*|newspaper book map|images|worldcat
+be|Belgian State Archives|agatha.arch.be/|BE|*|civil church|account|fs
+open|Open Archives|www.openarchieven.nl/|NL BE SR|*|civil church immigration|index|fs
+wie|WieWasWie|www.wiewaswie.nl/|NL|*|civil church|mixed|open
+del|Delpher|www.delpher.nl/|NL|*|newspaper book|images|worldcat
+nor|Digitalarkivet|www.digitalarkivet.no/|NO|*|church census immigration|images|fs
+nb|Norwegian National Library|www.nb.no/|NO|*|newspaper book|mixed|worldcat
+se|Riksarkivet Sweden|sok.riksarkivet.se/|SE|*|church census|images|fs
+dk|Danish National Archives|www.rigsarkivet.dk/|DK|*|church census|catalog|fs
+it|Portale Antenati|antenati.cultura.gov.it/|IT|*|civil marriage military|images|fs
+pl|Polish State Archives|www.szukajwarchiwach.gov.pl/|PL UA|*|church civil manuscript|images|fs
+gen|Geneteka|geneteka.genealodzy.pl/|PL UA LT|*|church civil|index|pl
+jr|Jewish Records Indexing Poland|www.jri-poland.org/|PL|*|jewish|index|pl
+jg|JewishGen|www.jewishgen.org/|*|*|jewish|account|fs
+yv|Yad Vashem|collections.yadvashem.org/|*|1933-1945|holocaust jewish|index|arol
+arol|Arolsen Archives|collections.arolsen-archives.org/|*|1933-1960|holocaust displacement|images|worldcat
+pares|Spanish archives PARES|pares.cultura.gob.es/|ES MX CU PR AR CO PE PH US-FL|*|territory immigration land|catalog|fs
+lac|Library and Archives Canada|library-archives.canada.ca/|CA|*|census military immigration indigenous|catalog|fs
+banq|Québec BAnQ|www.banq.qc.ca/|CA-QC|*|church newspaper civil|images|lac
+trove|Trove|trove.nla.gov.au/|AU|*|newspaper obituary book|images|worldcat
+past|Papers Past|paperspast.natlib.govt.nz/|NZ|*|newspaper obituary|images|worldcat
+slave|SlaveVoyages|www.slavevoyages.org/|*|*|emancipation forced-migration|dataset|worldcat
+br|Brazil National Archives|www.gov.br/arquivonacional/|BR|*|immigration territory|catalog|fs
+sa|South African National Archives|www.nationalarchives.gov.za/|ZA|*|probate immigration|catalog|fs
+india|Abhilekh Patal|www.abhilekh-patal.in/|IN|*|territory manuscript|catalog|tna
+jp|Japan National Archives|www.digital.archives.go.jp/|JP|*|military territory|catalog|worldcat
+sg|National Archives of Singapore|www.nas.gov.sg/archivesonline/|SG|*|photo immigration manuscript|catalog|worldcat
+nz|Archives New Zealand|www.archives.govt.nz/|NZ|*|military probate immigration|catalog|fs
+aus|National Archives of Australia|www.naa.gov.au/|AU|*|military immigration|catalog|fs

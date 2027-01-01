@@ -5,7 +5,7 @@ For a structured project, consult the [branch planner](WORKFLOW.md). Begin with 
 ## Work in bounded batches
 
 1. Read current evidence, permissions, attention list and plan. Select the unblocked question most likely to resolve a disputed identity or unlock a generation. Record why it matters and what result would change the answer.
-2. Predict relevant record sets and actual coverage. Apply free-first routing, then search the most discriminating available collection, then vary the approach. Log unsuccessful routes as carefully as discoveries. Follow the [browser rules](AUTOMATION.md).
+2. Apply [collection routing](SOURCE_ROUTING.md) for each jurisdiction and period. After a miss, [test the search](BRICK_WALLS.md). Predict relevant record sets and actual coverage. Apply free-first routing, then search the most discriminating available collection, then vary the approach. Log unsuccessful routes as carefully as discoveries. Follow the [browser rules](AUTOMATION.md).
 3. Save every permitted person-linked file under the [acquisition procedure](DIGITAL_ARCHIVE.md), extract claims, link evidence and compare alternative identities. Write a cited assessment, grade identity, fact and relationship separately and apply [review rules](VERIFICATION.md).
 4. Update the working data, coverage and timeline. Keep high-impact changes proposed until approved. Recompute dependent conclusions when evidence changes.
 5. Re-rank the queue. Continue through unrelated work when access fails. Stop at the agreed boundary, an explicit stop, exhaustion of productive paths or an actual session limit. Never imply work is running after a session ends. Record the first next action.

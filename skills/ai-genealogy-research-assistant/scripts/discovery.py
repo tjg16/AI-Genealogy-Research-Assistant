@@ -1,0 +1,127 @@
+"""Route a question locally. Only search and check with --online send requests."""
+import argparse
+import datetime
+import json
+import re
+import urllib.parse as url
+import urllib.request as http
+from pathlib import Path
+
+CATALOG = Path(__file__).resolve().parents[1] / 'assets/sources.json'
+
+
+def route(rows, area, kind, year=None, county=''):
+    area = area.upper()
+    if not re.fullmatch('[A-Z]{2}(-[A-Z0-9]{1,4})?', area):
+        raise ValueError('Use country or subdivision codes such as US-FL')
+    if not any(kind in r['types'] for r in rows):
+        raise ValueError('Unknown record type. Use list for available types.')
+    county = re.sub(r' county$', '', county.strip().casefold())
+    def eligible(r):
+        if kind not in r['types']:
+            return False
+        if not any(a == '*' or area == a or area.startswith(a+'-') for a in r['areas']):
+            return False
+        if r['county'] and county and county != r['county'].casefold():
+            return False
+        return year is None or not r['years'] or r['years'][0] <= year <= r['years'][1]
+    def priority(r):
+        return (r['access'] in ('subscription', 'mixed'), bool(r['county'] and not county),
+                area not in r['areas'], '*' in r['areas'], not r['years'], r['id'])
+    return [dict(r, confirm_county=bool(r['county'] and not county))
+            for r in sorted(filter(eligible, rows), key=priority)]
+
+
+class NoRedirect(http.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def request(address, probe=False):
+    req = http.Request(address, method='HEAD' if probe else 'GET',
+                       headers={'User-Agent': 'GenealogyResearchAssistant/5.0 (catalog lookup)'})
+    with http.build_opener(NoRedirect).open(req, timeout=12) as response:
+        if response.status != 200:
+            raise ValueError('Unexpected status')
+        if probe:
+            return response.status
+        raw = response.read(4000001)
+        if len(raw) > 4000000:
+            raise ValueError('Response too large')
+        return json.loads(raw)
+
+
+def lookup(row, query=None, page=1, online=False):
+    key = row['id']
+    address = row['url']
+    if query is not None:
+        if not query.strip() or len(query) > 250 or not 1 <= page <= 100:
+            raise ValueError('Supply a short public query and page 1–100')
+        if key == 'ca':
+            params = dict(q=query, fo='json', c=10, sp=page, at='results,pagination')
+        elif key == 'ia':
+            params = {'q': '('+query+') AND mediatype:texts', 'fl[]': ['identifier','title'],
+                      'output': 'json', 'rows': 10, 'page': page}
+        else:
+            raise ValueError('Use the browser for this collection')
+        address += '?' + url.urlencode(params, doseq=True)
+    if not online:
+        return dict(status='offline plan', url=address)
+    result = dict(id=key, checked=datetime.datetime.now(datetime.timezone.utc).isoformat(), url=address)
+    try:
+        data = request(address, query is None)
+        if query is None:
+            return dict(result, status='homepage responded', http=data)
+        if key == 'ca':
+            records, total = data['results'], data['pagination']['total']
+        else:
+            records, total = data['response']['docs'], data['response']['numFound']
+        if not isinstance(records, list) or type(total) is not int or total < len(records):
+            raise ValueError('Unexpected result shape')
+        hits = []
+        for item in records[:10]:
+            link = item['url'] if key == 'ca' else 'https://archive.org/details/'+url.quote(item['identifier'],safe='')
+            if url.urlsplit(link).hostname not in {'www.loc.gov','loc.gov','archive.org'} or not link.startswith('https://'):
+                raise ValueError('Unexpected locator')
+            hits.append(dict(title=item.get('title'), url=link))
+        return dict(result, page=page, total=total, leads=hits,
+                    status='inspect originals' if hits else 'unverified zero' if not total else 'empty page')
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        return dict(result, status='unavailable', reason=type(exc).__name__, http=getattr(exc,'code',None))
+
+
+def main():
+    rows = json.loads(CATALOG.read_text(encoding='utf8'))
+    sources = {r['id']:r for r in rows}
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='action', required=True)
+    sub.add_parser('list')
+    plan = sub.add_parser('route')
+    plan.add_argument('area')
+    plan.add_argument('kind')
+    plan.add_argument('--year',type=int)
+    plan.add_argument('--county',default='')
+    for action in ['check','search']:
+        tool = sub.add_parser(action)
+        tool.add_argument('id', choices=sorted(sources) if action=='check' else ['ca','ia'])
+        tool.add_argument('--online', action='store_true', help='Send only public, authorized terms')
+        if action == 'search':
+            tool.add_argument('query')
+            tool.add_argument('--page',type=int,default=1)
+    args = parser.parse_args()
+    try:
+        if args.action == 'list':
+            out = dict(types=sorted({k for r in rows for k in r['types']}), collections=rows)
+        elif args.action == 'route':
+            out = route(rows,args.area,args.kind,args.year,args.county)
+        else:
+            out = lookup(sources[args.id],getattr(args,'query',None),getattr(args,'page',1),args.online)
+    except ValueError as exc:
+        parser.error(str(exc))
+    print(json.dumps(out,ensure_ascii=False,indent=2))
+    if isinstance(out,dict) and out.get('status') == 'unavailable':
+        raise SystemExit(2)
+
+
+if __name__ == '__main__':
+    main()

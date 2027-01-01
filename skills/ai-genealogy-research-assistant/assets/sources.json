@@ -1,0 +1,1781 @@
+[
+  {
+    "id": "nara",
+    "name": "National Archives Catalog",
+    "url": "https://catalog.archives.gov/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "land",
+      "census",
+      "immigration",
+      "probate",
+      "territory",
+      "emancipation",
+      "indigenous"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "ed",
+    "name": "NARA 1950 schedules and district maps",
+    "url": "https://1950census.archives.gov/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1950,
+      1950
+    ],
+    "types": [
+      "census",
+      "address"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "fs",
+    "name": "FamilySearch Catalog",
+    "url": "https://www.familysearch.org/search/catalog",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "church",
+      "census",
+      "probate",
+      "land",
+      "military",
+      "immigration"
+    ],
+    "method": "account",
+    "access": "account",
+    "login": "may require account",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "full",
+    "name": "FamilySearch Full Text",
+    "url": "https://www.familysearch.org/search/full-text",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "land",
+      "probate",
+      "court"
+    ],
+    "method": "account",
+    "access": "account",
+    "login": "may require account",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "ad",
+    "name": "Alabama Archives",
+    "url": "https://archives.alabama.gov/",
+    "areas": [
+      "US-AL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "census",
+      "photo",
+      "manuscript",
+      "civil"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "acw",
+    "name": "Alabama Civil War service database",
+    "url": "https://www.archives.alabama.gov/research/CivilWarService.aspx",
+    "areas": [
+      "US-AL"
+    ],
+    "county": "",
+    "years": [
+      1861,
+      1960
+    ],
+    "types": [
+      "military",
+      "pension"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ad"
+  },
+  {
+    "id": "a55",
+    "name": "Alabama 1855 state census",
+    "url": "https://www.familysearch.org/en/search/collection/1915984",
+    "areas": [
+      "US-AL"
+    ],
+    "county": "",
+    "years": [
+      1855,
+      1855
+    ],
+    "types": [
+      "census"
+    ],
+    "method": "account",
+    "access": "account",
+    "login": "may require account",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ad"
+  },
+  {
+    "id": "a66",
+    "name": "Alabama 1866 state census",
+    "url": "https://www.familysearch.org/en/search/collection/1915987",
+    "areas": [
+      "US-AL"
+    ],
+    "county": "",
+    "years": [
+      1866,
+      1866
+    ],
+    "types": [
+      "census"
+    ],
+    "method": "account",
+    "access": "account",
+    "login": "may require account",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ad"
+  },
+  {
+    "id": "fm",
+    "name": "Florida Memory",
+    "url": "https://www.floridamemory.com/",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "land",
+      "territory",
+      "photo",
+      "pension",
+      "census"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "f95",
+    "name": "Nassau County 1895 transcription",
+    "url": "https://aigensoc.org/records/1895-florida-state-census-for-nassau-county-florida/",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "Nassau",
+    "years": [
+      1895,
+      1895
+    ],
+    "types": [
+      "census"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fm"
+  },
+  {
+    "id": "f35",
+    "name": "Florida 1935 state census",
+    "url": "https://www.familysearch.org/en/search/collection/1457856",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [
+      1935,
+      1935
+    ],
+    "types": [
+      "census"
+    ],
+    "method": "account",
+    "access": "account",
+    "login": "may require account",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fm"
+  },
+  {
+    "id": "f45",
+    "name": "Florida 1945 state census",
+    "url": "https://www.familysearch.org/en/search/collection/1457855",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [
+      1945,
+      1945
+    ],
+    "types": [
+      "census"
+    ],
+    "method": "account",
+    "access": "account",
+    "login": "may require account",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fm"
+  },
+  {
+    "id": "scc",
+    "name": "Southern Claims Commission",
+    "url": "https://www.archives.gov/legislative/research/getting-started/southern-claims-commission",
+    "areas": [
+      "US-AL",
+      "US-AR",
+      "US-FL",
+      "US-GA",
+      "US-LA",
+      "US-MS",
+      "US-NC",
+      "US-SC",
+      "US-TN",
+      "US-TX",
+      "US-VA"
+    ],
+    "county": "",
+    "years": [
+      1861,
+      1880
+    ],
+    "types": [
+      "land",
+      "court",
+      "military",
+      "neighbors"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nara"
+  },
+  {
+    "id": "ga",
+    "name": "Georgia Archives Virtual Vault",
+    "url": "https://vault.georgiaarchives.org/",
+    "areas": [
+      "US-GA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "pension",
+      "land",
+      "civil"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "pa",
+    "name": "Pennsylvania State Archives",
+    "url": "https://www.pa.gov/agencies/phmc",
+    "areas": [
+      "US-PA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "military",
+      "land"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "glo",
+    "name": "Federal land patents",
+    "url": "https://glorecords.blm.gov/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1785,
+      2026
+    ],
+    "types": [
+      "land",
+      "military"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nara"
+  },
+  {
+    "id": "freed",
+    "name": "Freedmen’s Bureau field offices",
+    "url": "https://www.archives.gov/research/african-americans/freedmens-bureau",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1865,
+      1872
+    ],
+    "types": [
+      "emancipation",
+      "civil",
+      "marriage"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "bank",
+    "name": "Freedman’s Bank registers",
+    "url": "https://www.familysearch.org/en/search/collection/1417695",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1865,
+      1874
+    ],
+    "types": [
+      "emancipation",
+      "family"
+    ],
+    "method": "account",
+    "access": "account",
+    "login": "may require account",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nara"
+  },
+  {
+    "id": "last",
+    "name": "Last Seen family advertisements",
+    "url": "https://informationwanted.org/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "emancipation",
+      "newspaper",
+      "family"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ca"
+  },
+  {
+    "id": "tribal",
+    "name": "Dawes Rolls and applications",
+    "url": "https://www.archives.gov/research/native-americans/dawes",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1898,
+      1914
+    ],
+    "types": [
+      "indigenous"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nara"
+  },
+  {
+    "id": "sbn",
+    "name": "Sanborn insurance maps",
+    "url": "https://www.loc.gov/collections/sanborn-maps/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1867,
+      2026
+    ],
+    "types": [
+      "map",
+      "address"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "rumsey"
+  },
+  {
+    "id": "ahcb",
+    "name": "Atlas of Historical County Boundaries",
+    "url": "https://digital.newberry.org/ahcb/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1629,
+      2000
+    ],
+    "types": [
+      "map",
+      "jurisdiction"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "rumsey"
+  },
+  {
+    "id": "ca",
+    "name": "Chronicling America",
+    "url": "https://www.loc.gov/collections/chronicling-america/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1756,
+      1963
+    ],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "api",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "dir"
+  },
+  {
+    "id": "dir",
+    "name": "US newspaper directory and holdings",
+    "url": "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "stories",
+    "name": "American Stories historical OCR dataset",
+    "url": "https://huggingface.co/datasets/dell-research-harvard/AmericanStories",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1774,
+      1963
+    ],
+    "types": [
+      "newspaper"
+    ],
+    "method": "dataset",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ca"
+  },
+  {
+    "id": "oh",
+    "name": "Ohio Memory",
+    "url": "https://ohiomemory.org/",
+    "areas": [
+      "US-OH"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "photo",
+      "newspaper",
+      "obituary"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "dir"
+  },
+  {
+    "id": "gan",
+    "name": "Georgia Historic Newspapers",
+    "url": "https://gahistoricnewspapers.galileo.usg.edu/",
+    "areas": [
+      "US-GA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "dir"
+  },
+  {
+    "id": "va",
+    "name": "Virginia Chronicle",
+    "url": "https://virginiachronicle.com/",
+    "areas": [
+      "US-VA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "dir"
+  },
+  {
+    "id": "news",
+    "name": "Newspapers.com",
+    "url": "https://www.newspapers.com/",
+    "areas": [
+      "US",
+      "CA",
+      "GB",
+      "AU"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "subscription",
+    "access": "subscription",
+    "login": "required",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "fold",
+    "name": "Fold3",
+    "url": "https://www.fold3.com/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "pension"
+    ],
+    "method": "subscription",
+    "access": "subscription",
+    "login": "required",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nara"
+  },
+  {
+    "id": "anc",
+    "name": "Ancestry",
+    "url": "https://www.ancestry.com/",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "church",
+      "military",
+      "census",
+      "immigration"
+    ],
+    "method": "subscription",
+    "access": "subscription",
+    "login": "required",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "ia",
+    "name": "Internet Archive texts",
+    "url": "https://archive.org/advancedsearch.php",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "book",
+      "directory",
+      "address",
+      "manuscript"
+    ],
+    "method": "api",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "worldcat",
+    "name": "WorldCat library holdings",
+    "url": "https://search.worldcat.org/",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "book",
+      "directory",
+      "newspaper",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ia"
+  },
+  {
+    "id": "rumsey",
+    "name": "David Rumsey maps",
+    "url": "https://www.davidrumsey.com/",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "map",
+      "jurisdiction"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "proni",
+    "name": "PRONI wills and valuation revisions",
+    "url": "https://www.nidirect.gov.uk/proni",
+    "areas": [
+      "GB-NIR",
+      "IE"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "probate",
+      "land",
+      "church"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nai"
+  },
+  {
+    "id": "griff",
+    "name": "Griffith’s Valuation",
+    "url": "https://www.askaboutireland.ie/griffith-valuation/",
+    "areas": [
+      "IE",
+      "GB-NIR"
+    ],
+    "county": "",
+    "years": [
+      1847,
+      1864
+    ],
+    "types": [
+      "land",
+      "address"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "proni"
+  },
+  {
+    "id": "nai",
+    "name": "National Archives of Ireland",
+    "url": "https://www.nationalarchives.ie/",
+    "areas": [
+      "IE",
+      "GB-NIR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "census",
+      "probate",
+      "land"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "deeds",
+    "name": "Registry of Deeds volunteer index",
+    "url": "https://irishdeedsindex.net/",
+    "areas": [
+      "IE",
+      "GB-NIR"
+    ],
+    "county": "",
+    "years": [
+      1708,
+      2026
+    ],
+    "types": [
+      "land"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "graves",
+    "name": "Historic Graves",
+    "url": "https://historicgraves.com/",
+    "areas": [
+      "IE",
+      "GB-NIR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "burial"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "irish",
+    "name": "Irish Genealogy",
+    "url": "https://www.irishgenealogy.ie/",
+    "areas": [
+      "IE",
+      "GB-NIR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "church"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "nai"
+  },
+  {
+    "id": "nli",
+    "name": "Irish Catholic parish images",
+    "url": "https://registers.nli.ie/",
+    "areas": [
+      "IE",
+      "GB-NIR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "irish"
+  },
+  {
+    "id": "scot",
+    "name": "ScotlandsPeople",
+    "url": "https://www.scotlandspeople.gov.uk/",
+    "areas": [
+      "GB-SCT"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "church",
+      "census",
+      "probate"
+    ],
+    "method": "mixed",
+    "access": "mixed",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "nls",
+    "name": "National Library of Scotland maps",
+    "url": "https://maps.nls.uk/",
+    "areas": [
+      "GB"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "map",
+      "address"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "rumsey"
+  },
+  {
+    "id": "tna",
+    "name": "UK Discovery",
+    "url": "https://discovery.nationalarchives.gov.uk/",
+    "areas": [
+      "GB",
+      "IE",
+      "JM",
+      "BB",
+      "TT",
+      "BS",
+      "IN",
+      "AU",
+      "CA",
+      "NZ"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "probate",
+      "territory",
+      "immigration",
+      "emancipation"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "gaz",
+    "name": "The Gazette",
+    "url": "https://www.thegazette.co.uk/",
+    "areas": [
+      "GB"
+    ],
+    "county": "",
+    "years": [
+      1665,
+      2026
+    ],
+    "types": [
+      "military",
+      "probate",
+      "newspaper",
+      "court"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "tna"
+  },
+  {
+    "id": "old",
+    "name": "Old Bailey Proceedings",
+    "url": "https://www.oldbaileyonline.org/",
+    "areas": [
+      "GB-ENG"
+    ],
+    "county": "",
+    "years": [
+      1674,
+      1913
+    ],
+    "types": [
+      "court"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "tna"
+  },
+  {
+    "id": "bmd",
+    "name": "FreeBMD",
+    "url": "https://www.freebmd.org.uk/",
+    "areas": [
+      "GB-ENG",
+      "GB-WLS"
+    ],
+    "county": "",
+    "years": [
+      1837,
+      2026
+    ],
+    "types": [
+      "civil"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "arch",
+    "name": "Archion Protestant registers",
+    "url": "https://www.archion.de/",
+    "areas": [
+      "DE"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church"
+    ],
+    "method": "subscription",
+    "access": "subscription",
+    "login": "required",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "mat"
+  },
+  {
+    "id": "mat",
+    "name": "Matricula",
+    "url": "https://data.matricula-online.eu/en/",
+    "areas": [
+      "DE",
+      "AT",
+      "CH",
+      "SI",
+      "LU",
+      "PL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "mey",
+    "name": "Meyers Gazetteer",
+    "url": "https://www.meyersgaz.org/",
+    "areas": [
+      "DE",
+      "PL",
+      "FR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "jurisdiction",
+      "map"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "rumsey"
+  },
+  {
+    "id": "swiss",
+    "name": "Swiss archives portal",
+    "url": "https://www.archives-online.org/",
+    "areas": [
+      "CH"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "fr",
+    "name": "FranceArchives departmental inventories",
+    "url": "https://francearchives.gouv.fr/",
+    "areas": [
+      "FR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "court",
+      "church"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "gal",
+    "name": "Gallica",
+    "url": "https://gallica.bnf.fr/",
+    "areas": [
+      "FR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "book",
+      "map"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "be",
+    "name": "Belgian State Archives",
+    "url": "https://agatha.arch.be/",
+    "areas": [
+      "BE"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "church"
+    ],
+    "method": "account",
+    "access": "account",
+    "login": "may require account",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "open",
+    "name": "Open Archives",
+    "url": "https://www.openarchieven.nl/",
+    "areas": [
+      "NL",
+      "BE",
+      "SR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "church",
+      "immigration"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "wie",
+    "name": "WieWasWie",
+    "url": "https://www.wiewaswie.nl/",
+    "areas": [
+      "NL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "church"
+    ],
+    "method": "mixed",
+    "access": "mixed",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "open"
+  },
+  {
+    "id": "del",
+    "name": "Delpher",
+    "url": "https://www.delpher.nl/",
+    "areas": [
+      "NL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "book"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "nor",
+    "name": "Digitalarkivet",
+    "url": "https://www.digitalarkivet.no/",
+    "areas": [
+      "NO"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "census",
+      "immigration"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "nb",
+    "name": "Norwegian National Library",
+    "url": "https://www.nb.no/",
+    "areas": [
+      "NO"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "book"
+    ],
+    "method": "mixed",
+    "access": "mixed",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "se",
+    "name": "Riksarkivet Sweden",
+    "url": "https://sok.riksarkivet.se/",
+    "areas": [
+      "SE"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "census"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "dk",
+    "name": "Danish National Archives",
+    "url": "https://www.rigsarkivet.dk/",
+    "areas": [
+      "DK"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "census"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "it",
+    "name": "Portale Antenati",
+    "url": "https://antenati.cultura.gov.it/",
+    "areas": [
+      "IT"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "civil",
+      "marriage",
+      "military"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "pl",
+    "name": "Polish State Archives",
+    "url": "https://www.szukajwarchiwach.gov.pl/",
+    "areas": [
+      "PL",
+      "UA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "civil",
+      "manuscript"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "gen",
+    "name": "Geneteka",
+    "url": "https://geneteka.genealodzy.pl/",
+    "areas": [
+      "PL",
+      "UA",
+      "LT"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "civil"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "pl"
+  },
+  {
+    "id": "jr",
+    "name": "Jewish Records Indexing Poland",
+    "url": "https://www.jri-poland.org/",
+    "areas": [
+      "PL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "jewish"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "pl"
+  },
+  {
+    "id": "jg",
+    "name": "JewishGen",
+    "url": "https://www.jewishgen.org/",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "jewish"
+    ],
+    "method": "account",
+    "access": "account",
+    "login": "may require account",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "yv",
+    "name": "Yad Vashem",
+    "url": "https://collections.yadvashem.org/",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [
+      1933,
+      1945
+    ],
+    "types": [
+      "holocaust",
+      "jewish"
+    ],
+    "method": "index",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "arol"
+  },
+  {
+    "id": "arol",
+    "name": "Arolsen Archives",
+    "url": "https://collections.arolsen-archives.org/",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [
+      1933,
+      1960
+    ],
+    "types": [
+      "holocaust",
+      "displacement"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "pares",
+    "name": "Spanish archives PARES",
+    "url": "https://pares.cultura.gob.es/",
+    "areas": [
+      "ES",
+      "MX",
+      "CU",
+      "PR",
+      "AR",
+      "CO",
+      "PE",
+      "PH",
+      "US-FL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "territory",
+      "immigration",
+      "land"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "lac",
+    "name": "Library and Archives Canada",
+    "url": "https://library-archives.canada.ca/",
+    "areas": [
+      "CA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "census",
+      "military",
+      "immigration",
+      "indigenous"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "banq",
+    "name": "Québec BAnQ",
+    "url": "https://www.banq.qc.ca/",
+    "areas": [
+      "CA-QC"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "church",
+      "newspaper",
+      "civil"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "lac"
+  },
+  {
+    "id": "trove",
+    "name": "Trove",
+    "url": "https://trove.nla.gov.au/",
+    "areas": [
+      "AU"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary",
+      "book"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "past",
+    "name": "Papers Past",
+    "url": "https://paperspast.natlib.govt.nz/",
+    "areas": [
+      "NZ"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "slave",
+    "name": "SlaveVoyages",
+    "url": "https://www.slavevoyages.org/",
+    "areas": [
+      "*"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "emancipation",
+      "forced-migration"
+    ],
+    "method": "dataset",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "br",
+    "name": "Brazil National Archives",
+    "url": "https://www.gov.br/arquivonacional/",
+    "areas": [
+      "BR"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "immigration",
+      "territory"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "sa",
+    "name": "South African National Archives",
+    "url": "https://www.nationalarchives.gov.za/",
+    "areas": [
+      "ZA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "probate",
+      "immigration"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "india",
+    "name": "Abhilekh Patal",
+    "url": "https://www.abhilekh-patal.in/",
+    "areas": [
+      "IN"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "territory",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "tna"
+  },
+  {
+    "id": "jp",
+    "name": "Japan National Archives",
+    "url": "https://www.digital.archives.go.jp/",
+    "areas": [
+      "JP"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "territory"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "sg",
+    "name": "National Archives of Singapore",
+    "url": "https://www.nas.gov.sg/archivesonline/",
+    "areas": [
+      "SG"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "photo",
+      "immigration",
+      "manuscript"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "worldcat"
+  },
+  {
+    "id": "nz",
+    "name": "Archives New Zealand",
+    "url": "https://www.archives.govt.nz/",
+    "areas": [
+      "NZ"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "probate",
+      "immigration"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  },
+  {
+    "id": "aus",
+    "name": "National Archives of Australia",
+    "url": "https://www.naa.gov.au/",
+    "areas": [
+      "AU"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "military",
+      "immigration"
+    ],
+    "method": "catalog",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fs"
+  }
+]

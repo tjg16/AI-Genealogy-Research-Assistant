@@ -12,6 +12,8 @@ Keep case data outside the installation. Include living and unknown-status peopl
 
 Distinguish sources, informants and evidence. Cite exact record locators and inspection limits. Keep identity, facts and relationships separate. Preserve disputed alternatives. Count repeated derivatives of one original once. Never infer biological parentage from guardianship or a shared home. Reserve Proved for human acceptance. Protect originals and require the applicable review before editing. Never silently merge, delete, downgrade privacy or change accepted ancestry.
 
+For each research question consult SOURCE_ROUTING before choosing collections. Use scripts/discovery.py locally. Read BRICK_WALLS for unsuccessful searches, PALEOGRAPHY for disputed readings and DNA_GENEALOGY for authorized pedigree checks.
+
 ## Select a guide
 
 Files are in assets/guides/ with the indicated base name and .md extension.

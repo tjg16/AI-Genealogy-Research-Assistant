@@ -2,6 +2,8 @@
 
 Treat this as a directory of leads, not a live availability audit. Verify the current catalog, geographic coverage, dates, restrictions and fees. Start with supplied records and relevant public, free and no-cost government sources. Use authorized subscriptions when needed to fill a gap or obtain better evidence. Record the reason. Do not incur charges. Distinguish free indexes from paid image access. Use the external browser for sign-in-required sources. For blocked collections log the exact route and continue other work.
 
+Use [collection routing](SOURCE_ROUTING.md) for regional guides and runnable search plans.
+
 ## Start with the place and period
 
 Do not assume a country, language, religion, subscription or naming system. Identify the authority responsible for this event at the time. Follow transfers of custody across boundary changes. Search local-language catalogs, including alternate scripts and historical place names. Check what still exists, what is online and what requires local access.

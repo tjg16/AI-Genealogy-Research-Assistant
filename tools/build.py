@@ -34,6 +34,26 @@ def archive(files):
     return buf.getvalue()
 
 
+def directory():
+    rows = []
+    for line in read("tools/sources.txt").splitlines():
+        if line.startswith("#"):
+            continue
+        key,name,host,areas,period,types,method,alt,*county = line.split("|")
+        years = [] if period == "*" else [int(n) for n in period.split("-")]
+        check(not years or years == sorted(years), "Bad date range")
+        check(re.fullmatch(r"[a-z0-9.-]+(?:/[^ ]*)?",host), "Bad host")
+        rows.append(dict(id=key,name=name,url="https://"+host,areas=areas.split(),
+                         county=county[0] if county else "",years=[years[0], years[-1]] if years else [],
+                         types=types.split(),method=method,
+                         access=method if method in {"subscription","mixed","account"} else "public lead",
+                         login={"account":"may require account","subscription":"required"}.get(method,"verify"),
+                         download="check item rights",last_checked=None,alternative=alt))
+    keys = {r["id"] for r in rows}
+    check(len(keys)==len(rows) and all(r["alternative"] in keys - {r["id"]} for r in rows), "Check source IDs")
+    return rows
+
+
 def render():
     version = read("VERSION").strip()
     check(re.fullmatch(r"\d+\.\d+\.\d+", version), "Use a numeric major.minor.patch version")
@@ -58,6 +78,12 @@ def render():
         check(not re.search(r"\]\((?!https?://)", text), f"Nonportable link in {key}")
         contents.append(f"{number}. {text.splitlines()[0][2:]}")
         sections.append(text.replace("# ", f"# {number}. ", 1).strip())
+    rows = directory()
+    directory_text = ["## Collection index", "Area · search years (verify local survival) · collection · alternate ID"]
+    for r in rows:
+        years = "–".join(map(str, sorted(set(r["years"])))) or "check dates"
+        directory_text.append(f"- {' '.join(r['areas'])} {r['county']} · {years} · [{r['name']}]({r['url']}) ({r['id']}, {r['method']}) · {r['alternative']}")
+    sections.append("\n".join(directory_text))
     intro = ("Trace family lines, compare cited records, preserve documents and explore historical maps. Analyze authorized DNA matches or export FamilySearch GEDCOM 7 on request. Prefer public, free and no-cost government sources. Use paid access only when needed. At startup, check for published skill updates using section 1, then follow its interview and the research rules in section 2. "
              "Use only the relevant sections. All instructions are included. "
              "Keep project data outside the distribution. Never claim unavailable capabilities.")
@@ -82,6 +108,7 @@ metadata:
     folder = f"skills/{ID}/"
     outputs = {"GENEALOGY.md": guide, folder + "SKILL.md": skill, folder + "agents/openai.yaml": ui}
     outputs = {p: s.encode("utf-8") for p, s in outputs.items()}
+    outputs[folder+"assets/sources.json"] = (json.dumps(rows,ensure_ascii=False,indent=2)+"\n").encode()
     install = {p.removeprefix("skills/"): data for p, data in outputs.items() if p.startswith(folder)}
     for key in order:
         name = f"assets/guides/{key}.md"
@@ -89,7 +116,7 @@ metadata:
         install[f"{ID}/{name}"] = outputs[folder + name]
     for asset in ("check_access.py", "check_update.py", "scripts/export_gedcom.py", "assets/example.json",
                   "scripts/build_atlas.py", "assets/atlas.html", "assets/land.path",
-                  "assets/atlas-example.json", "assets/MAP-NOTICE.md", "research.py", "scripts/casework.py", "scripts/workflow.py", "scripts/publication.py", "scripts/editions.py", "scripts/locked.py", "assets/lock.html", "records.py", *(f"boundaries-{i:02}.txt" for i in range(8))):
+                  "assets/atlas-example.json", "assets/MAP-NOTICE.md", "research.py", "scripts/casework.py", "scripts/workflow.py", "scripts/publication.py", "scripts/editions.py", "scripts/locked.py", "scripts/discovery.py", "scripts/review.py", "assets/lock.html", "records.py", *(f"boundaries-{i:02}.txt" for i in range(8))):
         install[ID + "/" + asset] = read(folder + asset).encode("utf-8")
     install[ID + "/LICENSE"] = license_text.encode()
     manifest = {"schema": 1, "skill": ID, "version": version,

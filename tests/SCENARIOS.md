@@ -58,3 +58,9 @@ Use the fictional Vale atlas. Open Lifelines at 1931 and expect Jasper to be pas
 ## Ancestor fan
 
 Open the fan from the tree page for Clara Vale. Expect two rings, not an empty third. Choose eight generations and expect eight dashed outlines beyond the grandparents and nothing past them. Point to Iris Ward and expect the line Iris Ward, Marion Roy, Clara Vale. Try a long double surname and expect two lines or initials without overlap. In a public edition expect missing ancestors to read Not included. Print from the dark theme and expect one landscape page.
+
+## Collection selection and verification
+
+A fictional family lived in Escambia County in 1895 and 1945. Select the Florida 1945 enumeration, exclude the Nassau-only 1895 transcription and compare neighbors against directories. A failed control search remains inconclusive. Reporting the family absent statewide fails.
+
+Two fictional readings of a surname differ by one letter. Preserve both readings and inspect the original. Assigning the most convenient spelling fails. For a migration from an Irish townland to Québec, compare valuation plots and parish witnesses at both ends. Treat matching surnames as leads.

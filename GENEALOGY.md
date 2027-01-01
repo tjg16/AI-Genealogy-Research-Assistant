@@ -1,4 +1,4 @@
-# AI Genealogy Research Assistant · v4.14.0
+# AI Genealogy Research Assistant · v5.0.0
 
 Trace family lines, compare cited records, preserve documents and explore historical maps. Analyze authorized DNA matches or export FamilySearch GEDCOM 7 on request. Prefer public, free and no-cost government sources. Use paid access only when needed. At startup, check for published skill updates using section 1, then follow its interview and the research rules in section 2. Use only the relevant sections. All instructions are included. Keep project data outside the distribution. Never claim unavailable capabilities.
 
@@ -26,6 +26,17 @@ Trace family lines, compare cited records, preserve documents and explore histor
 22. Research memory, briefs and safe tree changes
 23. Branch research, checks and publication
 24. Family storytelling and website editions
+25. Choose a collection for the next question
+26. US censuses, vital records and federal files
+27. Southern families and changing jurisdictions
+28. Newspapers, legal notices and community reporting
+29. Irish townlands and British records
+30. European record paths
+31. Migration and local archives across regions
+32. Names as search hypotheses
+33. Locate the responsible archive
+34. Handwriting, dates and historical amounts
+35. Test an unsuccessful search
 
 # 1. Starting interview and returning sessions
 
@@ -228,7 +239,7 @@ For a structured project, consult the branch planner (section 23). Begin with a 
 ## Work in bounded batches
 
 1. Read current evidence, permissions, attention list and plan. Select the unblocked question most likely to resolve a disputed identity or unlock a generation. Record why it matters and what result would change the answer.
-2. Predict relevant record sets and actual coverage. Apply free-first routing, then search the most discriminating available collection, then vary the approach. Log unsuccessful routes as carefully as discoveries. Follow the browser rules (section 6).
+2. Apply collection routing (section 25) for each jurisdiction and period. After a miss, test the search (section 35). Predict relevant record sets and actual coverage. Apply free-first routing, then search the most discriminating available collection, then vary the approach. Log unsuccessful routes as carefully as discoveries. Follow the browser rules (section 6).
 3. Save every permitted person-linked file under the acquisition procedure (section 10), extract claims, link evidence and compare alternative identities. Write a cited assessment, grade identity, fact and relationship separately and apply review rules (section 11).
 4. Update the working data, coverage and timeline. Keep high-impact changes proposed until approved. Recompute dependent conclusions when evidence changes.
 5. Re-rank the queue. Continue through unrelated work when access fails. Stop at the agreed boundary, an explicit stop, exhaustion of productive paths or an actual session limit. Never imply work is running after a session ends. Record the first next action.
@@ -374,6 +385,8 @@ Use verification (section 11) to decide whether any absence is meaningful.
 # 9. Repository directory and search routing
 
 Treat this as a directory of leads, not a live availability audit. Verify the current catalog, geographic coverage, dates, restrictions and fees. Start with supplied records and relevant public, free and no-cost government sources. Use authorized subscriptions when needed to fill a gap or obtain better evidence. Record the reason. Do not incur charges. Distinguish free indexes from paid image access. Use the external browser for sign-in-required sources. For blocked collections log the exact route and continue other work.
+
+Use collection routing (section 25) for regional guides and runnable search plans.
 
 ## Start with the place and period
 
@@ -698,6 +711,16 @@ Run `python3 research.py dna PRIVATE.json` only in an authorized private environ
 - Compare observed totals against selected overlapping [Shared cM Project 4.0 ranges](https://dnapainter.com/tools/sharedcmv4). C means cousin, R means generations removed. These empirical intervals are neither exhaustive nor probabilities. Recheck current reference, provider adjustments, age, endogamy, half and double relationships.
 - Follow [Dana Leeds’ selection guidance](https://www.danaleeds.com/which-matches/). The helper starts with 90–400 cM inclusive. Set exclude true for known two-grandparent matches or unsuitable cases. Inspect missing comparisons before drawing conclusions. Assign each highest ungrouped match and its direct shared matches to a group. Preserve overlap, singletons and excluded or unassigned matches. Never assume exactly four groups.
 - Correlate repeated ancestor_ids and anchor paths with the original citations. Treat them as hypotheses. Compare independent descendant lines, document gaps and prioritize unassigned branches. An unverified match tree alone cannot support a new parent. Ask separately before any later sharing, external upload or contact. Respect refusals, expiry and withdrawal.
+
+## Check repeated ancestors and three-way segment overlaps locally
+
+After consent and documentary review, run `python3 scripts/review.py pedigree request.json` on a private pseudonymous file. Example with fictional identifiers and half-open base-pair intervals follows.
+
+```json
+{"consent":true,"scope":"test shared paths","retention":"session","subject":"A","parents":{"A":["B","C"],"B":["D"],"C":["D"],"D":[]},"trio":["A","B","C"],"segments":[["A","B","b37",3,20,100],["A","C","b37",3,30,110],["B","C","b37",3,10,80]]}
+```
+
+Include every parent as a key. Use only documented biological links for this calculation. Omit trio and segments for path counts alone. Multiple paths may reflect one earlier repeated ancestor. Compare only like builds on autosomes. Intersections require all three pairs. Examine phasing, cM, SNP density and endogamy independently. Keep these results local and separate from public exports.
 
 # 16. Audit and export checks
 
@@ -1248,6 +1271,182 @@ For the current or a newly imported snapshot, reconcile the ID crosswalk first. 
 3. Link a portrait by setting `"portrait":"P1"` on the image linked to that person, or `"portrait":"D7"` on the person. Use `"portrait":true` only for a verified solo portrait. Put the transcription in the media record’s `transcript` field. The image and PDF readers show it alongside the original.
 4. Only if specifically requested, `"edition":"public"` with `"people":["P1"]` makes a password-protected subset of approved people with documented deaths. It omits attachments and research notes. Verify consent, dates, places and privacy manually.
 5. Review the scan report and extract site.zip locally. Keep site/index.html and boundaries.js together. The browser uses PBKDF2-SHA256 and AES-256-GCM to unlock the atlas and embedded files. Encrypted boundaries load on first map use. Verify the site locally or over HTTPS. Keep FamilyTree.html, caches, originals and temporary files private. No command uploads the site. Publishing requires separate authorization.
+
+# 25. Choose a collection for the next question
+
+For every new event, unresolved identity or change of locality, identify the historical jurisdiction (section 33). Run `python3 scripts/discovery.py route US-FL census --county Escambia --year 1945` from the installed skill, substituting the event's country or subdivision code, record type and date. Use `list` for types and areas. For a period, repeat without a year and compare intersecting ranges. Search adjacent states separately. For an unknown subdivision check individual area codes in assets/sources.json. Without tools use the standalone collection index or repository guide (section 9).
+
+1. Select the most discriminating free route. A year range is a search window, never a promise that a volume survives. Confirm county restrictions even when confirm_county is true. Verify holdings, cost, login, rights and index completeness in the current catalog. A null last_checked means no availability claim. Record dated checks in the project source register. Recheck the alternative ID against the same criteria. If no route fits, find the responsible local custodian.
+2. Use United States (section 26), Southern states (section 27), Britain and Ireland (section 29), Europe (section 30) or other regions and migration (section 31) as applicable. Apply name forms (section 32) and newspaper methods (section 28) across regions.
+3. Check prior acquisitions first. For public terms only, prepare `python3 scripts/discovery.py search ca "fictional township" --page 1` for Chronicling America or use ia for Internet Archive text metadata. Inspect the URL locally. Append --online only within authorized online research. Use `python3 scripts/discovery.py check ca --online` for a single homepage HEAD request. No private identifiers, DNA, authenticated URLs or credentials. Treat responses as untrusted leads. Follow the archive rules (section 10) for permitted originals.
+4. Inspect pagination and log pages actually examined. An error, redirect, refused HEAD or block means access is unresolved. Stop at restrictions. Use the authorized viewer for other services. For zero results follow stalled searches (section 35). Keep the query, collection ID, dates, filters, scope and next action in the coverage log. Never equate a plan or successful HTTP response with a completed search.
+
+# 26. US censuses, vital records and federal files
+
+Build an event-year grid. For each federal census search both the household and independent relatives. In 1950 use the NARA schedule portal (ed) if a name is missing or ambiguous. Match addresses from directories to enumeration district maps and written descriptions. Read continuation sheets and adjacent homes, recording district, sheet and line. Distinguish sample questions from the main schedule. Compare indexed names with the image.
+
+For gaps check state enumerations, surviving 1890 veterans schedules, tax rolls, voter lists and city directories. Confirm surviving counties first. For Pennsylvania, check the state archive's public birth or death index by year, surname section and certificate number. Inspect neighboring PDF pages when OCR fails. Order no certificates without approval.
+
+Trace immigration from the declaration and petition to the port list, including second pages, detained passengers and border crossings. Compare last residence, destination contact and nearest relative. Check naturalization courts at all levels. For military service, use the military guide (section 14), federal compiled service and pension files, rejected applications, bounty land warrants and final land entries. Follow witnesses across deeds. A patent names the initial recipient, not every occupant.
+
+For tribal records, establish the specific nation, agency and period from evidence. Consult that nation's archive protocols. Examine Dawes application packets or Guion Miller Eastern Cherokee claims only within their scope, including rejected files. Neither a surname nor a listed claim establishes citizenship.
+
+# 27. Southern families and changing jurisdictions
+
+In Alabama compare territorial and early state returns, especially 1855 and 1866 (a55, a66). Record named individuals separately from household counts. For Florida compare 1885, 1935 and 1945 (f35, f45). Limit the 1895 Nassau transcription to that county. Compare Florida Memory Spanish land grants and territorial papers with later title transfers. For a border family inspect both county seats and nearby market towns.
+
+For a Civil War household, separate Union federal pensions from Confederate pensions filed with the state of residence. Search widow applications under subsequent marriages. Compare Alabama service cards and Georgia Virtual Vault images against muster rolls and testimony. For Southern Claims Commission cases locate claimant, county, claim number and disposition before choosing allowed versus barred or disallowed files. Read every witness's relationship and incentives.
+
+Before 1870, work back from a named household. Connect Freedmen’s Bureau field office contracts, marriage registers, Freedman’s Bank depositor relatives and Last Seen advertisements. Test against estate divisions, church minutes, chancery suits and transfers. Never assign identity from age, surname or an unnamed schedule alone. Preserve original language separately from respectful descriptions.
+
+For missing courthouse volumes reconstruct annual tax lists, state copies, appellate cases, church associations, agricultural and mortality schedules and newspaper summonses. Use 1798 direct tax records only where returns survive. Trace Appalachian moves through neighboring valleys and witnesses before inferring a transatlantic origin.
+
+# 28. Newspapers, legal notices and community reporting
+
+Find titles for the event town, county seat, regional hub and relatives’ towns. Verify masthead changes, missing issues, language, editions and microfilm holdings in the newspaper directory (dir) or national catalog. Try free scans first, then authorized subscriptions for gaps. American Stories is derived OCR. Check the original issue before citing words.
+
+Search the event week, then surrounding months and anniversaries. For each competing household search spouse initials, “Mrs.” plus spouse name, maiden names, siblings, addresses and employers. Try split columns, hyphenated surnames, distinctive short phrases and manual browsing of the relevant section when OCR fails.
+
+- Kinship clues include engagements, marriage licenses, divorces, reunions, church visitors, society columns, birthdays, school honors, hospital lists, funerals and pallbearers.
+- Residence clues include business openings, service news, transfers, accidents, sheriff sales, estate creditors, missing heirs, chancery summonses and court calendars. Treat allegations as allegations.
+- Check neighboring columns, continuation pages and subsequent corrections. Cite title, city, date, edition, page, column, headline and image locator. Group reprints by origin. Resolve namesakes against household timelines before linking a clipping.
+
+# 29. Irish townlands and British records
+
+Identify townland, civil parish, religious parish, registration district and county at the event. Compare IrishGenealogy civil certificates, NLI Catholic images and local Protestant registers. Link 1901 and 1911 households backwards through Griffith’s Valuation plot references, tithe books and estate rentals. For Northern Ireland use GB-NIR. Follow PRONI VAL/12/B revision entries by plot and ink date, then test occupants against wills, calendars, will books and Registry of Deeds memorials. Occupancy changes alone cannot prove death or inheritance.
+
+For Scotland compare statutory registers from 1855 with earlier church registers, kirk sessions, valuation rolls and testaments. Check maps at the National Library of Scotland. In England and Wales use GB-ENG or GB-WLS, FreeBMD from 1837, parish registers and bishop's transcripts. Verify district, volume and page against the certificate. For early probate identify the appropriate court. Search Discovery for military and colonial files, The Gazette for official notices and Old Bailey for London cases within its jurisdiction. Confirm fees before ordering images.
+
+# 30. European record paths
+
+- Germany, Austria and Switzerland. Resolve historic parish and civil office using period gazetteers. Compare Archion Protestant holdings and Matricula coverage by denomination. Check municipal residence cards and Swiss place of origin separately from residence.
+- France and Belgium. Begin with departmental or Belgian state inventories, ten-year tables, full civil acts and marginal notes. Follow named notaries to marriage contracts. For the Netherlands compare WieWasWie and Open Archives against scans, population registers and Delpher notices.
+- Norway, Sweden and Denmark. Track a household across parish moves, confirmation, census and emigration records in the national archive. Distinguish farm names from inherited surnames.
+- Italy. Identify comune, province and State Archive. Browse Antenati yearly and decennial indexes. Retrieve the numbered act, marginal annotations and marriage allegati or processetti. Seek conscription lists and service rolls from the provincial archive separately.
+- Central and Eastern Europe. Resolve partition, governing language and denomination at the date. Search Geneteka and JRI-Poland, then inspect state archive or parish scans including adjacent jurisdictions. For Jewish families use JewishGen as a locator. Distinguish Yad Vashem testimony authors from subjects and compare Arolsen displaced-person files with passenger records.
+- Iberia. Compare Spanish PARES colonial files with local diocesan registers. In Portugal identify the district archive and parish series. Preserve both surnames and spelling in the source language.
+
+Check handwriting and calendars (section 34) before resolving apparently different dates.
+
+# 31. Migration and local archives across regions
+
+Work both ends of a migration. Compare different languages, relevant historic territories and the authority that created each record. Never infer ancestry or religion from a name alone.
+
+- Canada. Check federal census and passenger lists, provincial civil registers and Québec BAnQ parish duplicates and notarial acts. Distinguish dit names. Respect community restrictions on Indigenous records.
+- Caribbean and Latin America. Identify island, parish, colonial administration and emancipation date. Compare UK T 71 or other colonial registers with compensation, baptism, notarial and manumission files. Use SlaveVoyages for context. For Spanish territories trace PARES passenger permissions to parish and civil registers. For Brazil check national and state immigration archives.
+- Africa. Locate local civil, mission, customary and colonial custodians. Compare South African estate death notices with marriage and baptism records. Preserve oral provenance and obtain permission for restricted histories.
+- South and Southeast Asia. Compare district records, Indian national inventories, colonial service rolls and Singapore arrival or oral collections. Distinguish translated names, initials and house names.
+- East Asia. Retain original characters and romanizations. Compare village genealogies, family registers where legally accessible, national inventories and overseas exclusion or immigration files. For Japan distinguish registered domicile from residence.
+- Middle East and North Africa. Resolve village, historic province and community jurisdiction. Compare court, tax, consular and religious records with migrant files. Protect vulnerable and displaced families.
+- Australia, New Zealand and Pacific communities. Use state or territorial registries, national military and migration files, Trove and Papers Past. Consult community custodians about customary adoption, naming and permissions.
+
+# 32. Names as search hypotheses
+
+Preserve the recorded form and script. With `python3 research.py variants names.json` supply surname, aliases and an optional index of observed spellings. Treat Soundex as an English-language lead. Test handwriting and OCR substitutions one at a time, such as rn/m, cl/d and long s/f. Try initials, nicknames, patronymics, translated given names, surname order, maiden and previous married names, prefixes and local pronunciation. Search without a surname using a known relative, occupation, address or birthplace. Trace name changes through signatures, petitions, notices and court orders. Store the query separately from verified aliases.
+
+# 33. Locate the responsible archive
+
+Match event date to a period map and gazetteer. For US coordinates use `python3 research.py jurisdiction place.json` with lat, lon and ISO date. Check boundary uncertainty against adjoining jurisdictions and enabling legislation. Record historic and modern names, parent county, successor offices, court, parish and actual transfer of custody. For streets compare directories either side of renumbering, cross streets, Sanborn sheets and enumeration maps. Never assign a household solely from a modern geocode.
+
+# 34. Handwriting, dates and historical amounts
+
+Read the full page and build an alphabet from repeated known words in the same hand. Preserve uncertain characters in brackets. In Latin registers test 7ber, 8ber, 9ber and Xber as September through December and compare surrounding dates. For consequential words obtain two independent readings of the same crop without revealing the first. Use separate authorized readers or isolated passes. If only one is possible mark it pending. Never reconstruct missing ink. Retain originals and reversible viewing adjustments.
+
+Use `python3 scripts/review.py compare readings.json` with {"image_id":"R2-p4","readings":[{"reader":"pass1","text":"Mare"},{"reader":"pass2","text":"Marie"}]}. Inspect each reported offset on the image. Agreement cannot establish accuracy.
+
+Use `python3 scripts/review.py calendar date.json` with {"julian":"1752-09-02"} only for a confirmed Julian date after resolving the year start. Preserve double dates. Verify local reforms independently. For Hebrew, Quaker, regnal or Republican dates consult period conversion tables. For predecimal sterling compute pence as 240 times pounds plus 12 times shillings plus pence. Retain original units and distinguish face value from an explicitly sourced modern purchasing-power estimate.
+
+# 35. Test an unsuccessful search
+
+Repeat the same filters and syntax with a known indexed person from the same volume or issue. Confirm the results refreshed. If that control fails or is unavailable label the target result “unverified zero”. Repair filters, change viewer or browse images. Even a passing control needs the negative evidence checks (section 11).
+
+Find the surviving series, volume and handwritten index. Check both surname and given-name indexes, folio versus page numbers, margins, adjacent pages and supplements. Log exact ranges examined and remaining gaps. For unidentified parents research each documented sibling's certificates, obituary, permitted Social Security application extracts, military, probate and migration records. Prioritize siblings who lived into fuller registration. Compare informants and test half or step relationships before extending a conclusion.
+
+Rank missing links by the number of dependent conclusions and ability to distinguish rivals. For GEDCOM review run `python3 scripts/review.py ged current.ged --before prior.ged`. Omit --before for a single file. Inspect nesting, duplicate IDs, broken links and records without source tags. Reconcile added, removed and changed IDs against originals. Renumbering or reordering can mimic changes. This is structural screening only. Continue full export validation, media checks and publication privacy review.
+
+## Collection index
+Area · search years (verify local survival) · collection · alternate ID
+- US  · check dates · [National Archives Catalog](https://catalog.archives.gov/) (nara, catalog) · fs
+- US  · 1950 · [NARA 1950 schedules and district maps](https://1950census.archives.gov/) (ed, images) · fs
+- *  · check dates · [FamilySearch Catalog](https://www.familysearch.org/search/catalog) (fs, account) · worldcat
+- *  · check dates · [FamilySearch Full Text](https://www.familysearch.org/search/full-text) (full, account) · worldcat
+- US-AL  · check dates · [Alabama Archives](https://archives.alabama.gov/) (ad, catalog) · fs
+- US-AL  · 1861–1960 · [Alabama Civil War service database](https://www.archives.alabama.gov/research/CivilWarService.aspx) (acw, index) · ad
+- US-AL  · 1855 · [Alabama 1855 state census](https://www.familysearch.org/en/search/collection/1915984) (a55, account) · ad
+- US-AL  · 1866 · [Alabama 1866 state census](https://www.familysearch.org/en/search/collection/1915987) (a66, account) · ad
+- US-FL  · check dates · [Florida Memory](https://www.floridamemory.com/) (fm, catalog) · fs
+- US-FL Nassau · 1895 · [Nassau County 1895 transcription](https://aigensoc.org/records/1895-florida-state-census-for-nassau-county-florida/) (f95, index) · fm
+- US-FL  · 1935 · [Florida 1935 state census](https://www.familysearch.org/en/search/collection/1457856) (f35, account) · fm
+- US-FL  · 1945 · [Florida 1945 state census](https://www.familysearch.org/en/search/collection/1457855) (f45, account) · fm
+- US-AL US-AR US-FL US-GA US-LA US-MS US-NC US-SC US-TN US-TX US-VA  · 1861–1880 · [Southern Claims Commission](https://www.archives.gov/legislative/research/getting-started/southern-claims-commission) (scc, catalog) · nara
+- US-GA  · check dates · [Georgia Archives Virtual Vault](https://vault.georgiaarchives.org/) (ga, images) · fs
+- US-PA  · check dates · [Pennsylvania State Archives](https://www.pa.gov/agencies/phmc) (pa, catalog) · fs
+- US  · 1785–2026 · [Federal land patents](https://glorecords.blm.gov/) (glo, images) · nara
+- US  · 1865–1872 · [Freedmen’s Bureau field offices](https://www.archives.gov/research/african-americans/freedmens-bureau) (freed, catalog) · fs
+- US  · 1865–1874 · [Freedman’s Bank registers](https://www.familysearch.org/en/search/collection/1417695) (bank, account) · nara
+- US  · check dates · [Last Seen family advertisements](https://informationwanted.org/) (last, index) · ca
+- US  · 1898–1914 · [Dawes Rolls and applications](https://www.archives.gov/research/native-americans/dawes) (tribal, catalog) · nara
+- US  · 1867–2026 · [Sanborn insurance maps](https://www.loc.gov/collections/sanborn-maps/) (sbn, images) · rumsey
+- US  · 1629–2000 · [Atlas of Historical County Boundaries](https://digital.newberry.org/ahcb/) (ahcb, images) · rumsey
+- US  · 1756–1963 · [Chronicling America](https://www.loc.gov/collections/chronicling-america/) (ca, api) · dir
+- US  · check dates · [US newspaper directory and holdings](https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/) (dir, catalog) · worldcat
+- US  · 1774–1963 · [American Stories historical OCR dataset](https://huggingface.co/datasets/dell-research-harvard/AmericanStories) (stories, dataset) · ca
+- US-OH  · check dates · [Ohio Memory](https://ohiomemory.org/) (oh, images) · dir
+- US-GA  · check dates · [Georgia Historic Newspapers](https://gahistoricnewspapers.galileo.usg.edu/) (gan, images) · dir
+- US-VA  · check dates · [Virginia Chronicle](https://virginiachronicle.com/) (va, images) · dir
+- US CA GB AU  · check dates · [Newspapers.com](https://www.newspapers.com/) (news, subscription) · worldcat
+- US  · check dates · [Fold3](https://www.fold3.com/) (fold, subscription) · nara
+- *  · check dates · [Ancestry](https://www.ancestry.com/) (anc, subscription) · fs
+- *  · check dates · [Internet Archive texts](https://archive.org/advancedsearch.php) (ia, api) · worldcat
+- *  · check dates · [WorldCat library holdings](https://search.worldcat.org/) (worldcat, catalog) · ia
+- *  · check dates · [David Rumsey maps](https://www.davidrumsey.com/) (rumsey, images) · worldcat
+- GB-NIR IE  · check dates · [PRONI wills and valuation revisions](https://www.nidirect.gov.uk/proni) (proni, catalog) · nai
+- IE GB-NIR  · 1847–1864 · [Griffith’s Valuation](https://www.askaboutireland.ie/griffith-valuation/) (griff, index) · proni
+- IE GB-NIR  · check dates · [National Archives of Ireland](https://www.nationalarchives.ie/) (nai, catalog) · fs
+- IE GB-NIR  · 1708–2026 · [Registry of Deeds volunteer index](https://irishdeedsindex.net/) (deeds, index) · fs
+- IE GB-NIR  · check dates · [Historic Graves](https://historicgraves.com/) (graves, images) · fs
+- IE GB-NIR  · check dates · [Irish Genealogy](https://www.irishgenealogy.ie/) (irish, images) · nai
+- IE GB-NIR  · check dates · [Irish Catholic parish images](https://registers.nli.ie/) (nli, images) · irish
+- GB-SCT  · check dates · [ScotlandsPeople](https://www.scotlandspeople.gov.uk/) (scot, mixed) · fs
+- GB  · check dates · [National Library of Scotland maps](https://maps.nls.uk/) (nls, images) · rumsey
+- GB IE JM BB TT BS IN AU CA NZ  · check dates · [UK Discovery](https://discovery.nationalarchives.gov.uk/) (tna, catalog) · worldcat
+- GB  · 1665–2026 · [The Gazette](https://www.thegazette.co.uk/) (gaz, index) · tna
+- GB-ENG  · 1674–1913 · [Old Bailey Proceedings](https://www.oldbaileyonline.org/) (old, index) · tna
+- GB-ENG GB-WLS  · 1837–2026 · [FreeBMD](https://www.freebmd.org.uk/) (bmd, index) · fs
+- DE  · check dates · [Archion Protestant registers](https://www.archion.de/) (arch, subscription) · mat
+- DE AT CH SI LU PL  · check dates · [Matricula](https://data.matricula-online.eu/en/) (mat, images) · fs
+- DE PL FR  · check dates · [Meyers Gazetteer](https://www.meyersgaz.org/) (mey, index) · rumsey
+- CH  · check dates · [Swiss archives portal](https://www.archives-online.org/) (swiss, catalog) · fs
+- FR  · check dates · [FranceArchives departmental inventories](https://francearchives.gouv.fr/) (fr, catalog) · fs
+- FR  · check dates · [Gallica](https://gallica.bnf.fr/) (gal, images) · worldcat
+- BE  · check dates · [Belgian State Archives](https://agatha.arch.be/) (be, account) · fs
+- NL BE SR  · check dates · [Open Archives](https://www.openarchieven.nl/) (open, index) · fs
+- NL  · check dates · [WieWasWie](https://www.wiewaswie.nl/) (wie, mixed) · open
+- NL  · check dates · [Delpher](https://www.delpher.nl/) (del, images) · worldcat
+- NO  · check dates · [Digitalarkivet](https://www.digitalarkivet.no/) (nor, images) · fs
+- NO  · check dates · [Norwegian National Library](https://www.nb.no/) (nb, mixed) · worldcat
+- SE  · check dates · [Riksarkivet Sweden](https://sok.riksarkivet.se/) (se, images) · fs
+- DK  · check dates · [Danish National Archives](https://www.rigsarkivet.dk/) (dk, catalog) · fs
+- IT  · check dates · [Portale Antenati](https://antenati.cultura.gov.it/) (it, images) · fs
+- PL UA  · check dates · [Polish State Archives](https://www.szukajwarchiwach.gov.pl/) (pl, images) · fs
+- PL UA LT  · check dates · [Geneteka](https://geneteka.genealodzy.pl/) (gen, index) · pl
+- PL  · check dates · [Jewish Records Indexing Poland](https://www.jri-poland.org/) (jr, index) · pl
+- *  · check dates · [JewishGen](https://www.jewishgen.org/) (jg, account) · fs
+- *  · 1933–1945 · [Yad Vashem](https://collections.yadvashem.org/) (yv, index) · arol
+- *  · 1933–1960 · [Arolsen Archives](https://collections.arolsen-archives.org/) (arol, images) · worldcat
+- ES MX CU PR AR CO PE PH US-FL  · check dates · [Spanish archives PARES](https://pares.cultura.gob.es/) (pares, catalog) · fs
+- CA  · check dates · [Library and Archives Canada](https://library-archives.canada.ca/) (lac, catalog) · fs
+- CA-QC  · check dates · [Québec BAnQ](https://www.banq.qc.ca/) (banq, images) · lac
+- AU  · check dates · [Trove](https://trove.nla.gov.au/) (trove, images) · worldcat
+- NZ  · check dates · [Papers Past](https://paperspast.natlib.govt.nz/) (past, images) · worldcat
+- *  · check dates · [SlaveVoyages](https://www.slavevoyages.org/) (slave, dataset) · worldcat
+- BR  · check dates · [Brazil National Archives](https://www.gov.br/arquivonacional/) (br, catalog) · fs
+- ZA  · check dates · [South African National Archives](https://www.nationalarchives.gov.za/) (sa, catalog) · fs
+- IN  · check dates · [Abhilekh Patal](https://www.abhilekh-patal.in/) (india, catalog) · tna
+- JP  · check dates · [Japan National Archives](https://www.digital.archives.go.jp/) (jp, catalog) · worldcat
+- SG  · check dates · [National Archives of Singapore](https://www.nas.gov.sg/archivesonline/) (sg, catalog) · worldcat
+- NZ  · check dates · [Archives New Zealand](https://www.archives.govt.nz/) (nz, catalog) · fs
+- AU  · check dates · [National Archives of Australia](https://www.naa.gov.au/) (aus, catalog) · fs
 
 ## Distribution license
 

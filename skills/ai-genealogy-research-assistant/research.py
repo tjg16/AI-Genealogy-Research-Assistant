@@ -120,20 +120,34 @@ def media(root):
         from PIL import Image,ImageOps
     except ImportError:
         Image=None
+    invalid=[]
+    signatures={'.jpg':(b'\xff\xd8\xff',),'.png':(b'\x89PNG\r\n\x1a\n',),
+                '.tif':(b'II*\0',b'MM\0*'),'.webp':(b'RIFF',),'.gif':(b'GIF87a',b'GIF89a'),'.pdf':(b'%PDF-',)}
+    signatures.update({'.jpeg':signatures['.jpg'],'.tiff':signatures['.tif']})
     similar=[]
     for p in sorted(root.rglob('*')):
         if p.is_symlink() or not p.is_file() or '13_ssn_originals' in [x.lower() for x in p.parts] or root not in p.resolve().parents:continue
         key=str(p.relative_to(root))
         h=digest(p)
         groups[h].append(key)
-        if Image and p.suffix.lower() in ('.jpg','.jpeg','.png','.tif','.tiff','.webp'):
-            with Image.open(p) as im:
-                g=ImageOps.exif_transpose(im).convert('L').resize((9,8))
-                bits=sum((g.getpixel((i,j))>g.getpixel((i+1,j)))<<(8*j+i) for i in range(8) for j in range(8))
+        ext=p.suffix.lower()
+        if ext not in signatures:continue
+        with p.open('rb') as stream:header=stream.read(12)
+        if not header.startswith(signatures[ext]) or (ext=='.webp' and header[8:]!=b'WEBP'):
+            invalid.append(key)
+            continue
+        if Image and ext!='.pdf':
+            try:
+                with Image.open(p) as im:
+                    g=ImageOps.exif_transpose(im).convert('L').resize((9,8))
+                    bits=sum((g.getpixel((i,j))>g.getpixel((i+1,j)))<<(8*j+i) for i in range(8) for j in range(8))
+            except (OSError,ValueError,Image.DecompressionBombError):
+                invalid.append(key)
+                continue
             for other,(old,sha) in hashes.items():
                 if sha!=h and bin(bits^old).count('1')<=5:similar.append([other,key])
             hashes[key]=(bits,h)
-    return dict(sha256=dict(groups),near_duplicates=similar,visual_review='dHash candidates' if Image else 'Skipped, Pillow unavailable')
+    return dict(invalid_media=invalid,sha256=dict(groups),near_duplicates=similar,visual_review='dHash candidates' if Image else 'Skipped, Pillow unavailable')
 
 def checkpoint(path,restore=None):
     path=path.absolute()

@@ -1,0 +1,5 @@
+# Irish townlands and British records
+
+Identify townland, civil parish, religious parish, registration district and county at the event. Compare IrishGenealogy civil certificates, NLI Catholic images and local Protestant registers. Link 1901 and 1911 households backwards through Griffith’s Valuation plot references, tithe books and estate rentals. For Northern Ireland use GB-NIR. Follow PRONI VAL/12/B revision entries by plot and ink date, then test occupants against wills, calendars, will books and Registry of Deeds memorials. Occupancy changes alone cannot prove death or inheritance.
+
+For Scotland compare statutory registers from 1855 with earlier church registers, kirk sessions, valuation rolls and testaments. Check maps at the National Library of Scotland. In England and Wales use GB-ENG or GB-WLS, FreeBMD from 1837, parish registers and bishop's transcripts. Verify district, volume and page against the certificate. For early probate identify the appropriate court. Search Discovery for military and colonial files, The Gazette for official notices and Old Bailey for London cases within its jurisdiction. Confirm fees before ordering images.

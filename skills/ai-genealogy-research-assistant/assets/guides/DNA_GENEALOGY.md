@@ -29,3 +29,13 @@ Run `python3 research.py dna PRIVATE.json` only in an authorized private environ
 - Compare observed totals against selected overlapping [Shared cM Project 4.0 ranges](https://dnapainter.com/tools/sharedcmv4). C means cousin, R means generations removed. These empirical intervals are neither exhaustive nor probabilities. Recheck current reference, provider adjustments, age, endogamy, half and double relationships.
 - Follow [Dana Leeds’ selection guidance](https://www.danaleeds.com/which-matches/). The helper starts with 90–400 cM inclusive. Set exclude true for known two-grandparent matches or unsuitable cases. Inspect missing comparisons before drawing conclusions. Assign each highest ungrouped match and its direct shared matches to a group. Preserve overlap, singletons and excluded or unassigned matches. Never assume exactly four groups.
 - Correlate repeated ancestor_ids and anchor paths with the original citations. Treat them as hypotheses. Compare independent descendant lines, document gaps and prioritize unassigned branches. An unverified match tree alone cannot support a new parent. Ask separately before any later sharing, external upload or contact. Respect refusals, expiry and withdrawal.
+
+## Check repeated ancestors and three-way segment overlaps locally
+
+After consent and documentary review, run `python3 scripts/review.py pedigree request.json` on a private pseudonymous file. Example with fictional identifiers and half-open base-pair intervals follows.
+
+```json
+{"consent":true,"scope":"test shared paths","retention":"session","subject":"A","parents":{"A":["B","C"],"B":["D"],"C":["D"],"D":[]},"trio":["A","B","C"],"segments":[["A","B","b37",3,20,100],["A","C","b37",3,30,110],["B","C","b37",3,10,80]]}
+```
+
+Include every parent as a key. Use only documented biological links for this calculation. Omit trio and segments for path counts alone. Multiple paths may reflect one earlier repeated ancestor. Compare only like builds on autosomes. Intersections require all three pairs. Examine phasing, cM, SNP density and endogamy independently. Keep these results local and separate from public exports.

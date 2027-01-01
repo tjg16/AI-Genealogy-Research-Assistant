@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 4.14.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 5.0.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Build a family tree you can explain, one record at a time.**
 
@@ -13,6 +13,12 @@ AI Genealogy Research Assistant gives your AI a method for tackling those questi
 **[Download the skill](downloads/ai-genealogy-research-assistant.zip?raw=true) · [Use the standalone guide](GENEALOGY.md) · [Get 26 research templates](downloads/research-templates.zip?raw=true)**
 
 [Export GEDCOM](#export-your-tree-as-gedcom) · [Explore the atlas](#explore-your-family-atlas) · [Quick start](#start-in-two-minutes) · [Sources](#where-it-searches) · [Worked example](#one-name-two-families) · [Verification](#how-the-tree-grows) · [Saved records](#where-the-assistant-saves-evidence) · [Updates](#update-or-customize)
+
+**New in 5.0.0** · [Choose research sources](modules/SOURCE_ROUTING.md) · [Browse the directory](skills/ai-genealogy-research-assistant/assets/sources.json)
+
+Ask “Which records could place this household in Florida between the 1940 and 1950 censuses?” The assistant can select the 1945 state census, check local coverage and follow relatives if the index misses a name. Use the [regional guides](modules/REPOSITORIES.md), [handwriting comparison](modules/PALEOGRAPHY.md), [GEDCOM review](modules/BRICK_WALLS.md) and [authorized DNA tools](modules/DNA_GENEALOGY.md). Search plans run offline. Two public catalog searches support explicit online queries. Other collections use their own viewers and access rules.
+
+Research ideas informed by [Genealogy Agent Skills](https://github.com/ItIsCuthNotCup/genealogy-agent-skills). The implementation here is independent. Maintain the directory in tools/sources.txt and regenerate with tools/build.py. Existing 4.x installations require an explicit one-time upgrade.
 
 **New in 4.13.0** · [Explore the ancestor fan](#explore-your-family-atlas)
 
@@ -253,7 +259,7 @@ On ChatGPT or Claude, look for a skill importer and upload the **skill ZIP** if 
 | Folder-based Agent Skills | [Skill directory](skills/ai-genealogy-research-assistant/) | Copy the entire `ai-genealogy-research-assistant` directory into the host’s configured skills location. Keep the folder name intact. |
 | File attachments or project knowledge | [Standalone Markdown](GENEALOGY.md) | Attach the file, ask the assistant to follow it and confirm the version it can see. |
 | Text-only chat or small context | [Core](modules/CORE.md), [interview](modules/ONBOARDING.md) and [SSN handling](modules/PRIVACY.md) | Paste these sections into chat. Add the relevant [specialist modules](modules/) when needed. |
-| Only one file is retained | [GENEALOGY.md](GENEALOGY.md) | All 24 sections are embedded. The compact skill entry point requires its packaged guides. |
+| Only one file is retained | [GENEALOGY.md](GENEALOGY.md) | All 35 sections are embedded. The compact skill entry point requires its packaged guides. |
 
 For ChatGPT, Claude, Gemini, Microsoft Copilot, Grok and other assistants, choose the route your current account and app actually offer. Native skill support, context limits, browser access and file permissions vary. If a ZIP is rejected, extract it and use the Markdown route. GitHub’s **Download ZIP** contains the entire source project and is intended for contributors.
 

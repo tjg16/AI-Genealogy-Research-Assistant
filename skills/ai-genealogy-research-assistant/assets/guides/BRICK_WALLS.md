@@ -1,0 +1,7 @@
+# Test an unsuccessful search
+
+Repeat the same filters and syntax with a known indexed person from the same volume or issue. Confirm the results refreshed. If that control fails or is unavailable label the target result “unverified zero”. Repair filters, change viewer or browse images. Even a passing control needs the [negative evidence checks](VERIFICATION.md).
+
+Find the surviving series, volume and handwritten index. Check both surname and given-name indexes, folio versus page numbers, margins, adjacent pages and supplements. Log exact ranges examined and remaining gaps. For unidentified parents research each documented sibling's certificates, obituary, permitted Social Security application extracts, military, probate and migration records. Prioritize siblings who lived into fuller registration. Compare informants and test half or step relationships before extending a conclusion.
+
+Rank missing links by the number of dependent conclusions and ability to distinguish rivals. For GEDCOM review run `python3 scripts/review.py ged current.ged --before prior.ged`. Omit --before for a single file. Inspect nesting, duplicate IDs, broken links and records without source tags. Reconcile added, removed and changed IDs against originals. Renumbering or reordering can mimic changes. This is structural screening only. Continue full export validation, media checks and publication privacy review.

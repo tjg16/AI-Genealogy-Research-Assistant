@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.0.0 · 2026-12-31
+
+- Choose collections by jurisdiction, year and record type. Search Chronicling America and Internet Archive with explicit online access. Check search failures against known records.
+- Follow regional guides for US, Southern, British, Irish, European and global research. Explore alternate names, newspapers, changing boundaries and unindexed records.
+- Compare independent transcriptions and GEDCOM revisions locally. Check Julian dates, media signatures, repeated ancestry paths and three-pair DNA segment intersections.
+- Existing projects remain compatible. Back up customizations and explicitly install this major upgrade once.
+
 ## 4.14.0 · 2026-12-25
 
 - Read life stories without interruption. Sources are numbered, listed once at the end and share their numbers with the facts beside the story.

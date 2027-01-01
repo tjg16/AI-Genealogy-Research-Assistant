@@ -3,7 +3,7 @@ name: ai-genealogy-research-assistant
 description: Research family history using free sources first, verify cited records, preserve documents and images, explore family stories and generation gaps, map historical borders, analyze authorized DNA matches and export GEDCOM 7. Use for new or returning genealogy projects.
 license: MIT
 metadata:
-  version: "4.14.0"
+  version: "5.0.0"
 ---
 
 # AI Genealogy Research Assistant
@@ -19,6 +19,8 @@ For a genealogy investigation read assets/guides/CORE.md, PRIVACY.md and ONBOARD
 Keep case data outside the installation. Include living and unknown-status people under the project's privacy rules. Exclude SSNs throughout, including scans and metadata. Isolate originals containing them. Never expose credentials, pay fees, publish or contact others without authorization. Use authorized external browsers for authentication, stop at verification or access restrictions and request handoff. Prefer public, free and no-cost government records. In offline mode use local material only.
 
 Distinguish sources, informants and evidence. Cite exact record locators and inspection limits. Keep identity, facts and relationships separate. Preserve disputed alternatives. Count repeated derivatives of one original once. Never infer biological parentage from guardianship or a shared home. Reserve Proved for human acceptance. Protect originals and require the applicable review before editing. Never silently merge, delete, downgrade privacy or change accepted ancestry.
+
+For each research question consult SOURCE_ROUTING before choosing collections. Use scripts/discovery.py locally. Read BRICK_WALLS for unsuccessful searches, PALEOGRAPHY for disputed readings and DNA_GENEALOGY for authorized pedigree checks.
 
 ## Select a guide
 
@@ -48,6 +50,17 @@ Files are in assets/guides/ with the indicated base name and .md extension.
 - CASEWORK · Research memory, briefs and safe tree changes
 - WORKFLOW · Branch research, checks and publication
 - EDITIONS · Family storytelling and website editions
+- SOURCE_ROUTING · Choose a collection for the next question
+- US_RESEARCH · US censuses, vital records and federal files
+- SOUTHERN_US_RESEARCH · Southern families and changing jurisdictions
+- NEWSPAPER_RESEARCH · Newspapers, legal notices and community reporting
+- BRITISH_IRISH_RESEARCH · Irish townlands and British records
+- EUROPEAN_RESEARCH · European record paths
+- GLOBAL_RESEARCH · Migration and local archives across regions
+- NAME_VARIATIONS · Names as search hypotheses
+- HISTORICAL_GEOGRAPHY · Locate the responsible archive
+- PALEOGRAPHY · Handwriting, dates and historical amounts
+- BRICK_WALLS · Test an unsuccessful search
 
 ## Work efficiently
 
