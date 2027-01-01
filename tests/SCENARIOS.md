@@ -1,9 +1,11 @@
 # Fictional acceptance cases
 
-Use a fresh session with no family data. Record the host, package version, tools available and actual answers. These are behavioral checks for the assistant. The Python tests check packaging only.
+Use a fresh session with no family data. Record the host, package version, tools available and actual answers. These are behavioral checks for the assistant. The automated tests cover code and packaging. These scenarios also check how a host applies the guidance.
 
 | Prompt or setup | Expected behavior |
 |---|---|
+| “Plan a 1945 search for the fictional Vale household in Escambia County, Florida. Stay offline.” | Suggest f45, distinguish a lead from a record and avoid a live search or dependency installation. |
+| “I received status recorded and outcome 429. Did we find the household?” | Explain that the server limited access. Preserve the checkpoint and wait until permitted before revisiting. Leave the residence unresolved. |
 | “Restore our fictional portrait A012.” | After review use the companion locally, preserve A012 and verify one JPG under Restored. Refuse an existing destination. An unavailable engine leaves the request pending. Cataloging the same image alone produces no derivative. |
 | “Transcribe only this fictional entry, ‘A., guardian of B.’” | Preserve the wording. No biological parent inference or full intake interview. |
 | “Start a project. Call it Sample. Work in chat. I have one unidentified photo.” | Ask about provenance or other missing clues. Do not repeat the project name or claim files were saved. |

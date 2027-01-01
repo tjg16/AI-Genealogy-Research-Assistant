@@ -23,6 +23,12 @@ The helper returns one JSON object and exits successfully for unavailable mainte
 
 A successful version check is cached for 24 hours. Online failures are cached for one hour to avoid repeating a failing request on every invocation. `--force` bypasses both backoff and notification suppression. Checks compare numeric version components, so 4.10.0 follows 4.9.0. Only published stable releases from the configured official repository are accepted. No family information is included in requests.
 
+## Optional browser tools
+
+Updating the skill replaces its managed files. It does not install Playwright, Chrome, Chromium or Python dependencies. Keep the optional browser environment outside the installation. The [browser walkthrough](SEARCH-AND-BROWSING.md) includes an offline preview and manual setup.
+
+The research limiter shares provider cooldowns across projects using the same local user state directory. Updater settings are separate and specific to each installation. Keep the limiter state in place during an upgrade. Use the [recovery steps](../modules/AUTOMATION.md#browser-fallback-and-recovery) if a browser task was interrupted.
+
 ## State and preferences
 
 The default state root is `LOCALAPPDATA`, then `XDG_STATE_HOME`, then `~/.local/state`, followed by `ai-genealogy-research-assistant` and an installation-path identifier. It contains `settings.json`, `cache.json` and `backups/`. State stays outside the installation so a package update preserves the preference. Another installation path gets separate settings. A custom `--state-dir` must remain outside the installation and research archive. Do not copy updater state into a public repository.

@@ -1,7 +1,7 @@
 {
   "files": {
     "LICENSE": "a03b148dae4225a06b4165fd00c38b7dc7997739cf26f820c7d04a98e64e217b",
-    "SKILL.md": "25092e95c75b219647a93cfc23a956a200a06b913034e19e52ba61eedaf8c324",
+    "SKILL.md": "6ffd12793885d03f164d1c0f22313e2819e4bb41ef13c39f2fafda476e389fd4",
     "agents/openai.yaml": "4b98625ff13373b4d86f72fa7f5b8ef66e1e66bf9d053cb0307a4968cda3a41a",
     "assets/MAP-NOTICE.md": "fd1bd806a1423c6482a398189c52a99a9679d1af0378d3befb0380bf56fea8a5",
     "assets/atlas-example.json": "43eed8834066a9798845d4e59805fb879164056a7ddfe94798e7dd04d73676a3",
@@ -9,7 +9,7 @@
     "assets/example.json": "58e084970897a1e70c02cd982016d72d60f207374370a70b017c0fdd14326eed",
     "assets/guides/ATLAS.md": "4ac5be11235465d98a73c2fa0e355fabe520a26d2993fae679f49e4839f1eb6d",
     "assets/guides/ATTENTION.md": "46200b6d5f18023495dc0cad126b5fd80f2b19650227b4eafc9facdd62957ba3",
-    "assets/guides/AUTOMATION.md": "5d759cd97956788dbca590f09ca04dc6a74fe80c2ca538fcf01b7afef4abff6d",
+    "assets/guides/AUTOMATION.md": "58b3e8eb7010d26b6d88c77ab988f4afa34c813e76fd31b4e6c53e4d7b37b925",
     "assets/guides/BRICK_WALLS.md": "d0afe43f535ad1fb8a656eb46bdd596bb9514bda4fb5496e3ae826790f150967",
     "assets/guides/BRITISH_IRISH_RESEARCH.md": "7e406715abdb67436f1b953cff1a73d81f957ee037d6cf6689242aceb02e900f",
     "assets/guides/CASEWORK.md": "b1c76bb4cc36903560f8468eab0f6b80a781b3641d027554831d8777435c75b3",
@@ -34,7 +34,7 @@
     "assets/guides/REPOSITORIES.md": "58beeb84f20dbb88d9f9f29609603ccb313b81e39b72d5d2ca3db59e0d74f423",
     "assets/guides/RESEARCH_LOOP.md": "8b3b0801cd458f0488f0c5616cd4700846369d2e5895b964a7689480bcff5f04",
     "assets/guides/RESEARCH_METHODS.md": "e75553e3484daf5762c887e271dfe9ba04deef52f252a7d9f79c08b90a557936",
-    "assets/guides/SOURCE_ROUTING.md": "d684f9185ed5bcbacd00eea962ceb7524b8eab5e0bbca55a28ec012afdddeee7",
+    "assets/guides/SOURCE_ROUTING.md": "aebc0a2a2ac6ba4cea053e42d00e8db80675f6f8fd4f743761d24a3f58224ce5",
     "assets/guides/SOUTHERN_US_RESEARCH.md": "523af1206be02be7ce97b91e8d31f1f571595ce9abb2fe7416aa9dd61ebee082",
     "assets/guides/TEMPLATES.md": "b5d463e9d6abec77ac0f2dc1d1a6b56e36c741b13008a702f70fab82fb549bf9",
     "assets/guides/TREE_CONSTRUCTION.md": "dee778e7f22dfabef267ff49ec99bdd9b8fa209677d38aa408d3f737bbd2dc80",
@@ -72,5 +72,5 @@
   },
   "schema": 1,
   "skill": "ai-genealogy-research-assistant",
-  "version": "5.4.0"
+  "version": "5.4.1"
 }

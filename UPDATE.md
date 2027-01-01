@@ -13,13 +13,17 @@ This guide is for maintaining the generic kit. For a family research session, us
 
 ## When file editing and Python are available
 
-Run from the root with Python 3.9 or newer. No dependencies or network are needed.
+Run from the root with Python 3.9 or newer. Building and comparing distributions use only the standard library and run offline. For the test suite, use an isolated environment with `cryptography` installed. Node.js enables the optional atlas renderer checks. The release workflow also installs Playwright and enables the local Chrome integration test. These are development dependencies. Installing the skill does not install them.
 
 ```sh
 python3 tools/build.py
 python3 tools/build.py --check
 python3 -m unittest discover -s tests -v
 ```
+
+To match the browser checks in [release.yml](.github/workflows/release.yml), use an environment with Chrome, the workflow’s pinned Playwright version and Node.js. Run `GENEALOGY_BROWSER_TEST=1 python3 -m unittest discover -s tests` on macOS or Linux. The browser test uses a loopback server and intercepted fixture pages. Verify that it ran before reporting browser coverage.
+
+Maintain the directory in [tools/sources.txt](tools/sources.txt). A single collection with separate periods uses comma-separated ranges, for example `1835-1842,1856-1858`. Keep one row per normalized URL. Test the first and last years, gaps and nearby jurisdictions. Rebuild the generated index and package after edits.
 
 The installed `check_update.py` performs bounded release checks and opted-in installation, separately from repository maintenance. Its canonical implementation is in the skill folder. `tools/build.py` generates `install-manifest.json` and includes both in the ZIP; never edit the manifest by hand. The updater refuses source checkouts, so maintain this repository using the workflow here. See [the operating guide](docs/SKILL-UPDATES.md) for modes, backups and recovery.
 

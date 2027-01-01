@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.4.1 · 2027-01-01
+
+- Start with a worked Florida census example and choose between the standalone guide, installed skill and optional browser tools.
+- Follow the [search and browsing walkthrough](https://github.com/tjg16/AI-Genealogy-Research-Assistant/blob/v5.4.1/docs/SEARCH-AND-BROWSING.md) to preview searches offline, interpret results and resume after access problems.
+- Clarify browser limitations, manual setup, private checkpoints and test dependencies. The research tools and dependency installation behavior are unchanged.
+
 ## 5.4.0 · 2027-01-01
 
 - Automatically reserve and finish supported browser visits with the optional Playwright helper. Use public HTTPS pages or source IDs, or wrap a single action in an authorized synchronous Playwright tab.
