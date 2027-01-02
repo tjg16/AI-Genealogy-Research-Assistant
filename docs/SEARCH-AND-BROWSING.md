@@ -24,6 +24,19 @@ Look for `f45`, the Florida 1945 state census. The output includes a FamilySearc
 
 The default returns at most one lead. If a dated collection or a county-specific source is missing, supply the year or county. Use `--all` to review candidates when facts are uncertain. A blank list means the directory could not suggest a match. Consult the [repository guide](../modules/REPOSITORIES.md) for local alternatives.
 
+### Newspaper examples
+
+Run just the example that matches the question. These commands return leads offline. Check the issue before claiming a match.
+
+| Question | Command | Expected first lead |
+|---|---|---|
+| Which archive might hold a 1945 Pensacola notice? | `python3 scripts/discovery.py route US-FL newspaper --year 1945` | Florida Digital Newspaper Library |
+| What other free collections cover the town after a gap? | `python3 scripts/discovery.py route US-FL newspaper-gap --year 1945` | The Ancestor Hunt |
+| A 1938 document names a CCC camp in Oklahoma. Did the camp publish a paper? | `python3 scripts/discovery.py route US-OK newspaper-ccc --year 1938` | CCC newspaper guide |
+| Which student papers might cover a documented Ontario college in 1925? | `python3 scripts/discovery.py route CA-ON newspaper-student --year 1925` | Canadian student newspaper guide |
+
+Use the [full list of newspaper types](../modules/NEWSPAPER_RESEARCH.md#specialized-papers) only for documented clues or a specific request. A `manual` result means the helper made no site request. Follow the authorized browser procedure. The same issue found on two websites counts once.
+
 ## 2. Decide how to retrieve it
 
 **Already have the scan?** Read the original first. If the index and the photograph both describe the same page, count them as one record. Keep the page citation and note any difference between the image and transcription.

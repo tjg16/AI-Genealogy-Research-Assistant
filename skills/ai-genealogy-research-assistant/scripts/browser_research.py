@@ -169,11 +169,18 @@ def run(visits, navigate, wait=60, *, by_address=True):
     """Yield each checkpoint immediately. Only ordinary pacing can delay a pending visit."""
     if not 0 <= wait <= 300:
         raise ValueError('Use a wait between 0 and 300 seconds')
+    manual = {rate.provider(urlsplit(row['url']).hostname)
+              for row in json.loads(rate.CATALOG.read_text(encoding='utf8'))
+              if row['method'] == 'manual'}
     pending = visits.copy()
     blocked = set()
     while pending:
         delays = {}
         for key,(host,address) in list(pending.items()):
+            if host in manual:
+                del pending[key]
+                yield dict(key=key,provider=host,status='manual')
+                continue
             if host in blocked:
                 del pending[key]
                 yield dict(key=key,provider=host,status='deferred')

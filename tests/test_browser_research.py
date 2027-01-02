@@ -40,6 +40,17 @@ class BrowserTests(unittest.TestCase):
         for row in json.loads(rate.CATALOG.read_text()):
             self.assertEqual(plan(row['id'])['Q0'][0],rate.provider(br.urlsplit(row['url']).hostname))
 
+    def test_manual_newspapers_do_not_open_or_consume_slots(self):
+        visits=plan('panews','https://nyshistoricnewspapers.org/search','cathnews','fulton')
+        results=list(br.run(visits,lambda _:self.fail('manual site opened')))
+        self.assertEqual([r['status'] for r in results],['manual']*4)
+        self.assertFalse(rate.database().exists())
+
+    def test_newspaper_directories_share_one_provider(self):
+        results=list(br.run(plan('hunt','huntlabor','huntblack'),lambda _:dict(outcome='ok'),wait=0))
+        self.assertEqual([r['status'] for r in results],['recorded','cooldown','cooldown'])
+        self.assertEqual(rate.reserve('www.theancestorhunt.com')['used'],1)
+
     def test_ready_provider_first_then_resume(self):
         now=[1700000000.]
         with patch('rate_limit.time.time',side_effect=lambda:now[0]),patch('browser_research.time.sleep') as sleep:

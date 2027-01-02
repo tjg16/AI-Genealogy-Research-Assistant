@@ -22,7 +22,10 @@ ALIASES = {
 SUBSCRIPTIONS = {'ancestry.com', 'fold3.com', 'newspapers.com', 'archion.de',
                  'myheritage.com', 'findmypast.com', 'genealogybank.com'}
 NEWSPAPERS = {'loc.gov', 'newspaperfinder.com', 'virginiachronicle.com', 'wyomingnewspapers.org',
-              'gahistoricnewspapers.galileo.usg.edu', 'paperspast.natlib.govt.nz'}
+              'gahistoricnewspapers.galileo.usg.edu', 'paperspast.natlib.govt.nz',
+              'newspapers.uflib.ufl.edu', 'gateway.okhistory.org', 'historicnewspapers.sc.edu',
+              'nyshistoricnewspapers.org', 'panewsarchive.psu.edu', 'thecatholicnewsarchive.org',
+              'fultonhistory.com'}
 OUTCOMES = ('ok', 'failed', 'timeout', '429', '503', '403', 'captcha', 'login', 'interrupted')
 
 

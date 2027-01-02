@@ -79,6 +79,54 @@ class Directory(unittest.TestCase):
         for year in (1834,1843,1855,1859):
             self.assertNotIn('flmuster',self.ids('US-FL','military',year))
 
+    @patch('discovery.request')
+    def test_regional_newspapers(self,request):
+        for area,year,key in [('US-FL',1945,'flpapers'),('US-AL',1865,'alcwnews'),
+                              ('US-OK',1940,'oknews'),('US-SC',1880,'scnews'),
+                              ('US-PA',1900,'panews'),('US-NY',1900,'nysnews'),
+                              ('CA-ON',1900,'canadiana'),('US-PR',1890,'dloc'),
+                              ('PR',1890,'dloc'),('JM',1920,'dloc')]:
+            with self.subTest(area=area):
+                for kind in ('newspaper','obituary'):
+                    self.assertEqual(self.ids(area,kind,year)[0],key)
+                self.assertNotIn(key,self.ids(area,'census',year))
+                self.assertNotIn(key,self.ids('JP','newspaper',year))
+        self.assertNotIn('alcwnews',self.ids('US-AL','newspaper',1878))
+        self.assertNotIn('alcwnews',self.ids('US-AL','newspaper',1860))
+        self.assertNotIn('oknews',self.ids('US-OK','newspaper',1843))
+        self.assertNotIn('scnews',self.ids('US-SC','newspaper',1814))
+        self.assertIn('fulton',self.ids('US-NY','newspaper',1900))
+        self.assertNotIn('fulton',self.ids('US-PA','newspaper',1900))
+        self.assertEqual(d.route(self.rows,'US-FL','newspaper',1945,skip=['flpapers'],single=True)[0]['id'],'ca')
+        request.assert_not_called()
+
+    def test_newspaper_clues_are_required(self):
+        special={r['id'] for r in self.rows if r['id'].startswith('hunt')}
+        special.update(['cathnews','newspaperfinder'])
+        for area in ('US','US-FL','US-PR','CA','AU','GB','JM'):
+            for kind in ('newspaper','obituary','military','church','family'):
+                self.assertFalse(special.intersection(self.ids(area,kind,1938)))
+        self.assertEqual(self.ids('US-FL','newspaper-title'),['newspaperfinder'])
+        self.assertEqual(self.ids('US-FL','newspaper-gap'),['hunt'])
+        self.assertEqual(self.ids('US-PR','newspaper-gap')[0],'huntcarib')
+        self.assertEqual(self.ids('JM','newspaper-gap'),['huntcarib'])
+        self.assertFalse(self.ids('JP','newspaper-gap'))
+        self.assertEqual(self.ids('US','newspaper-catholic'),['cathnews','huntcatholic'])
+        self.assertEqual(self.ids('CA','newspaper-catholic'),['huntcatholic'])
+        self.assertEqual(self.ids('CA','newspaper-student'),['huntcanstudent'])
+        self.assertEqual(self.ids('US','newspaper-student'),['huntstudent'])
+        self.assertEqual(self.ids('US','newspaper-ccc',1938),['huntccc'])
+        self.assertFalse(self.ids('US','newspaper-ccc',1950))
+        self.assertFalse(self.ids('US','newspaper-incarceration',1920))
+        self.assertEqual(self.ids('US','newspaper-german'),['huntgerman'])
+        self.assertFalse(self.ids('DE','newspaper-german'))
+
+    @patch('discovery.request')
+    def test_manual_newspapers_are_not_probed(self,request):
+        for key in ('nysnews','panews','fulton','cathnews'):
+            self.assertEqual(d.lookup(self.by_id[key],online=True)['status'],'manual')
+        request.assert_not_called()
+
     def test_county(self):
         self.assertNotIn('f95',self.ids('US-FL','census',1895,'Escambia'))
         self.assertIn('f95',self.ids('US-FL','census',1895,'Nassau County'))

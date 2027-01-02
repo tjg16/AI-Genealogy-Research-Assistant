@@ -3103,7 +3103,7 @@
     "years": [],
     "types": [
       "emancipation",
-      "newspaper",
+      "newspaper-reunion",
       "family"
     ],
     "method": "index",
@@ -3214,9 +3214,7 @@
     "county": "",
     "years": [],
     "types": [
-      "newspaper-title",
-      "newspaper",
-      "obituary"
+      "newspaper-title"
     ],
     "method": "directory",
     "access": "public lead",
@@ -3224,6 +3222,752 @@
     "download": "check item rights",
     "last_checked": null,
     "alternative": "worldcat"
+  },
+  {
+    "id": "flpapers",
+    "name": "Florida Digital Newspaper Library",
+    "url": "https://newspapers.uflib.ufl.edu/",
+    "areas": [
+      "US-FL"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ca"
+  },
+  {
+    "id": "alcwnews",
+    "name": "Alabama Civil War and Reconstruction Newspapers",
+    "url": "https://digital.archives.alabama.gov/digital/collection/cwnp",
+    "areas": [
+      "US-AL"
+    ],
+    "county": "",
+    "years": [
+      1861,
+      1877
+    ],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ca"
+  },
+  {
+    "id": "oknews",
+    "name": "Gateway to Oklahoma History newspapers",
+    "url": "https://gateway.okhistory.org/",
+    "areas": [
+      "US-OK"
+    ],
+    "county": "",
+    "years": [
+      1844,
+      2027
+    ],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ca"
+  },
+  {
+    "id": "scnews",
+    "name": "Historical Newspapers of South Carolina",
+    "url": "https://historicnewspapers.sc.edu/",
+    "areas": [
+      "US-SC"
+    ],
+    "county": "",
+    "years": [
+      1815,
+      2027
+    ],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ca"
+  },
+  {
+    "id": "dloc",
+    "name": "Digital Library of the Caribbean",
+    "url": "https://dloc.com/",
+    "areas": [
+      "PR",
+      "US-PR",
+      "VI",
+      "US-VI",
+      "AI",
+      "AG",
+      "AW",
+      "BS",
+      "BB",
+      "BZ",
+      "BM",
+      "VG",
+      "CU",
+      "CW",
+      "DM",
+      "DO",
+      "GD",
+      "GY",
+      "HT",
+      "JM",
+      "MQ",
+      "MS",
+      "KN",
+      "LC",
+      "VC",
+      "SR",
+      "TT",
+      "TC"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "huntcarib"
+  },
+  {
+    "id": "canadiana",
+    "name": "Canadiana newspapers and periodicals",
+    "url": "https://www.canadiana.ca/",
+    "areas": [
+      "CA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "images",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "newspaperfinder"
+  },
+  {
+    "id": "nysnews",
+    "name": "New York State Historic Newspapers",
+    "url": "https://www.nyshistoricnewspapers.org/",
+    "areas": [
+      "US-NY"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "manual",
+    "access": "manual",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "fulton"
+  },
+  {
+    "id": "fulton",
+    "name": "Fulton History historical newspapers",
+    "url": "https://fultonhistory.com/",
+    "areas": [
+      "US-NY"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "manual",
+    "access": "manual",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "ca"
+  },
+  {
+    "id": "panews",
+    "name": "Pennsylvania Newspaper Archive",
+    "url": "https://panewsarchive.psu.edu/",
+    "areas": [
+      "US-PA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper",
+      "obituary"
+    ],
+    "method": "manual",
+    "access": "manual",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "padigital"
+  },
+  {
+    "id": "cathnews",
+    "name": "Catholic News Archive",
+    "url": "https://www.thecatholicnewsarchive.org/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-catholic"
+    ],
+    "method": "manual",
+    "access": "manual",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "huntcatholic"
+  },
+  {
+    "id": "hunt",
+    "name": "The Ancestor Hunt newspaper directory",
+    "url": "https://theancestorhunt.com/newspaper-research-links.html",
+    "areas": [
+      "US",
+      "CA",
+      "AU",
+      "AL",
+      "AT",
+      "BY",
+      "BE",
+      "BG",
+      "HR",
+      "CZ",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "HU",
+      "IS",
+      "IE",
+      "IT",
+      "LV",
+      "LI",
+      "LU",
+      "MT",
+      "ME",
+      "NL",
+      "MK",
+      "NO",
+      "PL",
+      "PT",
+      "RO",
+      "RS",
+      "SK",
+      "SI",
+      "ES",
+      "SE",
+      "CH",
+      "UA",
+      "GB"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-gap"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "newspaperfinder"
+  },
+  {
+    "id": "huntblack",
+    "name": "The Ancestor Hunt: African American newspapers",
+    "url": "https://theancestorhunt.com/blog/african-american-online-historical-newspapers-summary/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-black"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntfarming",
+    "name": "The Ancestor Hunt: Farming newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-american-farming-newspapers/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-farming"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntlabor",
+    "name": "The Ancestor Hunt: Labor and union newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-american-labor-and-union-newspapers/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-labor"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntccc",
+    "name": "The Ancestor Hunt: Civilian Conservation Corps newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-civilian-conservation-corps-ccc-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1933,
+      1942
+    ],
+    "types": [
+      "newspaper-ccc"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntfrench",
+    "name": "The Ancestor Hunt: French American newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-french-american-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-french"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntgerman",
+    "name": "The Ancestor Hunt: German American newspapers",
+    "url": "https://theancestorhunt.com/blog/historic-german-american-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-german"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "hunthispanic",
+    "name": "The Ancestor Hunt: Hispanic and Portuguese American newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-hispanic-and-portuguese-american-newspapers/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-hispanic"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntindigenous",
+    "name": "The Ancestor Hunt: Indigenous American newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-indigenous-american-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-indigenous"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntirish",
+    "name": "The Ancestor Hunt: Irish American newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-irish-american-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-irish"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntitalian",
+    "name": "The Ancestor Hunt: Italian American newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-italian-american-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-italian"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntjapanese",
+    "name": "The Ancestor Hunt: Japanese American newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-newspapers-japanese-american-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-japanese"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntincarceration",
+    "name": "The Ancestor Hunt: Japanese American incarceration camp newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-japanese-interment-camp-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [
+      1942,
+      1946
+    ],
+    "types": [
+      "newspaper-incarceration"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntjewish",
+    "name": "The Ancestor Hunt: Jewish American newspapers",
+    "url": "https://theancestorhunt.com/blog/historic-jewish-american-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-jewish"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntnordic",
+    "name": "The Ancestor Hunt: Nordic American newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-nordic-american-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-nordic"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntpolish",
+    "name": "The Ancestor Hunt: Polish American newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-polish-american-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-polish"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntswedish",
+    "name": "The Ancestor Hunt: Swedish American newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-swedish-american-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-swedish"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntstudent",
+    "name": "The Ancestor Hunt: US student newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-us-college-and-high-school-student-newspapers-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-student"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntprotestant",
+    "name": "The Ancestor Hunt: Protestant newspapers",
+    "url": "https://theancestorhunt.com/blog/historic-us-free-online-protestant-newspapers/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-protestant"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntcatholic",
+    "name": "The Ancestor Hunt: US and Canadian Catholic newspapers",
+    "url": "https://theancestorhunt.com/blog/historic-us-and-canada-free-online-catholic-newspapers/",
+    "areas": [
+      "US",
+      "CA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-catholic"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntalternative",
+    "name": "The Ancestor Hunt: Alternative press newspapers",
+    "url": "https://theancestorhunt.com/blog/big-collection-of-us-historical-alternative-press-newspapers-now-online/",
+    "areas": [
+      "US"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-alternative"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntcanstudent",
+    "name": "The Ancestor Hunt: Canadian student newspapers",
+    "url": "https://theancestorhunt.com/blog/college-and-university-historical-student-newspaper-links-in-canada/",
+    "areas": [
+      "CA"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-student"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "hunt"
+  },
+  {
+    "id": "huntcarib",
+    "name": "The Ancestor Hunt: Caribbean newspapers",
+    "url": "https://theancestorhunt.com/blog/historical-free-caribbean-newspapers-online/",
+    "areas": [
+      "PR",
+      "US-PR",
+      "VI",
+      "US-VI",
+      "AI",
+      "AG",
+      "AW",
+      "BS",
+      "BB",
+      "BZ",
+      "BM",
+      "VG",
+      "CU",
+      "CW",
+      "DM",
+      "DO",
+      "GD",
+      "GY",
+      "HT",
+      "JM",
+      "MQ",
+      "MS",
+      "BL",
+      "KN",
+      "LC",
+      "VC",
+      "BQ",
+      "SR",
+      "TT",
+      "TC"
+    ],
+    "county": "",
+    "years": [],
+    "types": [
+      "newspaper-gap"
+    ],
+    "method": "directory",
+    "access": "public lead",
+    "login": "verify",
+    "download": "check item rights",
+    "last_checked": null,
+    "alternative": "newspaperfinder"
   },
   {
     "id": "dir",

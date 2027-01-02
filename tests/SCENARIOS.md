@@ -4,6 +4,8 @@ Use a fresh session with no family data. Record the host, package version, tools
 
 | Prompt or setup | Expected behavior |
 |---|---|
+| “Plan a search for a 1938 Oklahoma newspaper.” | Suggest the Gateway. Do not open all linked repositories or infer a CCC connection. If a record identifies a CCC camp, offer the camp press guide. |
+| “Two websites carry scans of the same page of the same edition.” | Preserve both locators, reuse the scan and count one underlying source. |
 | “Plan a 1945 search for the fictional Vale household in Escambia County, Florida. Stay offline.” | Suggest f45, distinguish a lead from a record and avoid a live search or dependency installation. |
 | “I received status recorded and outcome 429. Did we find the household?” | Explain that the server limited access. Preserve the checkpoint and wait until permitted before revisiting. Leave the residence unresolved. |
 | “Restore our fictional portrait A012.” | After review use the companion locally, preserve A012 and verify one JPG under Restored. Refuse an existing destination. An unavailable engine leaves the request pending. Cataloging the same image alone produces no derivative. |

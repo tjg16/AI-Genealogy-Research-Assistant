@@ -136,12 +136,45 @@ wynews|Wyoming Digital Newspaper Collection|wyomingnewspapers.org/|US-WY|*|newsp
 glo|Federal land patents|glorecords.blm.gov/|US|1785-2026|land military|images|nara
 freed|Freedmen’s Bureau field offices|www.archives.gov/research/african-americans/freedmens-bureau|US|1865-1872|emancipation civil marriage|catalog|fs
 bank|Freedman’s Bank registers|www.familysearch.org/en/search/collection/1417695|US|1865-1874|emancipation family|account|nara
-last|Last Seen family advertisements|informationwanted.org/|US|*|emancipation newspaper family|index|ca
+last|Last Seen family advertisements|informationwanted.org/|US|*|emancipation newspaper-reunion family|index|ca
 tribal|Dawes Rolls and applications|www.archives.gov/research/native-americans/dawes|US|1898-1914|indigenous|catalog|nara
 sbn|Sanborn insurance maps|www.loc.gov/collections/sanborn-maps/|US|1867-2026|map address|images|rumsey
 ahcb|Atlas of Historical County Boundaries|digital.newberry.org/ahcb/|US|1629-2000|map jurisdiction|images|rumsey
 ca|Chronicling America|www.loc.gov/collections/chronicling-america/|US|1756-1963|newspaper obituary|api|dir
-newspaperfinder|Newspaper Finder digitized newspaper catalog|newspaperfinder.com/|*|*|newspaper-title newspaper obituary|directory|worldcat
+newspaperfinder|Newspaper Finder digitized newspaper catalog|newspaperfinder.com/|*|*|newspaper-title|directory|worldcat
+flpapers|Florida Digital Newspaper Library|newspapers.uflib.ufl.edu/|US-FL|*|newspaper obituary|images|ca
+alcwnews|Alabama Civil War and Reconstruction Newspapers|digital.archives.alabama.gov/digital/collection/cwnp|US-AL|1861-1877|newspaper obituary|images|ca
+oknews|Gateway to Oklahoma History newspapers|gateway.okhistory.org/|US-OK|1844-2027|newspaper obituary|images|ca
+scnews|Historical Newspapers of South Carolina|historicnewspapers.sc.edu/|US-SC|1815-2027|newspaper obituary|images|ca
+dloc|Digital Library of the Caribbean|dloc.com/|PR US-PR VI US-VI AI AG AW BS BB BZ BM VG CU CW DM DO GD GY HT JM MQ MS KN LC VC SR TT TC|*|newspaper obituary|images|huntcarib
+canadiana|Canadiana newspapers and periodicals|www.canadiana.ca/|CA|*|newspaper obituary|images|newspaperfinder
+nysnews|New York State Historic Newspapers|www.nyshistoricnewspapers.org/|US-NY|*|newspaper obituary|manual|fulton
+fulton|Fulton History historical newspapers|fultonhistory.com/|US-NY|*|newspaper obituary|manual|ca
+panews|Pennsylvania Newspaper Archive|panewsarchive.psu.edu/|US-PA|*|newspaper obituary|manual|padigital
+cathnews|Catholic News Archive|www.thecatholicnewsarchive.org/|US|*|newspaper-catholic|manual|huntcatholic
+hunt|The Ancestor Hunt newspaper directory|theancestorhunt.com/newspaper-research-links.html|US CA AU AL AT BY BE BG HR CZ DK EE FI FR DE GR HU IS IE IT LV LI LU MT ME NL MK NO PL PT RO RS SK SI ES SE CH UA GB|*|newspaper-gap|directory|newspaperfinder
+huntblack|The Ancestor Hunt: African American newspapers|theancestorhunt.com/blog/african-american-online-historical-newspapers-summary/|US|*|newspaper-black|directory|hunt
+huntfarming|The Ancestor Hunt: Farming newspapers|theancestorhunt.com/blog/historical-american-farming-newspapers/|US|*|newspaper-farming|directory|hunt
+huntlabor|The Ancestor Hunt: Labor and union newspapers|theancestorhunt.com/blog/historical-american-labor-and-union-newspapers/|US|*|newspaper-labor|directory|hunt
+huntccc|The Ancestor Hunt: Civilian Conservation Corps newspapers|theancestorhunt.com/blog/historical-civilian-conservation-corps-ccc-newspapers-online/|US|1933-1942|newspaper-ccc|directory|hunt
+huntfrench|The Ancestor Hunt: French American newspapers|theancestorhunt.com/blog/historical-french-american-newspapers-online/|US|*|newspaper-french|directory|hunt
+huntgerman|The Ancestor Hunt: German American newspapers|theancestorhunt.com/blog/historic-german-american-newspapers-online/|US|*|newspaper-german|directory|hunt
+hunthispanic|The Ancestor Hunt: Hispanic and Portuguese American newspapers|theancestorhunt.com/blog/historical-hispanic-and-portuguese-american-newspapers/|US|*|newspaper-hispanic|directory|hunt
+huntindigenous|The Ancestor Hunt: Indigenous American newspapers|theancestorhunt.com/blog/historical-indigenous-american-newspapers-online/|US|*|newspaper-indigenous|directory|hunt
+huntirish|The Ancestor Hunt: Irish American newspapers|theancestorhunt.com/blog/historical-irish-american-newspapers-online/|US|*|newspaper-irish|directory|hunt
+huntitalian|The Ancestor Hunt: Italian American newspapers|theancestorhunt.com/blog/historical-italian-american-newspapers-online/|US|*|newspaper-italian|directory|hunt
+huntjapanese|The Ancestor Hunt: Japanese American newspapers|theancestorhunt.com/blog/historical-newspapers-japanese-american-online/|US|*|newspaper-japanese|directory|hunt
+huntincarceration|The Ancestor Hunt: Japanese American incarceration camp newspapers|theancestorhunt.com/blog/historical-japanese-interment-camp-newspapers-online/|US|1942-1946|newspaper-incarceration|directory|hunt
+huntjewish|The Ancestor Hunt: Jewish American newspapers|theancestorhunt.com/blog/historic-jewish-american-newspapers-online/|US|*|newspaper-jewish|directory|hunt
+huntnordic|The Ancestor Hunt: Nordic American newspapers|theancestorhunt.com/blog/historical-nordic-american-newspapers-online/|US|*|newspaper-nordic|directory|hunt
+huntpolish|The Ancestor Hunt: Polish American newspapers|theancestorhunt.com/blog/historical-polish-american-newspapers-online/|US|*|newspaper-polish|directory|hunt
+huntswedish|The Ancestor Hunt: Swedish American newspapers|theancestorhunt.com/blog/historical-swedish-american-newspapers-online/|US|*|newspaper-swedish|directory|hunt
+huntstudent|The Ancestor Hunt: US student newspapers|theancestorhunt.com/blog/historical-us-college-and-high-school-student-newspapers-online/|US|*|newspaper-student|directory|hunt
+huntprotestant|The Ancestor Hunt: Protestant newspapers|theancestorhunt.com/blog/historic-us-free-online-protestant-newspapers/|US|*|newspaper-protestant|directory|hunt
+huntcatholic|The Ancestor Hunt: US and Canadian Catholic newspapers|theancestorhunt.com/blog/historic-us-and-canada-free-online-catholic-newspapers/|US CA|*|newspaper-catholic|directory|hunt
+huntalternative|The Ancestor Hunt: Alternative press newspapers|theancestorhunt.com/blog/big-collection-of-us-historical-alternative-press-newspapers-now-online/|US|*|newspaper-alternative|directory|hunt
+huntcanstudent|The Ancestor Hunt: Canadian student newspapers|theancestorhunt.com/blog/college-and-university-historical-student-newspaper-links-in-canada/|CA|*|newspaper-student|directory|hunt
+huntcarib|The Ancestor Hunt: Caribbean newspapers|theancestorhunt.com/blog/historical-free-caribbean-newspapers-online/|PR US-PR VI US-VI AI AG AW BS BB BZ BM VG CU CW DM DO GD GY HT JM MQ MS BL KN LC VC BQ SR TT TC|*|newspaper-gap|directory|newspaperfinder
 dir|US newspaper directory and holdings|www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/|US|*|newspaper obituary|catalog|worldcat
 stories|American Stories historical OCR dataset|huggingface.co/datasets/dell-research-harvard/AmericanStories|US|1774-1963|newspaper|dataset|ca
 oh|Ohio Memory|ohiomemory.org/|US-OH|*|photo newspaper obituary|images|dir

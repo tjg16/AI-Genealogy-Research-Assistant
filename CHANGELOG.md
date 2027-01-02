@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.5.0 · 2027-01-01
+
+- Expand the directory from 201 to 234 entries with regional newspaper archives, The Ancestor Hunt and specialized guides. Four archives require manual access review.
+- Prefer direct newspaper collections. Use `newspaper-title` to find a title or host and `newspaper-gap` for missing coverage. Select specialty guides only for a relevant clue, such as a school, camp or community publication.
+- Share pacing across The Ancestor Hunt pages and compare issue details before counting or downloading duplicate scans. See the [worked examples](https://github.com/tjg16/AI-Genealogy-Research-Assistant/blob/v5.5.0/docs/SEARCH-AND-BROWSING.md#newspaper-examples).
+
 ## 5.4.2 · 2027-01-01
 
 - Check GitHub on every enabled online load or resume, including immediately after a failed check. Newly published stable versions can be detected on the next load.

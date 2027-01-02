@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 5.4.2** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 5.5.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Start with one family history question. Finish with evidence you can check.**
 
@@ -210,7 +210,7 @@ For your own project, ask “Refresh my family atlas from all reviewed profiles 
 
 ## Where it searches
 
-The [directory](skills/ai-genealogy-research-assistant/assets/sources.json) contains **201 entries**. It includes all 50 US states, Washington, DC, five US territories and international collections. Some entries are indexes, others are image collections, finding aids or research guides. The assistant selects one relevant lead at a time. A guide and the record it points to form a single evidence trail.
+The [directory](skills/ai-genealogy-research-assistant/assets/sources.json) contains **234 entries**. It includes all 50 US states, Washington, DC, five US territories and international collections. Some entries are indexes, others are image collections, finding aids or research guides. The assistant selects one relevant lead at a time. A guide and the record it points to form a single evidence trail.
 
 For example, try “Look for Civil War letters from this regiment, including letters from other soldiers in the same company.” The [military guide](modules/MILITARY_RESEARCH.md) explains how to search by state of service and distinguish a unit’s movements from a particular soldier’s whereabouts. For Puerto Rico, the [regional guide](modules/GLOBAL_RESEARCH.md) connects parish registers, civil registration and town-level indexes. If a newspaper title is unknown, [Newspaper Finder](https://newspaperfinder.com/) can help locate a digitized run.
 
@@ -229,6 +229,18 @@ The table includes places the assistant can explore beyond the directory when br
 | Where did a relative serve? | Fold3, the U.S. National Archives, National Personnel Records Center, service history offices, state archives and equivalent institutions abroad | Separation papers, assignment orders, rosters, travel records and dated evidence placing an individual with a unit |
 | Where were they buried? | Cemetery and sexton registers, Find a Grave, BillionGraves, VA Nationwide Gravesite Locator and American Battle Monuments Commission | Marker photographs, plot ownership, interment dates and discrepancies between inscriptions and contributed biographies |
 | What was everyday life like? | School yearbooks, employer and union archives, Railroad Retirement Board, DPLA, WorldCat, PERSI, HathiTrust, Internet Archive and university special collections | Class photographs, employment histories, letters, maps, manuscripts and contemporary local histories |
+
+### Find a newspaper without repeating searches
+
+> A letter mentions a Civilian Conservation Corps camp in Oklahoma in 1938. Check whether the camp published a newspaper. Look for the camp and company number before searching for a surname.
+
+The [newspaper guide](modules/NEWSPAPER_RESEARCH.md) starts with the publication place and year. For an ordinary Oklahoma report, it suggests the [Gateway to Oklahoma History](https://gateway.okhistory.org/). The camp clue makes a CCC newspaper worth checking. A general Oklahoma search alone will not trigger that specialty guide.
+
+- **Known place and year.** Try the relevant archive, such as Florida’s digital newspaper library, Alabama’s Civil War collection, South Carolina’s historical papers, Canadiana or the Digital Library of the Caribbean.
+- **Unknown title or host.** Use Newspaper Finder. For a remaining coverage gap, consult [The Ancestor Hunt](https://theancestorhunt.com/newspaper-research-links.html) for other free holdings.
+- **Specific community or institution.** Use a student, religious, labor or language-specific guide only when the evidence or your question points there.
+
+The release adds 33 entries. Four archives require manual access review. Directory links are leads. The assistant checks the publication town, date, edition and page to avoid counting the same issue twice. [Try the offline examples](docs/SEARCH-AND-BROWSING.md#newspaper-examples).
 
 **Follow memorials and their families.** Check each relevant [Find a Grave](https://www.findagrave.com/) individual memorial and its Family Members listing. Follow linked relatives as research leads, compare them with independent records, and preserve permitted headstone photographs and obituary images with memorial IDs, source links and photographer credits. Track missing images and permissions explicitly.
 

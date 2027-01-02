@@ -35,9 +35,12 @@ def route(rows, area, kind, year=None, county='', *, skip=(), single=False):
         spans = [r['years'], *r.get('additional_years', [])]
         width = min((end-start for start,end in spans if year is None or start <= year <= end),
                     default=float('inf')) if r['years'] else float('inf')
+        # Prefer direct newspaper holdings. Preserve catalog order for equivalent archives.
+        direct = kind in ('newspaper','obituary') and 'newspaper' in r['types'] and (
+            r['method'] in ('images','manual','api'))
         return (r['access'] in ('subscription', 'mixed'), bool(r['county'] and not county),
-                not bool(r['county']), area not in r['areas'], '*' in r['areas'],
-                width, r['method'] == 'directory', r['id'])
+                not bool(r['county']), not direct, area not in r['areas'], '*' in r['areas'],
+                width, r['method'] == 'directory', '' if direct else r['id'])
     matches = sorted(filter(eligible, rows), key=priority)
     if single:
         matches = matches[:1]
@@ -55,7 +58,7 @@ class NoRedirect(http.HTTPRedirectHandler):
 
 def request(address, probe=False):
     req = http.Request(address, method='HEAD' if probe else 'GET',
-                       headers={'User-Agent': 'GenealogyResearchAssistant/5.3 (catalog lookup)'})
+                       headers={'User-Agent': 'GenealogyResearchAssistant/5.5 (catalog lookup)'})
     with http.build_opener(NoRedirect).open(req, timeout=12) as response:
         if response.status != 200:
             raise ValueError('Unexpected status')
@@ -89,6 +92,8 @@ def lookup(row, query=None, page=1, online=False):
         address += '?' + url.urlencode(params, doseq=True)
     if not online:
         return dict(status='offline plan', url=address)
+    if row.get('method') == 'manual':
+        return dict(id=key, status='manual', reason='Review access in the authorized browser')
     host = url.urlsplit(address).hostname
     work = 'check:'+key if query is None else f'search:{key}:{page}:'+' '.join(query.split())
     reservation = rate_limit.reserve(host, work)
@@ -167,7 +172,7 @@ def main():
     except (ValueError, OSError, sqlite3.Error, OverflowError) as exc:
         parser.error(str(exc))
     print(json.dumps(out,ensure_ascii=False,indent=2))
-    if isinstance(out,dict) and out.get('status') in {'unavailable','busy','held','cooldown','duplicate'}:
+    if isinstance(out,dict) and out.get('status') in {'unavailable','busy','held','cooldown','duplicate','manual'}:
         raise SystemExit(2)
 
 

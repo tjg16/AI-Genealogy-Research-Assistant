@@ -63,7 +63,7 @@ def directory():
         rows.append(dict(id=key,name=name,url="https://"+host,areas=areas.split(),
                          county=county[0] if county else "",years=ranges[0] if ranges else [],
                          types=types.split(),method=method,
-                         access=method if method in {"subscription","mixed","account"} else "public lead",
+                         access=method if method in {"subscription","mixed","account","manual"} else "public lead",
                          login={"account":"may require account","subscription":"required"}.get(method,"verify"),
                          download="check item rights",last_checked=None,alternative=alt))
         if len(ranges) > 1:
@@ -98,11 +98,11 @@ def render():
         contents.append(f"{number}. {text.splitlines()[0][2:]}")
         sections.append(text.replace("# ", f"# {number}. ", 1).strip())
     rows = directory()
-    directory_text = ["## Collection index", "Area · search years (verify local survival) · collection · alternate ID"]
+    directory_text = ["## Collection index", "Area · search years (verify local survival) · collection · record types · alternate ID"]
     for r in rows:
         spans = [r["years"], *r.get("additional_years", [])]
         years = ", ".join("–".join(map(str, sorted(set(span)))) for span in spans) or "check dates"
-        directory_text.append(f"- {' '.join(r['areas'])} {r['county']} · {years} · [{r['name']}]({r['url']}) ({r['id']}, {r['method']}) · {r['alternative']}")
+        directory_text.append(f"- {' '.join(r['areas'])} {r['county']} · {years} · [{r['name']}]({r['url']}) ({r['id']}, {r['method']}) · {' '.join(r['types'])} · {r['alternative']}")
     sections.append("\n".join(directory_text))
     intro = ("Trace family lines, compare cited records, preserve documents and explore historical maps. Analyze authorized DNA matches or export FamilySearch GEDCOM 7 on request. Prefer public, free and no-cost government sources. Use paid access only when needed. At startup, check for published skill updates using section 1, then follow its interview and the research rules in section 2. "
              "Use only the relevant sections. All instructions are included. "
