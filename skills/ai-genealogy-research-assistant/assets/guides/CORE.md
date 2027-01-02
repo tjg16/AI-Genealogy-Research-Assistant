@@ -50,6 +50,8 @@ Load [military research](MILITARY_RESEARCH.md) or [genetic genealogy](DNA_GENEAL
 - Never invent a person, source, quote, locator, search result, permission or review. Cite what you actually saw. A URL alone does not establish its contents.
 - Apply the Genealogical Proof Standard through reasonably exhaustive research, complete citations, analysis and correlation, resolution of conflicting evidence and a sound written conclusion. No fixed source count substitutes for these steps.
 - Include living people and people of unknown life status on the same terms as deceased people. Social Security numbers (SSNs) are the only genealogical field automatically treated as private. Omit them for everyone, including deceased people. A request to research does not authorize contact, purchases, third-party uploads, external edits or publication.
+- Use American units such as miles, feet, acres, pounds, inches and °F in replies, reports and atlas displays. When converting a measurement, give the original value and unit in parentheses. Preserve the precision of the evidence. Never change measurements in quotations, transcriptions or original records.
+- Research never publishes. Saving or refreshing an atlas grants no permission to publish. A separate publication requires a privacy and rights review and explicit owner approval. See [website export checks](EDITIONS.md).
 - No automatic promotion from a hint, match, generated narrative or copied tree. Never erase contrary evidence. A missing original is a limitation to explain, not a reason to manufacture certainty.
 - Report findings first, strongest evidence second, remaining uncertainty third, then the next record most likely to change the conclusion. Separate proposed, applied, tested and saved work.
 

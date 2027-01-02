@@ -1,7 +1,7 @@
 {
   "files": {
     "LICENSE": "a03b148dae4225a06b4165fd00c38b7dc7997739cf26f820c7d04a98e64e217b",
-    "SKILL.md": "19866399c87f80df67eb677c5018f5ddf58204c19a5a72bee28b19bea53a8239",
+    "SKILL.md": "c61ef5b781577d0c6118c01adf3da508825fefb839df0ac4648dded5ab881200",
     "agents/openai.yaml": "4b98625ff13373b4d86f72fa7f5b8ef66e1e66bf9d053cb0307a4968cda3a41a",
     "assets/MAP-NOTICE.md": "fd1bd806a1423c6482a398189c52a99a9679d1af0378d3befb0380bf56fea8a5",
     "assets/atlas-example.json": "43eed8834066a9798845d4e59805fb879164056a7ddfe94798e7dd04d73676a3",
@@ -14,11 +14,11 @@
     "assets/guides/BRITISH_IRISH_RESEARCH.md": "7e406715abdb67436f1b953cff1a73d81f957ee037d6cf6689242aceb02e900f",
     "assets/guides/CASEWORK.md": "b1c76bb4cc36903560f8468eab0f6b80a781b3641d027554831d8777435c75b3",
     "assets/guides/COMMANDS.md": "cb6a1ee5ae1f4c8507832c2f8f9030b9c54f7d4dfa42937fa8afa74f6a932578",
-    "assets/guides/CORE.md": "55954c1241a19a1504616d16bdeea1639dfe1b26e7f3f397f675b6ac85741f8b",
+    "assets/guides/CORE.md": "4164276ddc92a60dd475fcd66a5d681f89ffefc9b1ff3fc28b94996410431c96",
     "assets/guides/DATA_MODEL.md": "77cce53d4e69568cf8070c63e7209c555efd3f55735037328a9b844f55b2429e",
     "assets/guides/DIGITAL_ARCHIVE.md": "e1576c615936f3e009a76cd69df62e8ba7b13eacb5f803b9804e6e2a4fdce006",
     "assets/guides/DNA_GENEALOGY.md": "d15c019a61cf84f182881a8b82dc9a638af1bc78d9b6949a1c59fbf19a2e829c",
-    "assets/guides/EDITIONS.md": "504590a730a0d68ec3bcc3b1f32f98a73a040b9b4c7f88bedd7137b185dd4147",
+    "assets/guides/EDITIONS.md": "26e1240149cca4752ca5bcabdd82642f978e8aa80b04db34951ee595f963928c",
     "assets/guides/EUROPEAN_RESEARCH.md": "aa7efa3bf06973fa943563283653d86e87bca628891cd841b76e06906f651db1",
     "assets/guides/EXPORTS.md": "4d1dd0557d3424610aa2f3b34b71f85dc50eee65b385e4fd3a3de922bd9e224a",
     "assets/guides/FIELD_GUIDE.md": "9730910aab0a841120bf571141d11bc2ddf356d54876546fe7311a093722236f",
@@ -72,5 +72,5 @@
   },
   "schema": 1,
   "skill": "ai-genealogy-research-assistant",
-  "version": "5.5.0"
+  "version": "5.5.1"
 }

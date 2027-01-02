@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.5.1 · 2027-01-02
+
+- Use American units in replies, reports and atlas displays while preserving source measurements and exact quotations.
+- Require a privacy and rights review and separate owner approval before publication. Check signed-out access to the site and its files before sharing links.
+
 ## 5.5.0 · 2027-01-01
 
 - Expand the directory from 201 to 234 entries with regional newspaper archives, The Ancestor Hunt and specialized guides. Four archives require manual access review.

@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tjg16/AI-Genealogy-Research-Assistant)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) [![Release checks](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/tjg16/AI-Genealogy-Research-Assistant/actions/workflows/release.yml)
 
-**Current version 5.5.0** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
+**Current version 5.5.1** · [Release notes and verified downloads](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest) · [Try the fictional atlas](https://github.com/tjg16/AI-Genealogy-Research-Assistant/releases/latest/download/FamilyAtlas-Demo.html)
 
 **Start with one family history question. Finish with evidence you can check.**
 
@@ -115,7 +115,9 @@ Use an authorized pseudonymous match list to explore shared cM ranges, Leeds-sty
 
 > Build a private atlas from my reviewed records. Show which events have citations, flag uncertain dates and leave unpublished material in my project folder.
 
-The [atlas guide](modules/ATLAS.md) explains how to prepare structured data and generate the local viewer. For a family website, the [edition exporter](modules/EDITIONS.md) creates a password-protected folder and ZIP for review. It requires Python’s `cryptography` package. The full private edition includes living relatives and eligible media by default. For a smaller audience, explicitly request the restricted edition with reviewed deceased people only. It omits attachments and research notes. Review privacy before sharing. The exporter never publishes the site.
+The [atlas guide](modules/ATLAS.md) explains how to prepare structured data and generate the local viewer. For a family website, the [edition exporter](modules/EDITIONS.md) creates a password-protected folder and ZIP for review. It requires Python’s `cryptography` package. The full private edition includes living relatives and eligible media by default. For a smaller audience, explicitly request the restricted edition with reviewed deceased people only. It omits attachments and research notes. Review privacy and usage rights and obtain separate owner approval before publication. Verify signed-out access to the site and direct file links before sharing. The exporter never publishes the site.
+
+Replies, reports and atlas displays use American units with original measurements in parentheses when converted. Quotations, transcriptions and original records keep their exact wording and units.
 
 | Start with the family | Read a record in context |
 |---|---|
